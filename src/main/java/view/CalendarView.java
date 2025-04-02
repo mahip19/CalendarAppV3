@@ -25,7 +25,7 @@ public class CalendarView extends JFrame implements IView {
   private JPanel calendarPanel;
   private Calendar activeCalendar;
   private LocalDate selectedDate = LocalDate.now();
-
+  private YearMonth currentMonth;
   private Consumer<String> onCalendarSelection;
   private JButton addCalendarButton;
   private Runnable onAddCalendar, onPreviousMonth, onNextMonth, onExportCalendar;
@@ -43,6 +43,7 @@ public class CalendarView extends JFrame implements IView {
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setLayout(new BorderLayout());
 
+    currentMonth = YearMonth.now();
 
     // Top Panel
     JPanel topPanel = new JPanel(new FlowLayout());
@@ -59,13 +60,8 @@ public class CalendarView extends JFrame implements IView {
     //  if (onAddCalendar != null) onAddCalendar.run();
     //});
 
-    prevMonthButton.addActionListener(e -> {
-      if (onPreviousMonth != null) onPreviousMonth.run();
-    });
-
-    nextMonthButton.addActionListener(e -> {
-      if (onNextMonth != null) onNextMonth.run();
-    });
+    prevMonthButton.addActionListener(e -> changeMonth(-1));
+    nextMonthButton.addActionListener(e -> changeMonth(1));
 
     calendarDropdown.addActionListener(e -> {
       if (onCalendarSelection != null) {
@@ -100,13 +96,16 @@ public class CalendarView extends JFrame implements IView {
     add(topPanel, BorderLayout.NORTH);
 
     // Main Calendar Panel
-    calendarPanel = new JPanel(new GridLayout(6, 7));
+    calendarPanel = new JPanel(new GridLayout(0, 7));
     add(calendarPanel, BorderLayout.CENTER);
 
     updateCalendarView();
   }
 
-
+  private void changeMonth(int offset) {
+    currentMonth = currentMonth.plusMonths(offset);
+    updateCalendarView();
+  }
 
   @Override
   public void makeVisible() {
@@ -119,20 +118,56 @@ public class CalendarView extends JFrame implements IView {
   @Override
   public void updateCalendarView() {
     calendarPanel.removeAll();
-    YearMonth yearMonth = YearMonth.from(selectedDate);
+    YearMonth yearMonth = currentMonth;
     LocalDate firstDayOfMonth = yearMonth.atDay(1);
     int startDayOfWeek = firstDayOfMonth.getDayOfWeek().getValue() % 7;  // Adjust Sunday as 0
     int daysInMonth = yearMonth.lengthOfMonth();
+    LocalDate today = LocalDate.now();
 
     monthLabel.setText(yearMonth.getMonth() + " " + yearMonth.getYear());
 
+    // Add day headers
+    String[] dayNames = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+    for (int i = 0; i < dayNames.length; i++) {
+      JLabel dayLabel = new JLabel(dayNames[i], SwingConstants.CENTER);
+      dayLabel.setFont(new Font(dayLabel.getFont().getName(), Font.BOLD, dayLabel.getFont().getSize()));
+
+      // Style weekend headers differently
+      if (i == 0 || i == 6) { // Sunday or Saturday
+        dayLabel.setForeground(new Color(192, 0, 0)); // Dark red for weekends
+      }
+
+      calendarPanel.add(dayLabel);
+    }
+
+    // Add empty spaces for alignment
     for (int i = 0; i < startDayOfWeek; i++) {
       calendarPanel.add(new JLabel()); // Empty labels for alignment
     }
 
+    // Add numbered days
     for (int day = 1; day <= daysInMonth; day++) {
       LocalDate date = yearMonth.atDay(day);
       JButton dayButton = new JButton(String.valueOf(day));
+
+      // Style current day
+      if (date.equals(today)) {
+        dayButton.setBackground(new Color(173, 216, 230)); // Light blue for today
+        dayButton.setForeground(Color.BLACK);
+        dayButton.setBorder(BorderFactory.createLineBorder(Color.BLUE, 2));
+      }
+
+      // Style weekends
+      int dayOfWeek = date.getDayOfWeek().getValue() % 7;
+      if (dayOfWeek == 0 || dayOfWeek == 6) { // Sunday or Saturday
+        dayButton.setForeground(new Color(192, 0, 0)); // Dark red for weekends
+      }
+
+      // If you have a way to check for events on this date, you could style accordingly
+      // if (hasEventsOnDate(date)) {
+      //   dayButton.setFont(new Font(dayButton.getFont().getName(), Font.BOLD, dayButton.getFont().getSize()));
+      // }
+
       dayButton.addActionListener(e -> {
         if (onDaySelected != null) onDaySelected.accept(date);
       });
