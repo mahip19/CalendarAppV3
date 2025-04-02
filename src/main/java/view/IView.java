@@ -1,0 +1,34 @@
+package view;
+
+import model.calendar.Calendar;
+
+import java.io.File;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
+/**
+ * Interface for the Calendar View.
+ */
+public interface IView {
+  void makeVisible();
+  void updateCalendarView();
+  void setActiveCalendar(Calendar calendar);
+  void updateCalendarDropdown(List<Calendar> calendarNames);
+  void showEventsDialog(LocalDate date, List<String> events);
+  void showErrorMessage(String message);
+  void showMessage(String message);
+  String promptForCalendarName();
+
+  // Event Handlers
+  void setOnCalendarSelection(Consumer<String> onCalendarSelection);
+  void setOnAddCalendar(Runnable onAddCalendar);
+  void setOnPreviousMonth(Runnable onPreviousMonth);
+  void setOnNextMonth(Runnable onNextMonth);
+  void setOnImportCalendar(Consumer<File> onImportCalendar);
+  void setOnExportCalendar(Runnable onExportCalendar);
+  void setOnDaySelected(Consumer<LocalDate> onDaySelected);
+  void setOnAddEvent(BiConsumer<LocalDate, String> onAddEvent);
+  void setOnEditEvent(BiConsumer<LocalDate, String> onEditEvent);
+}
