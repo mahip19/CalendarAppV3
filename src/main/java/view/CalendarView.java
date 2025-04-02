@@ -12,6 +12,7 @@ import java.io.File;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
+import java.util.TimeZone;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -26,6 +27,7 @@ public class CalendarView extends JFrame implements IView {
   private LocalDate selectedDate = LocalDate.now();
 
   private Consumer<String> onCalendarSelection;
+  private JButton addCalendarButton;
   private Runnable onAddCalendar, onPreviousMonth, onNextMonth, onExportCalendar;
   private Consumer<File> onImportCalendar;
   private Consumer<LocalDate> onDaySelected;
@@ -44,7 +46,7 @@ public class CalendarView extends JFrame implements IView {
 
     // Top Panel
     JPanel topPanel = new JPanel(new FlowLayout());
-    JButton addCalendarButton = new JButton("+ Add Calendar");
+    addCalendarButton = new JButton("Add Calendar");
     JButton prevMonthButton = new JButton("<");
     JButton nextMonthButton = new JButton(">");
     monthLabel = new JLabel("", SwingConstants.CENTER);
@@ -53,9 +55,9 @@ public class CalendarView extends JFrame implements IView {
     JButton exportButton = new JButton("Export");
 
     // Add action listeners
-    addCalendarButton.addActionListener(e -> {
-      if (onAddCalendar != null) onAddCalendar.run();
-    });
+    //addCalendarButton.addActionListener(e -> {
+    //  if (onAddCalendar != null) onAddCalendar.run();
+    //});
 
     prevMonthButton.addActionListener(e -> {
       if (onPreviousMonth != null) onPreviousMonth.run();
@@ -103,6 +105,8 @@ public class CalendarView extends JFrame implements IView {
 
     updateCalendarView();
   }
+
+
 
   @Override
   public void makeVisible() {
@@ -201,6 +205,11 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
+  @Override
+  public void addActionListener(ActionListener listener) {
+    addCalendarButton.addActionListener(listener);
+  }
+
   /** Updates the calendar dropdown with available calendars */
   @Override
   public void updateCalendarDropdown(List<Calendar> calendars) {
@@ -261,5 +270,44 @@ public class CalendarView extends JFrame implements IView {
   @Override
   public void setOnEditEvent(BiConsumer<LocalDate, String> onEditEvent) {
     this.onEditEvent = onEditEvent;
+  }
+
+  @Override
+  public String[] showCreateCalDialog() {
+    JPanel panel = new JPanel(new GridLayout(0, 1));
+
+    JTextField nameField = new JTextField(10);
+    JComboBox<String> timezoneComboBox = new JComboBox<>();
+
+    // Add available timezones to the combo box
+    String[] availableTimezones = TimeZone.getAvailableIDs();
+    for (String tzId : availableTimezones) {
+      timezoneComboBox.addItem(tzId);
+    }
+
+    // Set default to system timezone
+    timezoneComboBox.setSelectedItem(TimeZone.getDefault().getID());
+
+    panel.add(new JLabel("Calendar Name:"));
+    panel.add(nameField);
+    panel.add(new JLabel("Timezone:"));
+    panel.add(timezoneComboBox);
+
+    int result = JOptionPane.showConfirmDialog(this, panel,
+            "Create New Calendar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+    if (result == JOptionPane.OK_OPTION) {
+      String name = nameField.getText().trim();
+      String timezone = (String) timezoneComboBox.getSelectedItem();
+
+      if (name.isEmpty()) {
+        showErrorMessage("Calendar name cannot be empty!");
+        return null;
+      }
+
+      return new String[]{name, timezone};
+    }
+
+    return null;
   }
 }

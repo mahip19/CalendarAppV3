@@ -2,8 +2,12 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TimeZone;
 
 import controller.service.UserService;
+import view.ButtonListener;
 import view.IView;
 
 public class CalendarControllerV3 extends CalendarController {
@@ -25,6 +29,12 @@ public class CalendarControllerV3 extends CalendarController {
 
   private void configureButtonListener() {
     // buttons - their actions
+    Map<String, Runnable> buttonClickedMap = new HashMap<String, Runnable>();
+    ButtonListener buttonListener = new ButtonListener();
+
+    buttonClickedMap.put("Add Calendar", new AddCalendarAction());
+    buttonListener.setButtonClickedActionMap(buttonClickedMap);
+    this.view.addActionListener(buttonListener);
   }
 
   /**
@@ -70,6 +80,28 @@ public class CalendarControllerV3 extends CalendarController {
         System.out.println("Error: Invalid mode specified.");
         printUsage();
         break;
+    }
+  }
+
+  class AddCalendarAction implements Runnable {
+    public void run() {
+      // get name, timezone from view component
+      String[] data = view.showCreateCalDialog();
+      if (data != null) {
+        String calendarName = data[0];
+        String timezone = data[1];
+        boolean canAddCalendar = userService.createCalendar(calendarName,
+                TimeZone.getTimeZone(timezone));
+        if (canAddCalendar) {
+          view.showMessage("Calendar '" + calendarName + "' created successfully!");
+          calendar = userService.useCalendar(calendarName);
+          view.setActiveCalendar(calendar);
+          view.updateCalendarDropdown(userService.getActiveCalendars());
+          view.updateCalendarView();
+        } else {
+          view.showErrorMessage("Failed to create calendar. Calendar might already exist.");
+        }
+      }
     }
   }
 }

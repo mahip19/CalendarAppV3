@@ -2,6 +2,7 @@ package view;
 
 import model.calendar.Calendar;
 
+import java.awt.event.ActionListener;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
@@ -15,6 +16,7 @@ public interface IView {
   void makeVisible();
   void updateCalendarView();
   void setActiveCalendar(Calendar calendar);
+  void addActionListener(ActionListener listener);
   void updateCalendarDropdown(List<Calendar> calendarNames);
   void showEventsDialog(LocalDate date, List<String> events);
   void showErrorMessage(String message);
@@ -31,4 +33,6 @@ public interface IView {
   void setOnDaySelected(Consumer<LocalDate> onDaySelected);
   void setOnAddEvent(BiConsumer<LocalDate, String> onAddEvent);
   void setOnEditEvent(BiConsumer<LocalDate, String> onEditEvent);
+
+  String[] showCreateCalDialog();
 }
