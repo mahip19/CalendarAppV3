@@ -76,7 +76,7 @@
       view.setActiveCalendar(calendar);
 
       // Load events for the active calendar
-      Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay();
+      Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(calendar);
       view.setEventsMap(eventsMap);
 
       // Update the view
@@ -94,7 +94,7 @@
 
 
 
-    private Map<LocalDate, List<Event>> getListOfEventsOnDay() {
+    private Map<LocalDate, List<Event>> getListOfEventsOnDay(Calendar theCalendar) {
       Map<LocalDate, List<Event>> listOfEventsOnDay = new HashMap<>();
       YearMonth month = YearMonth.from(LocalDate.now());
       for (int day = 1; day <= month.lengthOfMonth(); day++) {
@@ -113,7 +113,7 @@
           System.out.println(calendar.addEvent(e3, true));
           System.out.println(calendar.addEvent(e4, true));
         }
-        List<Event> eventsOnDay = calendar.getEventsOnDate(date);
+        List<Event> eventsOnDay = theCalendar.getEventsOnDate(date);
         if (!eventsOnDay.isEmpty()) {
           System.out.println("Events on day: (controller)" + eventsOnDay.size() + (calendar == null));
         }
@@ -237,7 +237,7 @@
       Calendar activeCalendar = view.getActiveCalendar();
       if (activeCalendar != null) {
         // Optionally refresh events if needed
-        Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay();
+        Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
         view.setEventsMap(eventsMap);
       }
     }
@@ -308,7 +308,7 @@
           }
 
           // Update events map and refresh view
-          Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay();
+          Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
           view.setEventsMap(eventsMap);
           view.updateCalendarView();
 //        } catch (Exception e) {
