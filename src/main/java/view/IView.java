@@ -1,45 +1,73 @@
 package view;
 
-import controller.CalendarControllerV3;
-import model.calendar.Calendar;
-import model.calendar.Event;
-
-import java.awt.event.ActionListener;
-import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
+
+import model.calendar.Calendar;
+import model.calendar.Event;
+import view.listeners.CalendarViewListener;
 
 /**
- * Interface for the Calendar View.
+ * Interface defining the contract for Calendar View components.
+ * Follows the Interface Segregation Principle by providing a focused interface.
  */
 public interface IView {
+  /**
+   * Makes the view visible to the user.
+   */
   void makeVisible();
+
+  /**
+   * Updates the calendar display.
+   */
   void updateCalendarView();
-  void setActiveCalendar(Calendar calendar);
-  void addActionListener(ActionListener listener);
-  void updateCalendarDropdown(List<Calendar> calendarNames);
-  void showEventsDialog(LocalDate date, List<Event> events);
+
+  /**
+   * Displays an error message.
+   * @param message The error message to display
+   */
   void showErrorMessage(String message);
+
+  /**
+   * Displays an informational message.
+   * @param message The message to display
+   */
   void showMessage(String message);
-  String promptForCalendarName();
 
-  // Event Handlers
-  void setOnCalendarSelection(Consumer<String> onCalendarSelection);
-  void setOnAddCalendar(Runnable onAddCalendar);
-  void setOnPreviousMonth(Runnable onPreviousMonth);
-  void setOnNextMonth(Runnable onNextMonth);
-  void setOnImportCalendar(Consumer<File> onImportCalendar);
-  void setOnExportCalendar(Runnable onExportCalendar);
-  void setOnDaySelected(Consumer<LocalDate> onDaySelected);
-  void setOnAddEvent(BiConsumer<LocalDate, String> onAddEvent);
-  void setOnEditEvent(BiConsumer<LocalDate, String> onEditEvent);
+  /**
+   * Sets the active calendar to be displayed.
+   * @param calendar The calendar to set as active
+   */
+  void setActiveCalendar(Calendar calendar);
 
-  String[] showCreateCalDialog();
+  /**
+   * Sets the map of events organized by date.
+   * @param eventsMap A map of dates to lists of events
+   */
+  void setEventsMap(Map<LocalDate, List<Event>> eventsMap);
 
-  void setListOfEventsOnDay(Map<LocalDate, List<Event>> listOfEventsOnDay);
+  /**
+   * Updates the dropdown of available calendars.
+   * @param calendars The list of available calendars
+   */
+  void updateCalendarDropdown(List<Calendar> calendars);
 
-  Map<String, Object> showAddEventDialog(LocalDate date);
+  /**
+   * Gets the currently active calendar.
+   * @return The active calendar
+   */
+  Calendar getActiveCalendar();
+
+  /**
+   * Adds a listener for calendar view events.
+   * @param listener The listener to add
+   */
+  void addCalendarViewListener(CalendarViewListener listener);
+
+  /**
+   * Removes a listener for calendar view events.
+   * @param listener The listener to remove
+   */
+  void removeCalendarViewListener(CalendarViewListener listener);
 }
