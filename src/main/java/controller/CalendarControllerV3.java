@@ -251,7 +251,7 @@
     public void onAddEvent(LocalDate date, Map<String, Object> eventDetails) {
       Calendar activeCalendar = view.getActiveCalendar();
       if (activeCalendar != null) {
-//        try {
+        try {
 
           System.out.println("data from view in controller - add event");
           for (Map.Entry<String, Object> entry : eventDetails.entrySet()) {
@@ -305,16 +305,19 @@
 
           if (eventCreated) {
             System.out.println("Event created successfully.");
+            view.showMessage("Event '" + eventName + "' created successfully.");
+          } else {
+            view.showMessage("Event '" + eventName + "' cannot be created.");
           }
 
           // Update events map and refresh view
           Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
           view.setEventsMap(eventsMap);
           view.updateCalendarView();
-//        } catch (Exception e) {
-//          ExceptionHandler.handleInvalidCommandException(e);
-//          view.showErrorMessage("Failed to create event: " + e.getMessage());
-//        }
+        } catch (Exception e) {
+          ExceptionHandler.handleInvalidCommandException(e);
+          view.showErrorMessage("Failed to create event: " + e.getMessage());
+        }
       }
     }
 
@@ -347,8 +350,8 @@
 
 
     @Override
-    public void onEditEvent(LocalDate date, String eventName) {
-      // todo
+    public void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end) {
+      System.out.println("editing event: " + eventName + " " + start + " " + end);
     }
 
     @Override

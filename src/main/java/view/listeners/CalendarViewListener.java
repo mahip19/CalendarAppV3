@@ -2,6 +2,7 @@ package view.listeners;
 
 import java.io.File;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.Map;
 
@@ -44,10 +45,11 @@ public interface CalendarViewListener {
 
   /**
    * Called when an event is to be edited.
-   * @param date The date of the event
    * @param eventName The name of the event to edit
+   * @param start event start time
+   * @param end event end time
    */
-  void onEditEvent(LocalDate date, String eventName);
+  void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end);
 
   /**
    * Called when a calendar is to be imported.

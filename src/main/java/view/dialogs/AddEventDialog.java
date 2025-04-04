@@ -351,7 +351,9 @@ public class AddEventDialog extends Component {
    * @return A configured JSpinner for date input
    */
   private JSpinner createDateSpinner(LocalDate date) {
-    SpinnerDateModel model = new SpinnerDateModel();
+    Date initialDate = Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant());
+    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null,
+            Calendar.DAY_OF_MONTH);
     JSpinner spinner = new JSpinner(model);
     spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd"));
     return spinner;
@@ -359,6 +361,7 @@ public class AddEventDialog extends Component {
 
   /**
    * Creates a date and time spinner initialized with the given date
+   *
    *
    * @param date The date to initialize the spinner with
    * @return A configured JSpinner for date and time input

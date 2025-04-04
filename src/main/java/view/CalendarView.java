@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ import view.components.CalendarHeaderPanel;
 import view.delegates.EventDialogDelegate;
 import view.dialogs.AddCalendarDialog;
 import view.dialogs.AddEventDialog;
+import view.dialogs.EventDetailsDialog;
 import view.dialogs.EventsDialog;
 import view.dialogs.MessageDialogs;
 import view.listeners.CalendarViewListener;
@@ -226,15 +228,23 @@ public class CalendarView extends JFrame implements IView {
         showAddEventDialog(date);
         break;
       case EventsDialog.EDIT_EVENT:
-        String eventName = dialog.getSelectedEventName();
-        if (eventName != null && !eventName.isEmpty()) {
-          notifyListeners(listener -> listener.onEditEvent(date, eventName));
+        Map<String, Object> eventDetails = dialog.getEventDetails();
+        if (eventDetails != null) {
+          showEditEventDialog(eventDetails, date);
         }
         break;
       default:
         // Dialog closed or cancelled
         break;
     }
+  }
+
+  private void showEditEventDialog(Map<String, Object> eventDetails, LocalDate date) {
+    String name = eventDetails.get("name").toString();
+    LocalDateTime start = (LocalDateTime) eventDetails.get("start");
+    LocalDateTime end = (LocalDateTime) eventDetails.get("end");
+    notifyListeners(listeners -> listeners.onEditEvent(name, start, end));
+    //
   }
 
   private void showAddEventDialog(LocalDate date) {
