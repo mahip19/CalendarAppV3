@@ -2,16 +2,14 @@ package view.dialogs;
 
 import java.awt.*;
 import java.text.SimpleDateFormat;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 import javax.swing.*;
 
@@ -36,9 +34,11 @@ public class AddEventDialog extends Component {
   private JRadioButton endAfterCountRadio;
   private JSpinner endOnDateSpinner;
   private JSpinner endAfterCountSpinner;
+  private Component parent;
 
   public AddEventDialog(Component parent, LocalDate date) {
     this.date = date;
+    this.parent = parent;
   }
 
   public Map<String, Object> showDialog() {
@@ -274,6 +274,13 @@ public class AddEventDialog extends Component {
     boolean isAllDay = allDayCheckBox.isSelected();
     boolean repeats = repeatsCheckBox.isSelected();
 
+    System.out.println("in add event dialog : title : " + title.isEmpty());
+
+    if (title.isEmpty()) {
+      MessageDialogs.showError(parent, "Calendar name cannot be empty!");
+      return null;
+    }
+
     // Create event details map
     Map<String, Object> eventDetails = new HashMap<>();
     eventDetails.put("title", title);
@@ -287,15 +294,20 @@ public class AddEventDialog extends Component {
 
     // Add repeating event details if applicable
     if (repeats) {
-      addRepeatDetails(eventDetails);
+      if (!addRepeatDetails(eventDetails)) {
+        return null;
+      }
     }
 
     return eventDetails;
   }
 
-  private void addRepeatDetails(Map<String, Object> eventDetails) {
+  private boolean addRepeatDetails(Map<String, Object> eventDetails) {
     // Get selected weekdays
     String repeatDays = getSelectedWeekdays();
+    if (repeatDays == null) {
+      return false;
+    }
     eventDetails.put("repeatdays", repeatDays);
 
     // Add end information
@@ -309,16 +321,24 @@ public class AddEventDialog extends Component {
       Integer repeatCount = (Integer) endAfterCountSpinner.getValue();
       eventDetails.put("repeatcount", repeatCount);
     }
+    return true;
   }
 
   private String getSelectedWeekdays() {
     String[] weekdays = {"M", "T", "W", "Th", "F", "Sa", "Su"};
     StringBuilder sb = new StringBuilder();
-
+    boolean noRepeatDays = true;
     for (int i = 0; i < weekdays.length; i++) {
       if (dayCheckboxes[i].isSelected()) {
+        noRepeatDays = false;
         sb.append(weekdays[i]).append(",");
       }
+    }
+    if (noRepeatDays) {
+      MessageDialogs.showError(parent,
+              "A recurring event must have at least on repeat day!");
+      return null;
+
     }
     sb.deleteCharAt(sb.length() - 1);
     return sb.toString();
@@ -344,7 +364,9 @@ public class AddEventDialog extends Component {
    * @return A configured JSpinner for date and time input
    */
   private JSpinner createDateTimeSpinner(LocalDate date) {
-    SpinnerDateModel model = new SpinnerDateModel();
+    Date initialDate = Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant());
+    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null,
+            Calendar.DAY_OF_MONTH);
     JSpinner spinner = new JSpinner(model);
     spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd HH:mm"));
     return spinner;
