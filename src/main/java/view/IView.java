@@ -1,5 +1,6 @@
 package view;
 
+import controller.CalendarControllerV3;
 import model.calendar.Calendar;
 import model.calendar.Event;
 
@@ -39,4 +40,6 @@ public interface IView {
   String[] showCreateCalDialog();
 
   void setListOfEventsOnDay(Map<LocalDate, List<Event>> listOfEventsOnDay);
+
+  Map<String, Object> showAddEventDialog(LocalDate date);
 }

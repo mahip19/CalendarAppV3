@@ -1,24 +1,35 @@
 package view;
 
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TimeZone;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
+import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
+import controller.CalendarControllerV3;
 import controller.service.UserService;
 import model.calendar.AdapterCalendar;
 import model.calendar.Calendar;
 import model.calendar.Event;
-
-import javax.swing.*;
-import javax.swing.filechooser.FileNameExtensionFilter;
-import java.awt.*;
-import java.awt.event.ActionListener;
-import java.io.File;
-import java.time.LocalDate;
-import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.TimeZone;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 /**
  * The GUI implementation of the calendar view.
@@ -38,6 +49,8 @@ public class CalendarView extends JFrame implements IView {
   private BiConsumer<LocalDate, String> onAddEvent, onEditEvent;
   private UserService service;
   private Map<LocalDate, List<Event>> listOfEventsOnDay;
+  private List<ActionListener> actionListeners = new ArrayList<>();
+  private EventActionListener eventActionListener;
 
   /**
    * Constructs the Calendar GUI.
@@ -161,7 +174,7 @@ public class CalendarView extends JFrame implements IView {
     JButton dayButton = getDayButton(day, date, today);
     dayButton.addActionListener(e -> {
       System.out.println("day clicked " + date + " in cal : "
-              + ((AdapterCalendar)activeCalendar).getName());
+              + ((AdapterCalendar) activeCalendar).getName());
       showEventsDialog(date, listOfEventsOnDay.get(date));
     });
     return dayButton;
@@ -209,17 +222,26 @@ public class CalendarView extends JFrame implements IView {
             "Events on " + date, JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,
             null, options, options[2]);
 
-    if (choice == 0 && onAddEvent != null) {
-      String newEvent = JOptionPane.showInputDialog(this, "Enter Event Details:");
-      if (newEvent != null && !newEvent.trim().isEmpty()) {
-        onAddEvent.accept(date, newEvent);
+    // add event
+    if (choice == 0) {
+      Map<String, Object> eventDetails = showAddEventDialog(date);
+      // System.out.println("event details : " + eventDetails[0]);
+      if (!eventDetails.isEmpty()) {
+        eventActionListener.onAddEvent(date, eventDetails);
       }
     } else if (choice == 1 && onEditEvent != null) {
-      String eventToEdit = JOptionPane.showInputDialog(this, "Enter Event Name to Edit:");
+      String eventToEdit = JOptionPane.showInputDialog(this,
+              "Enter Event Name to Edit:");
       if (eventToEdit != null && !eventToEdit.trim().isEmpty()) {
         onEditEvent.accept(date, eventToEdit);
       }
     }
+  }
+
+  private JButton createAddEventButton(LocalDate date, String eventDetail) {
+    JButton button = new JButton("Add Event");
+    button.setActionCommand("AddEvent-" + date + "-" + eventDetail);
+    return button;
   }
 
   /**
@@ -238,7 +260,9 @@ public class CalendarView extends JFrame implements IView {
     JOptionPane.showMessageDialog(this, message, "Info", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  /** Sets the active calendar */
+  /**
+   * Sets the active calendar
+   */
   @Override
   public void setActiveCalendar(Calendar calendar) {
     this.activeCalendar = calendar;
@@ -254,12 +278,358 @@ public class CalendarView extends JFrame implements IView {
   }
 
   @Override
-  public void addActionListener(ActionListener listener) {
-    addCalendarButton.addActionListener(listener);
+  public Map<String, Object> showAddEventDialog(LocalDate date) {
+    // Create main panel with GridBagLayout for better control
+    JPanel panel = new JPanel(new GridBagLayout());
+    GridBagConstraints gbc = new GridBagConstraints();
+    gbc.fill = GridBagConstraints.HORIZONTAL;
+    gbc.insets = new Insets(5, 5, 5, 5);
 
+    // Title field
+    JLabel titleLabel = new JLabel("Title:");
+    JTextField titleField = new JTextField(20);
+
+    gbc.gridx = 0;
+    gbc.gridy = 0;
+    panel.add(titleLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(titleField, gbc);
+
+    // Description field
+    JLabel descriptionLabel = new JLabel("Description:");
+    JTextArea descriptionField = new JTextArea(3, 20);
+    descriptionField.setLineWrap(true);
+    descriptionField.setWrapStyleWord(true);
+    JScrollPane descriptionScrollPane = new JScrollPane(descriptionField);
+
+    gbc.gridx = 0;
+    gbc.gridy = 1;
+    gbc.gridwidth = 1;
+    panel.add(descriptionLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(descriptionScrollPane, gbc);
+
+    // Location field
+    JLabel locationLabel = new JLabel("Location:");
+    JTextField locationField = new JTextField(20);
+
+    gbc.gridx = 0;
+    gbc.gridy = 2;
+    gbc.gridwidth = 1;
+    panel.add(locationLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(locationField, gbc);
+
+    // Public/Private setting
+    JLabel visibilityLabel = new JLabel("Visibility:");
+    JRadioButton privateRadio = new JRadioButton("Private");
+    JRadioButton publicRadio = new JRadioButton("Public");
+
+    ButtonGroup visibilityGroup = new ButtonGroup();
+    visibilityGroup.add(privateRadio);
+    visibilityGroup.add(publicRadio);
+    privateRadio.setSelected(true);  // Default to private
+
+    JPanel visibilityPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    visibilityPanel.add(privateRadio);
+    visibilityPanel.add(publicRadio);
+
+    gbc.gridx = 0;
+    gbc.gridy = 3;
+    gbc.gridwidth = 1;
+    panel.add(visibilityLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(visibilityPanel, gbc);
+
+    // Start datetime
+    JLabel startLabel = new JLabel("Start:");
+    JSpinner startDateSpinner = createDateTimeSpinner(date);
+
+    gbc.gridx = 0;
+    gbc.gridy = 4;
+    gbc.gridwidth = 1;
+    panel.add(startLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(startDateSpinner, gbc);
+
+    // End datetime
+    JLabel endLabel = new JLabel("End:");
+    JSpinner endDateSpinner = createDateTimeSpinner(date);
+
+    gbc.gridx = 0;
+    gbc.gridy = 5;
+    gbc.gridwidth = 1;
+    panel.add(endLabel, gbc);
+
+    gbc.gridx = 1;
+    gbc.gridwidth = 2;
+    panel.add(endDateSpinner, gbc);
+
+    // All day checkbox
+    JCheckBox allDayCheckBox = new JCheckBox("All day");
+
+    gbc.gridx = 0;
+    gbc.gridy = 6;
+    gbc.gridwidth = 3;
+    panel.add(allDayCheckBox, gbc);
+
+    // Repeats checkbox
+    JCheckBox repeatsCheckBox = new JCheckBox("Repeats");
+
+    gbc.gridx = 0;
+    gbc.gridy = 7;
+    gbc.gridwidth = 3;
+    panel.add(repeatsCheckBox, gbc);
+
+    // Panel for repeat options (initially invisible)
+    JPanel repeatPanel = new JPanel(new GridBagLayout());
+    GridBagConstraints repeatGbc = new GridBagConstraints();
+    repeatGbc.fill = GridBagConstraints.HORIZONTAL;
+    repeatGbc.insets = new Insets(2, 5, 2, 5);
+
+    // Weekday checkboxes
+    JLabel daysLabel = new JLabel("Days:");
+    repeatGbc.gridx = 0;
+    repeatGbc.gridy = 0;
+    repeatPanel.add(daysLabel, repeatGbc);
+
+    String[] weekdays = {"M", "T", "W", "Th", "F", "Sa", "Su"};
+    JCheckBox[] dayCheckboxes = new JCheckBox[weekdays.length];
+
+    JPanel weekdaysPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    for (int i = 0; i < weekdays.length; i++) {
+      dayCheckboxes[i] = new JCheckBox(weekdays[i]);
+      weekdaysPanel.add(dayCheckboxes[i]);
+    }
+
+    repeatGbc.gridx = 1;
+    repeatGbc.gridwidth = 2;
+    repeatPanel.add(weekdaysPanel, repeatGbc);
+
+    // Ends options
+    JLabel endsLabel = new JLabel("Ends:");
+    repeatGbc.gridx = 0;
+    repeatGbc.gridy = 1;
+    repeatGbc.gridwidth = 1;
+    repeatPanel.add(endsLabel, repeatGbc);
+
+    // Radio buttons for end options
+    JRadioButton endOnDateRadio = new JRadioButton("On");
+    JRadioButton endAfterCountRadio = new JRadioButton("After");
+
+    ButtonGroup endGroup = new ButtonGroup();
+    endGroup.add(endOnDateRadio);
+    endGroup.add(endAfterCountRadio);
+    endOnDateRadio.setSelected(true);
+
+    // End date spinner
+    JSpinner endOnDateSpinner = createDateSpinner(date.plusMonths(1));
+
+    // End after count spinner
+    SpinnerNumberModel countModel = new SpinnerNumberModel(1, 1, 10, 1);
+    JSpinner endAfterCountSpinner = new JSpinner(countModel);
+    JLabel occurrencesLabel = new JLabel("occurrences");
+
+    // End on date panel
+    JPanel endOnDatePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    endOnDatePanel.add(endOnDateRadio);
+    endOnDatePanel.add(endOnDateSpinner);
+
+    repeatGbc.gridx = 1;
+    repeatGbc.gridy = 1;
+    repeatGbc.gridwidth = 2;
+    repeatPanel.add(endOnDatePanel, repeatGbc);
+
+    // End after count panel
+    JPanel endAfterCountPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    endAfterCountPanel.add(endAfterCountRadio);
+    endAfterCountPanel.add(endAfterCountSpinner);
+    endAfterCountPanel.add(occurrencesLabel);
+
+    repeatGbc.gridx = 1;
+    repeatGbc.gridy = 2;
+    repeatGbc.gridwidth = 2;
+    repeatPanel.add(endAfterCountPanel, repeatGbc);
+
+    // Add repeat panel to main panel (initially invisible)
+    gbc.gridx = 0;
+    gbc.gridy = 8;
+    gbc.gridwidth = 3;
+    repeatPanel.setVisible(false);
+    panel.add(repeatPanel, gbc);
+
+    // Set up action listeners
+
+    // All day checkbox listener
+    allDayCheckBox.addActionListener(e -> {
+      boolean isAllDay = allDayCheckBox.isSelected();
+      endDateSpinner.setEnabled(!isAllDay);
+
+      if (isAllDay) {
+        // Set end time to end of day
+        endDateSpinner.setValue(startDateSpinner.getValue());
+      }
+    });
+
+    // Repeats checkbox listener
+    repeatsCheckBox.addActionListener(e -> {
+      repeatPanel.setVisible(repeatsCheckBox.isSelected());
+      // Resize the dialog
+      SwingUtilities.getWindowAncestor(panel).pack();
+    });
+
+    // Radio button listeners to enable/disable appropriate spinners
+    endOnDateRadio.addActionListener(e -> {
+      endOnDateSpinner.setEnabled(true);
+      endAfterCountSpinner.setEnabled(false);
+    });
+
+    endAfterCountRadio.addActionListener(e -> {
+      endOnDateSpinner.setEnabled(false);
+      endAfterCountSpinner.setEnabled(true);
+    });
+
+    // Show the dialog box
+    int result = JOptionPane.showConfirmDialog(this, panel,
+            "Add Event for " + date, JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+    if (result == JOptionPane.OK_OPTION) {
+      // Collect all event information
+      SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+      String title = titleField.getText().trim();
+      String description = descriptionField.getText().trim();
+      String location = locationField.getText().trim();
+      boolean isPublic = publicRadio.isSelected();
+
+      LocalDateTime start = LocalDateTime.parse(sdf.format(startDateSpinner.getValue()), formatter);
+      LocalDateTime end = LocalDateTime.parse(sdf.format(endDateSpinner.getValue()), formatter);
+      boolean isAllDay = allDayCheckBox.isSelected();
+      boolean repeats = repeatsCheckBox.isSelected();
+
+      Map<String, Object> eventDetails = new HashMap<>();
+      eventDetails.put("title", title);
+      eventDetails.put("description", description);
+      eventDetails.put("location", location);
+      eventDetails.put("public", isPublic);
+      eventDetails.put("start", start);
+      eventDetails.put("end", end);
+      eventDetails.put("allday", isAllDay);
+      eventDetails.put("repeats", repeats);
+
+      LocalDateTime repeatUntil = null;
+      Integer repeatCount = null;
+      Set<DayOfWeek> repeatDays = null;
+      if (repeats) {
+        // Add weekday information
+        repeatDays = new HashSet<>();
+        for (int i = 0; i < weekdays.length; i++) {
+          if (dayCheckboxes[i].isSelected()) {
+            switch (weekdays[i]) {
+              case "M":
+                repeatDays.add(DayOfWeek.MONDAY);
+                break;
+              case "T":
+                repeatDays.add(DayOfWeek.TUESDAY);
+                break;
+              case "W":
+                repeatDays.add(DayOfWeek.WEDNESDAY);
+                break;
+              case "Th":
+                repeatDays.add(DayOfWeek.THURSDAY);
+                break;
+              case "F":
+                repeatDays.add(DayOfWeek.FRIDAY);
+                break;
+              case "Sa":
+                repeatDays.add(DayOfWeek.SATURDAY);
+                break;
+              case "Su":
+                repeatDays.add(DayOfWeek.SUNDAY);
+                break;
+              default:
+            }
+          }
+        }
+        eventDetails.put("repeatdays", repeatDays);
+
+        // Add end information
+        if (endOnDateRadio.isSelected()) {
+          SimpleDateFormat dateSdf = new SimpleDateFormat("yyyy-MM-dd");
+          Date repeatUntilD = (Date) endOnDateSpinner.getValue();
+          repeatUntil = (LocalDateTime.ofInstant(repeatUntilD.toInstant(), ZoneId.systemDefault()));
+          eventDetails.put("repeatuntil", repeatUntil);
+        } else {
+          repeatCount = (Integer) endAfterCountSpinner.getValue();
+          eventDetails.put("repeatcount", repeatCount);
+        }
+      }
+
+      return eventDetails;
+    }
+
+    return null;
   }
 
-  /** Updates the calendar dropdown with available calendars */
+
+  public void setEventActionListener(EventActionListener listener) {
+    this.eventActionListener = listener;
+  }
+
+  /**
+   * Creates a date spinner initialized with the given date
+   *
+   * @param date The date to initialize the spinner with
+   * @return A configured JSpinner for date input
+   */
+  private JSpinner createDateSpinner(LocalDate date) {
+    // Create a date model for date only
+    SpinnerDateModel model = new SpinnerDateModel();
+    JSpinner spinner = new JSpinner(model);
+    spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd"));
+    return spinner;
+  }
+
+  /**
+   * Creates a date and time spinner initialized with the given date
+   *
+   * @param date The date to initialize the spinner with
+   * @return A configured JSpinner for date and time input
+   */
+  private JSpinner createDateTimeSpinner(LocalDate date) {
+    // Create a date model with hours and minutes
+    SpinnerDateModel model = new SpinnerDateModel();
+    JSpinner spinner = new JSpinner(model);
+    spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd HH:mm"));
+    return spinner;
+  }
+
+  @Override
+  public void addActionListener(ActionListener listener) {
+    addCalendarButton.addActionListener(listener);
+    actionListeners.add(listener);
+  }
+
+  private void notifyActionListeners(String actionCommand) {
+    ActionEvent event = new ActionEvent(this, ActionEvent.ACTION_PERFORMED, actionCommand);
+    for (ActionListener listener : actionListeners) {
+      listener.actionPerformed(event);
+    }
+  }
+
+  /**
+   * Updates the calendar dropdown with available calendars
+   */
   @Override
   public void updateCalendarDropdown(List<Calendar> calendars) {
     calendarDropdown.removeAllItems();
@@ -268,7 +638,9 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
-  /** Event handlers */
+  /**
+   * Event handlers
+   */
   @Override
   public void setOnCalendarSelection(Consumer<String> onCalendarSelection) {
     this.onCalendarSelection = onCalendarSelection;
@@ -359,4 +731,6 @@ public class CalendarView extends JFrame implements IView {
 
     return null;
   }
+
+
 }
