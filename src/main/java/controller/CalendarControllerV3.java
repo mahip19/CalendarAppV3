@@ -438,8 +438,15 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
   }
 
   @Override
-  public void onExportCalendar() {
-    // todo
+  public void onExportCalendar(String filename) {
+    Calendar activeCalendar = view.getActiveCalendar();
+    CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
+    String filepath = calendarService.exportCalendar(filename);
+    if (filepath != null) {
+      view.showMessage("Calendar exported to " + filepath);
+    } else {
+      view.showMessage("Error exporting calendar");
+    }
   }
 
     /*

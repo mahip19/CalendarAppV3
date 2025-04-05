@@ -1,0 +1,18 @@
+Subject,Start Date,Start Time,End Date,End Time,All Day Event,Description,Location,Private
+single1,04/05/2025,05:08 PM,04/05/2025,06:08 PM,False,,,True
+single2,04/05/2025,07:08 PM,04/05/2025,08:08 PM,False,,,True
+single3,04/05/2025,09:08 PM,04/05/2025,10:08 PM,False,,,True
+single4,04/05/2025,01:08 PM,04/05/2025,02:08 PM,False,,,True
+s1,04/01/2025,12:00 AM,04/01/2025,12:00 AM,False,this is a single event,,False
+r1,04/01/2025,02:00 AM,04/01/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/02/2025,02:00 AM,04/02/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/08/2025,02:00 AM,04/08/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/09/2025,02:00 AM,04/09/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/15/2025,02:00 AM,04/15/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/16/2025,02:00 AM,04/16/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/22/2025,02:00 AM,04/22/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/23/2025,02:00 AM,04/23/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/29/2025,02:00 AM,04/29/2025,03:00 AM,False,this is a recurring event,,True
+r1,04/30/2025,02:00 AM,04/30/2025,03:00 AM,False,this is a recurring event,,True
+r2,04/10/2025,12:00 AM,04/10/2025,12:00 AM,False,this is a recurring event with repeat count = 2,,False
+r2,04/11/2025,12:00 AM,04/11/2025,12:00 AM,False,this is a recurring event with repeat count = 2,,False

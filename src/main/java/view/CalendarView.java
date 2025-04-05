@@ -1,7 +1,6 @@
 package view;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -9,7 +8,6 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import javax.swing.*;
@@ -18,14 +16,12 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import model.calendar.AdapterCalendar;
 import model.calendar.Calendar;
 import model.calendar.Event;
-import view.components.CalendarDayPanel;
-import view.components.CalendarHeaderPanel;
 import view.delegates.EventDialogDelegate;
 import view.dialogs.AddCalendarDialog;
 import view.dialogs.AddEventDialog;
 import view.dialogs.EditEventDialog;
-import view.dialogs.EventDetailsDialog;
 import view.dialogs.EventsDialog;
+import view.dialogs.ExportCalendarDialog;
 import view.dialogs.MessageDialogs;
 import view.listeners.CalendarViewListener;
 
@@ -127,9 +123,15 @@ public class CalendarView extends JFrame implements IView {
       }
     });
 
-    exportButton.addActionListener(e ->
-            notifyListeners(CalendarViewListener::onExportCalendar)
-    );
+    exportButton.addActionListener(e -> {
+      ExportCalendarDialog dialog = new ExportCalendarDialog(this);
+      String filename = dialog.showDialog();
+      System.out.println("filename from export dialog: " + filename);
+
+      // Now notify listeners with the filename
+      notifyListeners(listener -> listener.onExportCalendar(filename));
+
+    });
   }
 
   private void changeMonth(int offset) {
@@ -193,7 +195,7 @@ public class CalendarView extends JFrame implements IView {
     dayButton.addActionListener(e -> {
       System.out.println("day clicked " + date + " in cal : "
               + ((AdapterCalendar) activeCalendar).getName());
-      showEventsForDay( date);
+      showEventsForDay(date);
     });
     return dayButton;
   }

@@ -61,5 +61,5 @@ public interface CalendarViewListener {
   /**
    * Called when the active calendar is to be exported.
    */
-  void onExportCalendar();
+  void onExportCalendar(String filename);
 }
