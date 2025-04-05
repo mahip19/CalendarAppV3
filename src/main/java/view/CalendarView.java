@@ -115,7 +115,9 @@ public class CalendarView extends JFrame implements IView {
     // Import/Export buttons
     importButton.addActionListener(e -> {
       JFileChooser fileChooser = new JFileChooser();
-      fileChooser.setFileFilter(new FileNameExtensionFilter("CSV Files", "csv"));
+      fileChooser.setFileFilter(new FileNameExtensionFilter("CSV Files",
+              "csv"));
+      fileChooser.setAcceptAllFileFilterUsed(false);
       int returnValue = fileChooser.showOpenDialog(this);
       if (returnValue == JFileChooser.APPROVE_OPTION) {
         File selectedFile = fileChooser.getSelectedFile();

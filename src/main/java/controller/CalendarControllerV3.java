@@ -1,10 +1,16 @@
 package controller;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -342,90 +348,90 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
                           Map<String, Object> updatedEventDetails) {
     Calendar activeCalendar = view.getActiveCalendar();
     //try {
-      System.out.println("editing event: " + eventName + " " + start + " " + end);
-      for (Map.Entry<String, Object> entry : updatedEventDetails.entrySet()) {
-        System.out.println(entry.getKey() + ": " + entry.getValue());
+    System.out.println("editing event: " + eventName + " " + start + " " + end);
+    for (Map.Entry<String, Object> entry : updatedEventDetails.entrySet()) {
+      System.out.println(entry.getKey() + ": " + entry.getValue());
+    }
+
+    CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
+    boolean editSuccess = true;
+    boolean isRecurring = updatedEventDetails.containsKey("repeats") &&
+            (boolean) updatedEventDetails.get("repeats");
+    // List of supported properties that can be edited
+    String[] properties = {"name", "description", "location", "public",
+            "startdatetime", "enddatetime"};
+
+    // Handle based on recurring status and edit options
+    if (!isRecurring) {
+      // For single events, update each property individually
+      for (String property : properties) {
+        if (updatedEventDetails.containsKey(property)) {
+          String value = updatedEventDetails.get(property).toString();
+          if (value.isEmpty()) {
+            continue;
+          }
+          System.out.println("eventname " + eventName + " property: " + property + " value: " + value);
+          boolean editstatus = calendarService.editSingleInstanceOfEvent(
+                  eventName, start, end, property, value);
+
+          if (editstatus && property.equals("name")) {
+            eventName = value;
+          }
+          System.out.println("editstatus: " + editstatus);
+          editSuccess &= editstatus;
+        }
       }
+    } else {
+      // For recurring events, check which edit mode was selected
+      boolean editAllInstances = updatedEventDetails.containsKey("editAllInstances") &&
+              (boolean) updatedEventDetails.get("editAllInstances");
+      boolean editThisAndFollowing = updatedEventDetails.containsKey("editThisAndFollowing") &&
+              (boolean) updatedEventDetails.get("editThisAndFollowing");
+      boolean editOnlyThis = updatedEventDetails.containsKey("editOnlyThis") &&
+              (boolean) updatedEventDetails.get("editOnlyThis");
+      boolean conflictingProp = false;
+      for (String property : properties) {
+        conflictingProp = property.equals("startdatetime") || property.equals("enddatetime");
+        if (updatedEventDetails.containsKey(property)) {
+          String value = updatedEventDetails.get(property).toString();
 
-      CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
-      boolean editSuccess = true;
-      boolean isRecurring = updatedEventDetails.containsKey("repeats") &&
-              (boolean) updatedEventDetails.get("repeats");
-      // List of supported properties that can be edited
-      String[] properties = {"name", "description", "location", "public",
-              "startdatetime", "enddatetime"};
-
-      // Handle based on recurring status and edit options
-      if (!isRecurring) {
-        // For single events, update each property individually
-        for (String property : properties) {
-          if (updatedEventDetails.containsKey(property)) {
-            String value = updatedEventDetails.get(property).toString();
-            if (value.isEmpty()) {
-              continue;
-            }
-            System.out.println("eventname " + eventName + " property: " + property + " value: " + value);
-            boolean editstatus = calendarService.editSingleInstanceOfEvent(
-                    eventName, start, end, property, value);
-
-            if (editstatus && property.equals("name")) {
+          if (editAllInstances && !conflictingProp) {
+            // Edit all events with the same name
+            boolean one = calendarService.editEventsWithSameName(eventName, property, value);
+            if (one && property.equals("name")) {
               eventName = value;
             }
-            System.out.println("editstatus: " + editstatus);
-            editSuccess &= editstatus;
-          }
-        }
-      } else {
-        // For recurring events, check which edit mode was selected
-        boolean editAllInstances = updatedEventDetails.containsKey("editAllInstances") &&
-                (boolean) updatedEventDetails.get("editAllInstances");
-        boolean editThisAndFollowing = updatedEventDetails.containsKey("editThisAndFollowing") &&
-                (boolean) updatedEventDetails.get("editThisAndFollowing");
-        boolean editOnlyThis = updatedEventDetails.containsKey("editOnlyThis") &&
-                (boolean) updatedEventDetails.get("editOnlyThis");
-        boolean conflictingProp = false;
-        for (String property : properties) {
-          conflictingProp = property.equals("startdatetime") || property.equals("enddatetime");
-          if (updatedEventDetails.containsKey(property)) {
-            String value = updatedEventDetails.get(property).toString();
-
-            if (editAllInstances && !conflictingProp) {
-              // Edit all events with the same name
-              boolean one = calendarService.editEventsWithSameName(eventName, property, value);
-              if (one && property.equals("name")) {
-                eventName = value;
-              }
-              System.out.println("one " + one + " " + eventName + " " + property + "  " + value);
-              editSuccess &= one;
-            } else if (editThisAndFollowing && !conflictingProp) {
-              // Edit this and following events
-              boolean two = calendarService
-                      .editEventsFromStartDateTime(eventName, start, property, value);
-              if (two && property.equals("name")) {
-                eventName = value;
-              }
-              System.out.println("two " + two + " " + eventName + " " + property + "  " + value);
-              editSuccess &= two;
-            } else if (editOnlyThis) {
-              // Edit only this instance
-              boolean three = calendarService
-                      .editSingleInstanceOfEvent(eventName, start, end, property, value);
-              if (three && property.equals("name")) {
-                eventName = value;
-              }
-              System.out.println("three " + three + " " + eventName + " " + property + "  " + value);
-              editSuccess &= three;
+            System.out.println("one " + one + " " + eventName + " " + property + "  " + value);
+            editSuccess &= one;
+          } else if (editThisAndFollowing && !conflictingProp) {
+            // Edit this and following events
+            boolean two = calendarService
+                    .editEventsFromStartDateTime(eventName, start, property, value);
+            if (two && property.equals("name")) {
+              eventName = value;
             }
+            System.out.println("two " + two + " " + eventName + " " + property + "  " + value);
+            editSuccess &= two;
+          } else if (editOnlyThis) {
+            // Edit only this instance
+            boolean three = calendarService
+                    .editSingleInstanceOfEvent(eventName, start, end, property, value);
+            if (three && property.equals("name")) {
+              eventName = value;
+            }
+            System.out.println("three " + three + " " + eventName + " " + property + "  " + value);
+            editSuccess &= three;
           }
         }
       }
+    }
 
-      if (editSuccess) {
-        view.showMessage("Event updated successfully!");
-        view.updateCalendarView();
-      } else {
-        view.showErrorMessage("Failed to update one or more event properties.");
-      }
+    if (editSuccess) {
+      view.showMessage("Event updated successfully!");
+      view.updateCalendarView();
+    } else {
+      view.showErrorMessage("Failed to update one or more event properties.");
+    }
     //} catch (Exception e) {
     //  ExceptionHandler.handleInvalidCommandException(e);
     // view.showErrorMessage("Failed to edit event: " + e.getMessage());
@@ -434,7 +440,180 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
 
   @Override
   public void onImportCalendar(File file) {
-    // todo
+    System.out.println("in controller onImportCalendar " + file.getName());
+    Calendar activeCalendar = view.getActiveCalendar();
+    CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
+    List<Event> eventsFromFile = createEventsFromFile(file);
+    if (eventsFromFile.isEmpty()) {
+      view.showMessage("No events were imported.");
+      return;
+    }
+    int totalEvents = eventsFromFile.size();
+    int importedEvents = 0;
+    for (Event event : eventsFromFile) {
+      if (calendarService.createEvent(event, true)) {
+        importedEvents++;
+      }
+    }
+    Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
+    view.setEventsMap(eventsMap);
+    view.updateCalendarView();
+    view.showMessage(String.format("Successfully imported %d out of %d events.",
+            importedEvents, totalEvents));
+  }
+
+  /**
+   * Creates Event objects from a CSV file.
+   *
+   * @param file The CSV file to parse
+   * @return List of Event objects
+   */
+  private List<Event> createEventsFromFile(File file) {
+    List<Event> events = new ArrayList<>();
+
+    try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+      String header = br.readLine();
+      if (header == null) {
+        throw new Exception("empty file");
+      }
+
+      String[] headers = header.split(",");
+
+      String[] expectedheaders = new String[]{
+              "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
+              "Description", "Location", "Private"};
+      for (int i = 0; i < headers.length; i++) {
+        if (!headers[i].equals(expectedheaders[i])) {
+          throw new Exception("invalid header: " + headers[i]);
+        }
+      }
+
+      Map<String, Object> eventData = new HashMap<>();
+
+      String line;
+      while ((line = br.readLine()) != null) {
+        // , seperated values
+        String[] colData = splitCSVCol(line);
+
+        // now, an event must have a title, start date, time, end date time
+        if (colData.length != expectedheaders.length) {
+          continue;
+        }
+        System.out.println("----");
+        for (String col : colData) {
+          System.out.println(col);
+        }
+        try {
+          // title, start d, s t, e d, e t, allday, desc, loca, pvt
+          String title = colData[0];
+          String startDate = colData[1];
+          String startTime = colData[2];
+          String endDate = colData[3];
+          String endTime = colData[4];
+          boolean allDay = colData[5].equals("TRUE");
+          String description = colData[6];
+          String location = colData[7];
+          boolean isPublic = colData[8].equals("public");
+
+          // Define your formatters for the specific formats
+          DateTimeFormatter dateFormatter1 = DateTimeFormatter.ofPattern("MM-dd-yyyy");
+          DateTimeFormatter dateFormatter2 = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+          DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+
+          // Parse start date
+          LocalDate parsedStartDate = null;
+          try {
+            parsedStartDate = LocalDate.parse(startDate, dateFormatter1);
+          } catch (DateTimeParseException e1) {
+            try {
+              parsedStartDate = LocalDate.parse(startDate, dateFormatter2);
+            } catch (DateTimeParseException e2) {
+              throw new Exception("Invalid start date format: " + startDate);
+            }
+          }
+
+          // Parse end date
+          LocalDate parsedEndDate = null;
+          try {
+            parsedEndDate = LocalDate.parse(endDate, dateFormatter1);
+          } catch (DateTimeParseException e1) {
+            try {
+              parsedEndDate = LocalDate.parse(endDate, dateFormatter2);
+            } catch (DateTimeParseException e2) {
+              throw new Exception("Invalid end date format: " + endDate);
+            }
+          }
+
+          // Parse times with defaults if empty
+          LocalTime parsedStartTime = LocalTime.of(0, 0); // Default to midnight
+          LocalTime parsedEndTime = LocalTime.of(23, 59); // Default to end of day
+
+          if (startTime != null && !startTime.isEmpty()) {
+            try {
+              parsedStartTime = LocalTime.parse(startTime, timeFormatter);
+            } catch (DateTimeParseException e) {
+              System.out.println("Warning: Could not parse start time, using default");
+            }
+          }
+
+          if (endTime != null && !endTime.isEmpty()) {
+            try {
+              parsedEndTime = LocalTime.parse(endTime, timeFormatter);
+            } catch (DateTimeParseException e) {
+              System.out.println("Warning: Could not parse end time, using default");
+            }
+          }
+
+          // Create LocalDateTime objects by combining date and time
+          LocalDateTime start = LocalDateTime.of(parsedStartDate, parsedStartTime);
+          LocalDateTime end = LocalDateTime.of(parsedEndDate, parsedEndTime);
+
+          // Handle all-day events
+          if (allDay) {
+            // For all-day events, set time to start of day for start and end of day for end
+            start = LocalDateTime.of(parsedStartDate, LocalTime.of(0, 0));
+            end = LocalDateTime.of(parsedEndDate, LocalTime.of(23, 59, 59));
+          }
+
+          Event e = EventFactory
+                  .createSingleEvent(title, start, end, description, location, isPublic);
+
+          events.add(e);
+        } catch (Exception e) {
+          System.out.println(e);
+        }
+      }
+
+    } catch (Exception e) {
+      System.out.println(e);
+    }
+
+    return events;
+  }
+
+  /**
+   * Splits a CSV line properly by handling quoted values. And returns an array of values.
+   *
+   * @param line comma seperated line from file.
+   * @return array of values.
+   */
+  private String[] splitCSVCol(String line) {
+    List<String> res = new ArrayList<>();
+    StringBuilder sb = new StringBuilder();
+    boolean quote = false;
+    for (int i = 0; i < line.length(); i++) {
+      char c = line.charAt(i);
+      if (c == '"') {
+        quote = !quote;
+      } else if (c == ',' && !quote) {
+        res.add(sb.toString());
+        sb = new StringBuilder();
+      } else {
+        sb.append(c);
+      }
+    }
+    res.add(sb.toString());
+    return res.toArray(new String[0]);
   }
 
   @Override
