@@ -4,6 +4,8 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,7 +28,7 @@ public class EventsDialog {
   private Event selectedEvent = null;
   private int result = CLOSE;
 
-  private Map<String, Object> eventDetails = null;
+  private Map<String, Object> eventDetails = new HashMap<>();
 
   public EventsDialog(Component parent, LocalDate date, List<Event> events) {
     this.parent = parent;
@@ -101,7 +103,32 @@ public class EventsDialog {
 
             if (details != null) {
               // Edit was requested
-              eventDetails = details;
+              String targetEventName = (String) details.get("name");
+              LocalDateTime targetEventStart = (LocalDateTime) details.get("start");
+              LocalDateTime targetEventEnd = (LocalDateTime) details.get("end");
+              Event targetEvent = null;
+              for (Event ievent : events) {
+                if (ievent.getName().equals(targetEventName)
+                        && ievent.getStartDateTime().equals(targetEventStart)
+                        && ievent.getEndDateTime().equals(targetEventEnd)) {
+                  targetEvent = ievent;
+                  break;
+                }
+              }
+              if (targetEvent != null) {
+                eventDetails.put("name", targetEventName);
+                eventDetails.put("start", targetEvent.getStartDateTime());
+                eventDetails.put("end", targetEvent.getEndDateTime());
+                eventDetails.put("description", targetEvent.getDescription());
+                eventDetails.put("location", targetEvent.getLocation());
+                eventDetails.put("public", targetEvent.isPublicEvent());
+                eventDetails.put("repeats", targetEvent.isRecurringEvent());
+                eventDetails.put("allday", targetEvent.isAllDayEvent());
+                eventDetails.put("repeatcount", targetEvent.getRepeatCount());
+                eventDetails.put("repeatdays", targetEvent.getRepeatDays());
+                eventDetails.put("repeatuntil", targetEvent.getRepeatUntil());
+              }
+              //eventDetails = details;
               result = EDIT_EVENT;
 
               // Close the parent dialog

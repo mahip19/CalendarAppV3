@@ -1,126 +1,123 @@
-  package controller;
+package controller;
 
-  import java.awt.event.ActionEvent;
-  import java.io.File;
-  import java.time.DayOfWeek;
-  import java.time.LocalDate;
-  import java.time.LocalDateTime;
-  import java.time.YearMonth;
-  import java.util.HashMap;
-  import java.util.HashSet;
-  import java.util.List;
-  import java.util.Map;
-  import java.util.Set;
-  import java.util.TimeZone;
+import java.io.File;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TimeZone;
 
-  import controller.service.CalendarService;
-  import controller.service.CalendarServiceImpl;
-  import controller.service.UserService;
-  import model.calendar.Calendar;
-  import model.calendar.Event;
-  import model.calendar.EventFactory;
-  import model.user.User;
-  import util.ExceptionHandler;
-  import view.ButtonListener;
-  import view.CalendarView;
-  import view.EventActionListener;
-  import view.IView;
-  import view.listeners.CalendarViewListener;
+import controller.service.CalendarService;
+import controller.service.CalendarServiceImpl;
+import controller.service.UserService;
+import model.calendar.Calendar;
+import model.calendar.Event;
+import model.calendar.EventFactory;
+import util.ExceptionHandler;
+import view.IView;
+import view.listeners.CalendarViewListener;
 
-  public class CalendarControllerV3 extends CalendarController implements CalendarViewListener {
+public class CalendarControllerV3 extends CalendarController implements CalendarViewListener {
 
-    private final IView view;
-    private final UserService userService;
-    //private CalendarService calendarService;
-    /**
-     * Initializes the service part of application.
-     *
-     * @param userService the service.
-     * @param readable
-     * @param appendable
-     */
-    public CalendarControllerV3(UserService userService, Readable readable, Appendable appendable,
-                                IView view) {
-      super(userService, readable, appendable);
-      this.view = view;
-      this.userService = userService;
-      //this.calendarService = calendarService;
-      view.addCalendarViewListener(this);
-      initializeView();
-      //configureButtonListener();
+  private final IView view;
+  private final UserService userService;
+  //private CalendarService calendarService;
+
+  /**
+   * Initializes the service part of application.
+   *
+   * @param userService the service.
+   * @param readable
+   * @param appendable
+   */
+  public CalendarControllerV3(UserService userService, Readable readable, Appendable appendable,
+                              IView view) {
+    super(userService, readable, appendable);
+    this.view = view;
+    this.userService = userService;
+    //this.calendarService = calendarService;
+    view.addCalendarViewListener(this);
+
+    //configureButtonListener();
+  }
+
+  /**
+   * Initializes the view with data from the model.
+   */
+  private void initializeView() {
+    // Load available calendars
+    List<Calendar> calendars = userService.getActiveCalendars();
+    view.updateCalendarDropdown(calendars);
+
+    // Set first calendar as active if available
+    if (!calendars.isEmpty()) {
+      Calendar firstCalendar = calendars.get(0);
+      view.setActiveCalendar(firstCalendar);
     }
 
-    /**
-     * Initializes the view with data from the model.
-     */
-    private void initializeView() {
-      // Load available calendars
-      List<Calendar> calendars = userService.getActiveCalendars();
-      view.updateCalendarDropdown(calendars);
+    // Display the view
+    view.makeVisible();
+  }
 
-      // Set first calendar as active if available
-      if (!calendars.isEmpty()) {
-        Calendar firstCalendar = calendars.get(0);
-        view.setActiveCalendar(firstCalendar);
+  /**
+   * Sets the active calendar and updates the view.
+   *
+   * @param calendar The calendar to set as active
+   */
+  private void setActiveCalendar(Calendar calendar) {
+    view.setActiveCalendar(calendar);
+
+    // Load events for the active calendar
+    Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(calendar);
+    view.setEventsMap(eventsMap);
+
+    // Update the view
+    view.updateCalendarView();
+  }
+
+  /**
+   * Finds a calendar by name.
+   *
+   * @param calendarName The name of the calendar to find
+   * @return The found calendar or null if not found
+   */
+  private Calendar findCalendarByName(String calendarName) {
+    return userService.useCalendar(calendarName);
+  }
+
+
+  private Map<LocalDate, List<Event>> getListOfEventsOnDay(Calendar theCalendar) {
+    Map<LocalDate, List<Event>> listOfEventsOnDay = new HashMap<>();
+    YearMonth month = YearMonth.from(LocalDate.now());
+    for (int day = 1; day <= month.lengthOfMonth(); day++) {
+      LocalDate date = month.atDay(day);
+      if (day == 2) {
+        Event e = EventFactory.createSingleEvent("single1", LocalDateTime.now(),
+                LocalDateTime.now().plusHours(1), "", "", false);
+        Event e2 = EventFactory.createSingleEvent("single2", LocalDateTime.now().plusHours(2),
+                LocalDateTime.now().plusHours(3), "", "", false);
+        Event e3 = EventFactory.createSingleEvent("single3", LocalDateTime.now().plusHours(4),
+                LocalDateTime.now().plusHours(5), "", "", false);
+        Event e4 = EventFactory.createSingleEvent("single4", LocalDateTime.now().minusHours(4),
+                LocalDateTime.now().minusHours(3), "", "", false);
+        System.out.println(calendar.addEvent(e, true));
+        System.out.println(calendar.addEvent(e2, true));
+        System.out.println(calendar.addEvent(e3, true));
+        System.out.println(calendar.addEvent(e4, true));
       }
-
-      // Display the view
-      view.makeVisible();
-    }
-
-    /**
-     * Sets the active calendar and updates the view.
-     * @param calendar The calendar to set as active
-     */
-    private void setActiveCalendar(Calendar calendar) {
-      view.setActiveCalendar(calendar);
-
-      // Load events for the active calendar
-      Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(calendar);
-      view.setEventsMap(eventsMap);
-
-      // Update the view
-      view.updateCalendarView();
-    }
-
-    /**
-     * Finds a calendar by name.
-     * @param calendarName The name of the calendar to find
-     * @return The found calendar or null if not found
-     */
-    private Calendar findCalendarByName(String calendarName) {
-      return userService.useCalendar(calendarName);
-    }
-
-
-
-    private Map<LocalDate, List<Event>> getListOfEventsOnDay(Calendar theCalendar) {
-      Map<LocalDate, List<Event>> listOfEventsOnDay = new HashMap<>();
-      YearMonth month = YearMonth.from(LocalDate.now());
-      for (int day = 1; day <= month.lengthOfMonth(); day++) {
-        LocalDate date = month.atDay(day);
-        if (day == 2) {
-          Event e = EventFactory.createSingleEvent("single1", LocalDateTime.now(),
-                  LocalDateTime.now().plusHours(1), "", "", false);
-          Event e2 = EventFactory.createSingleEvent("single2", LocalDateTime.now().plusHours(2),
-                  LocalDateTime.now().plusHours(3), "", "", false);
-          Event e3 = EventFactory.createSingleEvent("single3", LocalDateTime.now().plusHours(4),
-                  LocalDateTime.now().plusHours(5), "", "", false);
-          Event e4 = EventFactory.createSingleEvent("single4", LocalDateTime.now().minusHours(4),
-                  LocalDateTime.now().minusHours(3), "", "", false);
-          System.out.println(calendar.addEvent(e, true));
-          System.out.println(calendar.addEvent(e2, true));
-          System.out.println(calendar.addEvent(e3, true));
-          System.out.println(calendar.addEvent(e4, true));
-        }
-        List<Event> eventsOnDay = theCalendar.getEventsOnDate(date);
-        if (!eventsOnDay.isEmpty()) {
-          System.out.println("Events on day: (controller)" + eventsOnDay.size() + (calendar == null));
-        }
-        listOfEventsOnDay.put(date, eventsOnDay);
+      List<Event> eventsOnDay = theCalendar.getEventsOnDate(date);
+      if (!eventsOnDay.isEmpty()) {
+        System.out.println("Events on day: (controller)" + eventsOnDay.size() + (calendar == null));
       }
-      return listOfEventsOnDay;
+      listOfEventsOnDay.put(date, eventsOnDay);
     }
+    return listOfEventsOnDay;
+  }
 
     /*
     private void configureButtonListener() {
@@ -159,210 +156,274 @@
     }
     */
 
-    /**
-     * The go method of the application. The main class will pass control to this method
-     * and the rest of program execution begins from this method.
-     *
-     * @param args the command line arguments passed from the main method.
-     */
-    public void abracadabra(String[] args) {
-      // Check if the minimum number of arguments is provided
-      if (args.length < 2) {
-        this.view.makeVisible();
-        this.view.setActiveCalendar(calendar);
-        //this.view.setListOfEventsOnDay(this.getListOfEventsOnDay());
-        this.view.updateCalendarDropdown(userService.getActiveCalendars());
-        return;
-      }
+  /**
+   * The go method of the application. The main class will pass control to this method
+   * and the rest of program execution begins from this method.
+   *
+   * @param args the command line arguments passed from the main method.
+   */
+  public void abracadabra(String[] args) {
+    // Check if the minimum number of arguments is provided
+    if (args.length < 2) {
+      this.view.makeVisible();
+      this.view.setActiveCalendar(calendar);
+      initializeView();
+      //this.view.setListOfEventsOnDay(this.getListOfEventsOnDay());
+      this.view.updateCalendarDropdown(userService.getActiveCalendars());
+      return;
+    }
 
-      // Parse the mode argument (case-insensitive)
-      String mode = args[0].toLowerCase();
-      if (!mode.equals("--mode")) {
-        printUsage();
-        return;
-      }
+    // Parse the mode argument (case-insensitive)
+    String mode = args[0].toLowerCase();
+    if (!mode.equals("--mode")) {
+      printUsage();
+      return;
+    }
 
-      // Determine the mode and run the application accordingly
-      String modeType = args[1].toLowerCase();
-      switch (modeType) {
-        case "interactive":
-          // Run in interactive mode
-          interactiveMode();
-          break;
-        case "headless":
-          // Check if the file path is provided for headless mode
-          if (args.length < 3) {
-            writeMessage("Error: File path is required for headless mode.\n");
-            printUsage();
-            return;
-          }
-          String filepath = args[2];
-          // Run in headless mode
-          headlessMode(filepath);
-          break;
-        default:
-          System.out.println("Error: Invalid mode specified.");
+    // Determine the mode and run the application accordingly
+    String modeType = args[1].toLowerCase();
+    switch (modeType) {
+      case "interactive":
+        // Run in interactive mode
+        interactiveMode();
+        break;
+      case "headless":
+        // Check if the file path is provided for headless mode
+        if (args.length < 3) {
+          writeMessage("Error: File path is required for headless mode.\n");
           printUsage();
-          break;
-      }
+          return;
+        }
+        String filepath = args[2];
+        // Run in headless mode
+        headlessMode(filepath);
+        break;
+      default:
+        System.out.println("Error: Invalid mode specified.");
+        printUsage();
+        break;
     }
+  }
 
-    @Override
-    public void onCalendarSelected(String calendarName) {
-      Calendar calendar = findCalendarByName(calendarName);
-      if (calendar != null) {
-        setActiveCalendar(calendar);
-      }
+  @Override
+  public void onCalendarSelected(String calendarName) {
+    Calendar calendar = findCalendarByName(calendarName);
+    if (calendar != null) {
+      setActiveCalendar(calendar);
     }
+  }
 
-    @Override
-    public void onAddCalendar(String name, String timezone) {
+  @Override
+  public void onAddCalendar(String name, String timezone) {
+    try {
+      boolean addCal = userService.createCalendar(name,
+              TimeZone.getTimeZone(timezone));
+      Calendar newCalendar = userService.useCalendar(name);
+      // Update dropdown and set as active
+      List<Calendar> calendars = userService.getActiveCalendars();
+      view.updateCalendarDropdown(calendars);
+      setActiveCalendar(newCalendar);
+
+      view.showMessage("Calendar '" + name + "' created successfully.");
+    } catch (Exception e) {
+      view.showErrorMessage("Failed to create calendar: " + e.getMessage());
+    }
+  }
+
+  @Override
+  public void onMonthChanged(YearMonth newMonth) {
+    Calendar activeCalendar = view.getActiveCalendar();
+    if (activeCalendar != null) {
+      // Optionally refresh events if needed
+      Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
+      view.setEventsMap(eventsMap);
+    }
+  }
+
+  @Override
+  public void onDaySelected(LocalDate date) {
+    // todo
+  }
+
+  @Override
+  public void onAddEvent(LocalDate date, Map<String, Object> eventDetails) {
+    Calendar activeCalendar = view.getActiveCalendar();
+    if (activeCalendar != null) {
       try {
-        boolean addCal = userService.createCalendar(name,
-                TimeZone.getTimeZone(timezone));
-        Calendar newCalendar = userService.useCalendar(name);
-        // Update dropdown and set as active
-        List<Calendar> calendars = userService.getActiveCalendars();
-        view.updateCalendarDropdown(calendars);
-        setActiveCalendar(newCalendar);
 
-        view.showMessage("Calendar '" + name + "' created successfully.");
-      } catch (Exception e) {
-        view.showErrorMessage("Failed to create calendar: " + e.getMessage());
-      }
-    }
+        System.out.println("data from view in controller - add event");
+        for (Map.Entry<String, Object> entry : eventDetails.entrySet()) {
+          System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+        boolean eventCreated = false;
+        Event event = null;
+        boolean repeats = (boolean) eventDetails.get("repeats");
+        String eventName = eventDetails.get("title").toString();
+        String eventDescription = eventDetails.get("description").toString();
+        String eventLocation = eventDetails.get("location").toString();
+        boolean eventPublic = (boolean) eventDetails.get("public");
+        LocalDateTime start = (LocalDateTime) eventDetails.get("start");
+        LocalDateTime end = (LocalDateTime) eventDetails.get("end");
+        boolean isAllDay = (boolean) eventDetails.get("allday");
+        String repeatDays_str = null;
+        if (eventDetails.get("repeatdays") != null) {
+          repeatDays_str = eventDetails.get("repeatdays").toString();
+        }
+        Set<DayOfWeek> repeatDays = new HashSet<>();
+        if (repeatDays_str != null) {
+          repeatDays = parseWeekdays(repeatDays_str);
+        }
 
-    @Override
-    public void onMonthChanged(YearMonth newMonth) {
-      Calendar activeCalendar = view.getActiveCalendar();
-      if (activeCalendar != null) {
-        // Optionally refresh events if needed
+        Integer repeatCount = null;
+        if (eventDetails.get("repeatcount") != null) {
+          repeatCount = (Integer) eventDetails.get("repeatcount");
+        }
+        LocalDateTime repeatUntil = null;
+        if (eventDetails.get("repeatuntil") != null) {
+          repeatUntil = (LocalDateTime) eventDetails.get("repeatuntil");
+        }
+
+        CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
+        event = calendarService.buildEvent(eventName, start, end, isAllDay, repeats, repeatDays,
+                repeatCount, repeatUntil, eventDescription, eventLocation, eventPublic);
+        if (calendarService.createEvent(event, true)) {
+          eventCreated = true;
+        }
+
+        if (eventCreated) {
+          System.out.println("Event created successfully.");
+          view.showMessage("Event '" + eventName + "' created successfully.");
+        } else {
+          view.showMessage("Event '" + eventName + "' cannot be created.");
+        }
+
+        // Update events map and refresh view
         Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
         view.setEventsMap(eventsMap);
+        view.updateCalendarView();
+      } catch (Exception e) {
+        ExceptionHandler.handleInvalidCommandException(e);
+        view.showErrorMessage("Failed to create event: " + e.getMessage());
       }
     }
+  }
 
-    @Override
-    public void onDaySelected(LocalDate date) {
-      // todo
-    }
+  /**
+   * Converts string of weekdays to a hashset.
+   *
+   * @param weekdaysString string of weekdays.
+   * @return set of weekdays.
+   */
+  private Set<DayOfWeek> parseWeekdays(String weekdaysString) {
+    Map<String, DayOfWeek> dayMap = Map.of(
+            "M", DayOfWeek.MONDAY,
+            "T", DayOfWeek.TUESDAY,
+            "W", DayOfWeek.WEDNESDAY,
+            "Th", DayOfWeek.THURSDAY,
+            "F", DayOfWeek.FRIDAY,
+            "Sa", DayOfWeek.SATURDAY,
+            "Su", DayOfWeek.SUNDAY
+    );
 
-    @Override
-    public void onAddEvent(LocalDate date, Map<String, Object> eventDetails) {
-      Calendar activeCalendar = view.getActiveCalendar();
-      if (activeCalendar != null) {
-        try {
-
-          System.out.println("data from view in controller - add event");
-          for (Map.Entry<String, Object> entry : eventDetails.entrySet()) {
-            System.out.println(entry.getKey() + ": " + entry.getValue());
-          }
-          boolean eventCreated = false;
-          Event event = null;
-          boolean repeats = (boolean) eventDetails.get("repeats");
-          String eventName = eventDetails.get("title").toString();
-          String eventDescription = eventDetails.get("description").toString();
-          String eventLocation = eventDetails.get("location").toString();
-          boolean eventPublic = (boolean) eventDetails.get("public");
-          LocalDateTime start = (LocalDateTime) eventDetails.get("start");
-          LocalDateTime end = (LocalDateTime) eventDetails.get("end");
-          String repeatDays_str = null;
-          if (eventDetails.get("repeatdays") != null) {
-            repeatDays_str = eventDetails.get("repeatdays").toString();
-          }
-          Set<DayOfWeek> repeatDays = new HashSet<>();
-          if (repeatDays_str != null) {
-            repeatDays = parseWeekdays(repeatDays_str);
-          }
-
-          Integer repeatCount = null;
-          if (eventDetails.get("repeatcount") != null) {
-            repeatCount = (Integer) eventDetails.get("repeatcount");
-          }
-          LocalDateTime repeatUntil = null;
-          if (eventDetails.get("repeatuntil") != null) {
-            repeatUntil = (LocalDateTime) eventDetails.get("repeatuntil");
-          }
-          if (repeats) {
-            // recurring event
-            repeatCount = repeatCount == null ? 0 : repeatCount;
-            repeatUntil = repeatUntil == null ? end : repeatUntil;
-            System.out.println(repeatCount + " " + repeatUntil);
-            event = EventFactory.createRecurringEvent(eventName, start, end, eventDescription,
-                    eventLocation, eventPublic, repeatDays, repeatCount,
-                    repeatUntil);
-          } else {
-            // single event
-            event = EventFactory.createSingleEvent(eventName, start, end, eventDescription,
-                    eventLocation, eventPublic);
-          }
-
-          CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
-
-          if (calendarService.createEvent(event, true)) {
-            eventCreated = true;
-          }
-
-          if (eventCreated) {
-            System.out.println("Event created successfully.");
-            view.showMessage("Event '" + eventName + "' created successfully.");
-          } else {
-            view.showMessage("Event '" + eventName + "' cannot be created.");
-          }
-
-          // Update events map and refresh view
-          Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
-          view.setEventsMap(eventsMap);
-          view.updateCalendarView();
-        } catch (Exception e) {
-          ExceptionHandler.handleInvalidCommandException(e);
-          view.showErrorMessage("Failed to create event: " + e.getMessage());
-        }
+    Set<DayOfWeek> result = new HashSet<>();
+    String[] weekdays = weekdaysString.split(",");
+    for (String day : weekdays) {
+      DayOfWeek dow = dayMap.get(day.trim());
+      if (dow != null) {
+        result.add(dow);
       }
     }
-
-    /**
-     * Converts string of weekdays to a hashset.
-     * @param weekdaysString string of weekdays.
-     * @return set of weekdays.
-     */
-    private Set<DayOfWeek> parseWeekdays(String weekdaysString) {
-      Map<String, DayOfWeek> dayMap = Map.of(
-              "M", DayOfWeek.MONDAY,
-              "T", DayOfWeek.TUESDAY,
-              "W", DayOfWeek.WEDNESDAY,
-              "Th", DayOfWeek.THURSDAY,
-              "F", DayOfWeek.FRIDAY,
-              "Sa", DayOfWeek.SATURDAY,
-              "Su", DayOfWeek.SUNDAY
-      );
-
-      Set<DayOfWeek> result = new HashSet<>();
-      String[] weekdays = weekdaysString.split(",");
-      for (String day : weekdays) {
-        DayOfWeek dow = dayMap.get(day.trim());
-        if (dow != null) {
-          result.add(dow);
-        }
-      }
-      return result;
-    }
+    return result;
+  }
 
 
-    @Override
-    public void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end) {
+  @Override
+  public void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end,
+                          Map<String, Object> updatedEventDetails) {
+    Calendar activeCalendar = view.getActiveCalendar();
+    //try {
       System.out.println("editing event: " + eventName + " " + start + " " + end);
-    }
+      for (Map.Entry<String, Object> entry : updatedEventDetails.entrySet()) {
+        System.out.println(entry.getKey() + ": " + entry.getValue());
+      }
 
-    @Override
-    public void onImportCalendar(File file) {
-      // todo
-    }
+      CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
+      boolean editSuccess = true;
+      boolean isRecurring = updatedEventDetails.containsKey("repeats") &&
+              (boolean) updatedEventDetails.get("repeats");
 
-    @Override
-    public void onExportCalendar() {
-      // todo
-    }
+      // List of supported properties that can be edited
+      String[] properties = {"name", "description", "location", "public",
+              "startdatetime", "enddatetime"};
+
+      // Handle based on recurring status and edit options
+      if (!isRecurring) {
+        // For single events, update each property individually
+        for (String property : properties) {
+          if (updatedEventDetails.containsKey(property)) {
+            String value = updatedEventDetails.get(property).toString();
+            if (value.isEmpty()) {
+              continue;
+            }
+            System.out.println("property: " + property + " value: " + value);
+            System.out.println(calendarService.editSingleInstanceOfEvent(
+                    eventName, start, end, property, value));
+            //editSuccess &= calendarService.editSingleInstanceOfEvent(
+            //        eventName, start, end, property, value);
+          }
+        }
+      } else {
+        // For recurring events, check which edit mode was selected
+        boolean editAllInstances = updatedEventDetails.containsKey("editAllInstances") &&
+                (boolean) updatedEventDetails.get("editAllInstances");
+        boolean editThisAndFollowing = updatedEventDetails.containsKey("editThisAndFollowing") &&
+                (boolean) updatedEventDetails.get("editThisAndFollowing");
+        boolean editOnlyThis = updatedEventDetails.containsKey("editOnlyThis") &&
+                (boolean) updatedEventDetails.get("editOnlyThis");
+
+        for (String property : properties) {
+          if (!property.equals("start")
+                  && !property.equals("end")
+                  && updatedEventDetails.containsKey(property)) {
+            String value = updatedEventDetails.get(property).toString();
+
+            if (editAllInstances) {
+              // Edit all events with the same name
+              editSuccess &= calendarService.editEventsWithSameName(eventName, property, value);
+            } else if (editThisAndFollowing) {
+              // Edit this and following events
+              editSuccess &= calendarService.editEventsFromStartDateTime(
+                      eventName, start, property, value);
+            } else if (editOnlyThis) {
+              // Edit only this instance
+              editSuccess &= calendarService.editSingleInstanceOfEvent(
+                      eventName, start, end, property, value);
+            }
+          }
+        }
+      }
+
+      if (editSuccess) {
+        view.showMessage("Event updated successfully!");
+        view.updateCalendarView();
+      } else {
+        view.showErrorMessage("Failed to update one or more event properties.");
+      }
+    //} catch (Exception e) {
+    //  ExceptionHandler.handleInvalidCommandException(e);
+    // view.showErrorMessage("Failed to edit event: " + e.getMessage());
+    //}
+  }
+
+  @Override
+  public void onImportCalendar(File file) {
+    // todo
+  }
+
+  @Override
+  public void onExportCalendar() {
+    // todo
+  }
 
     /*
     class AddCalendarAction implements Runnable {
@@ -387,13 +448,14 @@
       }
     }
     */
-    /**
-     * Helper method to retrieve events for a specific date from the active calendar
-     */
-    private List<Event> getEventsForDate(LocalDate date) {
-      // This implementation depends on your Calendar model's API
-      return calendar.getEventsOnDate(date);
-    }
+
+  /**
+   * Helper method to retrieve events for a specific date from the active calendar
+   */
+  private List<Event> getEventsForDate(LocalDate date) {
+    // This implementation depends on your Calendar model's API
+    return calendar.getEventsOnDate(date);
+  }
 
     /*
     class DaySelectedAction implements Runnable {
@@ -444,5 +506,5 @@
     }
     */
 
-  }
+}
 

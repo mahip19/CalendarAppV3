@@ -49,7 +49,8 @@ public interface CalendarViewListener {
    * @param start event start time
    * @param end event end time
    */
-  void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end);
+  void onEditEvent(String eventName, LocalDateTime start, LocalDateTime end,
+                   Map<String, Object> updatedEventDetails);
 
   /**
    * Called when a calendar is to be imported.
