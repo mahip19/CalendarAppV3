@@ -6,6 +6,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -651,11 +652,13 @@ public class EditEventDialog {
 
     LocalDateTime start = startDate.toInstant()
             .atZone(ZoneId.systemDefault())
-            .toLocalDateTime();
+            .toLocalDateTime()
+            .truncatedTo(ChronoUnit.SECONDS);
 
     LocalDateTime end = endDate.toInstant()
             .atZone(ZoneId.systemDefault())
-            .toLocalDateTime();
+            .toLocalDateTime()
+            .truncatedTo(ChronoUnit.SECONDS);
 
     boolean isAllDay = allDayCheckBox.isSelected();
     boolean repeats = repeatsCheckBox.isSelected();

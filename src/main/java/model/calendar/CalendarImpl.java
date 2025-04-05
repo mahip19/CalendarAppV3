@@ -134,8 +134,14 @@ public class CalendarImpl implements Calendar {
 
     // check for conflicts with other events
     for (Event currentEvent : events) {
+      if (eventName.equals(currentEvent.getName())
+              && startDateTime.equals(currentEvent.getStartDateTime())
+              && endDateTime.equals(currentEvent.getEndDateTime())) {
+        continue;
+      }
       if (currentEvent.equals(tmpEvent)
               || ((AbstractEvent) tmpEvent).isConflicting(currentEvent)) {
+        System.out.println("case0");
         return false;
       }
     }
@@ -207,17 +213,20 @@ public class CalendarImpl implements Calendar {
 
           // start date should not be on some other day
           if (!newStartDateTime.toLocalDate().equals(event.getStartDateTime().toLocalDate())) {
+            System.out.println("case1");
             return false;
           }
 
           // start date times should not be after end date time
           if (newStartDateTime.isAfter(event.getEndDateTime())) {
+            System.out.println("case2 " + newStartDateTime + " " + event.getEndDateTime());
             return false;
           }
 
           event.setStartDateTime(newStartDateTime);
           return true;
         } catch (Exception e) {
+          System.out.println("case3");
           return false;
         }
       case "enddatetime":

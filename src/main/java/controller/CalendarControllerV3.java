@@ -351,7 +351,6 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
       boolean editSuccess = true;
       boolean isRecurring = updatedEventDetails.containsKey("repeats") &&
               (boolean) updatedEventDetails.get("repeats");
-
       // List of supported properties that can be edited
       String[] properties = {"name", "description", "location", "public",
               "startdatetime", "enddatetime"};
@@ -365,11 +364,15 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
             if (value.isEmpty()) {
               continue;
             }
-            System.out.println("property: " + property + " value: " + value);
-            System.out.println(calendarService.editSingleInstanceOfEvent(
-                    eventName, start, end, property, value));
-            //editSuccess &= calendarService.editSingleInstanceOfEvent(
-            //        eventName, start, end, property, value);
+            System.out.println("eventname " + eventName + " property: " + property + " value: " + value);
+            boolean editstatus = calendarService.editSingleInstanceOfEvent(
+                    eventName, start, end, property, value);
+
+            if (editstatus && property.equals("name")) {
+              eventName = value;
+            }
+            System.out.println("editstatus: " + editstatus);
+            editSuccess &= editstatus;
           }
         }
       } else {
@@ -380,24 +383,38 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
                 (boolean) updatedEventDetails.get("editThisAndFollowing");
         boolean editOnlyThis = updatedEventDetails.containsKey("editOnlyThis") &&
                 (boolean) updatedEventDetails.get("editOnlyThis");
-
+        boolean conflictingProp = false;
         for (String property : properties) {
-          if (!property.equals("start")
-                  && !property.equals("end")
-                  && updatedEventDetails.containsKey(property)) {
+          conflictingProp = property.equals("startdatetime") || property.equals("enddatetime");
+          if (updatedEventDetails.containsKey(property)) {
             String value = updatedEventDetails.get(property).toString();
 
-            if (editAllInstances) {
+            if (editAllInstances && !conflictingProp) {
               // Edit all events with the same name
-              editSuccess &= calendarService.editEventsWithSameName(eventName, property, value);
-            } else if (editThisAndFollowing) {
+              boolean one = calendarService.editEventsWithSameName(eventName, property, value);
+              if (one && property.equals("name")) {
+                eventName = value;
+              }
+              System.out.println("one " + one + " " + eventName + " " + property + "  " + value);
+              editSuccess &= one;
+            } else if (editThisAndFollowing && !conflictingProp) {
               // Edit this and following events
-              editSuccess &= calendarService.editEventsFromStartDateTime(
-                      eventName, start, property, value);
+              boolean two = calendarService
+                      .editEventsFromStartDateTime(eventName, start, property, value);
+              if (two && property.equals("name")) {
+                eventName = value;
+              }
+              System.out.println("two " + two + " " + eventName + " " + property + "  " + value);
+              editSuccess &= two;
             } else if (editOnlyThis) {
               // Edit only this instance
-              editSuccess &= calendarService.editSingleInstanceOfEvent(
-                      eventName, start, end, property, value);
+              boolean three = calendarService
+                      .editSingleInstanceOfEvent(eventName, start, end, property, value);
+              if (three && property.equals("name")) {
+                eventName = value;
+              }
+              System.out.println("three " + three + " " + eventName + " " + property + "  " + value);
+              editSuccess &= three;
             }
           }
         }
