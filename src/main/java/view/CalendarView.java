@@ -308,11 +308,6 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
-  @Override
-  public void removeCalendarViewListener(CalendarViewListener listener) {
-    listeners.remove(listener);
-  }
-
   private void notifyListeners(Consumer<CalendarViewListener> action) {
     for (CalendarViewListener listener : listeners) {
       action.accept(listener);

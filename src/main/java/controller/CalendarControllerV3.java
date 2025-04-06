@@ -254,6 +254,7 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
   @Override
   public void onAddEvent(LocalDate date, Map<String, Object> eventDetails) {
     Calendar activeCalendar = view.getActiveCalendar();
+    System.out.println(activeCalendar);
     if (activeCalendar != null) {
       try {
 
@@ -292,6 +293,7 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
         CalendarService calendarService = new CalendarServiceImpl(activeCalendar);
         event = calendarService.buildEvent(eventName, start, end, isAllDay, repeats, repeatDays,
                 repeatCount, repeatUntil, eventDescription, eventLocation, eventPublic);
+        System.out.println(event);
         if (calendarService.createEvent(event, true)) {
           eventCreated = true;
         }
@@ -300,6 +302,7 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
           System.out.println("Event created successfully.");
           view.showMessage("Event '" + eventName + "' created successfully.");
         } else {
+          System.out.println("Event not created successfully.");
           view.showMessage("Event '" + eventName + "' cannot be created.");
         }
 
@@ -427,7 +430,10 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     }
 
     if (editSuccess) {
+      System.out.println("editsuccess" + editSuccess);
       view.showMessage("Event updated successfully!");
+      Map<LocalDate, List<Event>> eventsMap = getListOfEventsOnDay(activeCalendar);
+      view.setEventsMap(eventsMap);
       view.updateCalendarView();
     } else {
       view.showErrorMessage("Failed to update one or more event properties.");

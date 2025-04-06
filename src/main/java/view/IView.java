@@ -65,9 +65,4 @@ public interface IView {
    */
   void addCalendarViewListener(CalendarViewListener listener);
 
-  /**
-   * Removes a listener for calendar view events.
-   * @param listener The listener to remove
-   */
-  void removeCalendarViewListener(CalendarViewListener listener);
 }
