@@ -1,10 +1,9 @@
 package view.delegates;
 
-import java.awt.*;
+import java.awt.Component;
+
 import java.time.LocalDate;
 import java.util.Map;
-
-import javax.swing.JComponent;
 
 import view.dialogs.AddEventDialog;
 

@@ -1,8 +1,19 @@
 package view.dialogs;
 
-import javax.swing.*;
+import javax.swing.JTextField;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+import javax.swing.SwingUtilities;
+import javax.swing.JLabel;
+import javax.swing.JDialog;
 import javax.swing.border.EmptyBorder;
-import java.awt.*;
+
+import java.awt.Component;
+import java.awt.Frame;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 
 /**
  * Dialog for exporting a calendar.
@@ -12,10 +23,18 @@ public class ExportCalendarDialog {
   private JTextField filenameField;
   private boolean exportConfirmed = false;
 
+  /**
+   * Initializes this dialog along with its parent component.
+   * @param parent the parent component.
+   */
   public ExportCalendarDialog(Component parent) {
     this.parent = parent;
   }
 
+  /**
+   * This method will be called by controller to fetch the filename given by user in this dialog.
+   * @return the filename.
+   */
   public String showDialog() {
     // Create custom dialog
     JDialog dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parent),

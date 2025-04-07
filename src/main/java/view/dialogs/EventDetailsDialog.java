@@ -2,13 +2,29 @@ package view.dialogs;
 
 import model.calendar.Event;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import java.awt.*;
-import java.time.LocalDateTime;
+import java.awt.Component;
+import java.awt.Frame;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.Font;
+
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import javax.swing.SwingUtilities;
+import javax.swing.JLabel;
+import javax.swing.JDialog;
+import javax.swing.JScrollPane;
+import javax.swing.border.EmptyBorder;
+
 
 /**
  * Dialog for displaying event details and providing options to edit or close.
@@ -131,9 +147,10 @@ public class EventDetailsDialog {
   }
 
   /**
-   * Helper method to add a row of information to the details panel
+   * Helper method to add a row of information to the details panel.
    */
-  private void addDetailRow(JPanel panel, GridBagConstraints gbc, int row, String label, String value) {
+  private void addDetailRow(JPanel panel, GridBagConstraints gbc, int row, String label,
+                            String value) {
     gbc.gridx = 0;
     gbc.gridy = row;
     gbc.gridwidth = 1;

@@ -1,6 +1,11 @@
 package view.dialogs;
 
-import java.awt.*;
+import java.awt.Component;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.FlowLayout;
+
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,7 +16,19 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.swing.*;
+import javax.swing.JTextField;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.JRadioButton;
+import javax.swing.SwingUtilities;
+import javax.swing.JSpinner;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.ButtonGroup;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SpinnerDateModel;
 
 /**
  * Dialog for adding a new event.
@@ -34,13 +51,22 @@ public class AddEventDialog extends Component {
   private JRadioButton endAfterCountRadio;
   private JSpinner endOnDateSpinner;
   private JSpinner endAfterCountSpinner;
-  private Component parent;
+  private final Component parent;
 
+  /**
+   * Initializes the parent component of this dialog and the date on which this dialog appears.
+   * @param parent the parent dialog.
+   * @param date the selected date.
+   */
   public AddEventDialog(Component parent, LocalDate date) {
     this.date = date;
     this.parent = parent;
   }
 
+  /**
+   * This public method returns a map of objects which includes all details of newly created event.
+   * @return a map of objects where each key represents an event property.
+   */
   public Map<String, Object> showDialog() {
     JPanel panel = createMainPanel();
     setupActionListeners();
@@ -312,7 +338,6 @@ public class AddEventDialog extends Component {
 
     // Add end information
     if (endOnDateRadio.isSelected()) {
-      SimpleDateFormat dateSdf = new SimpleDateFormat("yyyy-MM-dd");
       Date repeatUntilD = (Date) endOnDateSpinner.getValue();
       LocalDateTime repeatUntil = LocalDateTime.ofInstant(repeatUntilD.toInstant(),
               ZoneId.systemDefault());
@@ -345,7 +370,7 @@ public class AddEventDialog extends Component {
   }
 
   /**
-   * Creates a date spinner initialized with the given date
+   * Creates a date spinner initialized with the given date.
    *
    * @param date The date to initialize the spinner with
    * @return A configured JSpinner for date input
@@ -360,8 +385,7 @@ public class AddEventDialog extends Component {
   }
 
   /**
-   * Creates a date and time spinner initialized with the given date
-   *
+   * Creates a date and time spinner initialized with the given date.
    *
    * @param date The date to initialize the spinner with
    * @return A configured JSpinner for date and time input

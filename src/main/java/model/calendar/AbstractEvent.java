@@ -82,7 +82,9 @@ public abstract class AbstractEvent implements Event {
     LocalDateTime start2 = event2.getStartDateTime();
     LocalDateTime end1 = event1.getEndDateTime();
     LocalDateTime end2 = event2.getEndDateTime();
-
+    if ((start1.equals(start2) && end1.equals(end2))) {
+      return true;
+    }
     // Check if time slots overlap
     return !(end1.isBefore(start2) || start1.isAfter(end2)
             || end1.equals(start2) || start1.equals(end2));

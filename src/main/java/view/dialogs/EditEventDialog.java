@@ -1,14 +1,44 @@
 package view.dialogs;
 
-import java.awt.*;
-import java.text.SimpleDateFormat;
+
+import java.awt.Component;
+import java.awt.Frame;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.Window;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
-import javax.swing.*;
+import java.util.Map;
+import java.util.Set;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+
+import javax.swing.JTextField;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import javax.swing.JRadioButton;
+import javax.swing.SwingUtilities;
+import javax.swing.JSpinner;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JDialog;
+import javax.swing.JScrollPane;
+import javax.swing.ButtonGroup;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SpinnerDateModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -64,6 +94,10 @@ public class EditEventDialog {
     this.originalEventDetails = eventDetails;
   }
 
+  /**
+   * This method will be called by controller to fetch the updated details of an event.
+   * @return a map of updated event details where each key represents an event property.
+   */
   public Map<String, Object> showDialog() {
     System.out.println("originalEventDetails: " + originalEventDetails);
     for (Map.Entry<String, Object> entry : originalEventDetails.entrySet()) {
@@ -170,9 +204,9 @@ public class EditEventDialog {
    */
   private int showRecurringEditOptionsDialog() {
     String[] options = {
-            "Edit all events with this name",
-            "Edit this and following events",
-            "Edit only this event"
+        "Edit all events with this name",
+        "Edit this and following events",
+        "Edit only this event"
     };
 
     String message = "This is a recurring event. How would you like to apply your changes?";
@@ -261,7 +295,7 @@ public class EditEventDialog {
   }
 
   /**
-   * Selects day checkboxes based on a string like "M,W,F"
+   * Selects day checkboxes based on a string like "M,W,F".
    */
   private void selectDaysFromString(String daysString) {
     String[] days = daysString.split(",");
@@ -289,12 +323,15 @@ public class EditEventDialog {
         case "Su":
           dayCheckboxes[6].setSelected(true);
           break;
+        default:
+          // do nothing
+          break;
       }
     }
   }
 
   /**
-   * Selects day checkboxes based on a Set of DayOfWeek values
+   * Selects day checkboxes based on a Set of DayOfWeek values.
    */
   private void selectDaysFromDayOfWeekSet(Set<DayOfWeek> days) {
     for (DayOfWeek day : days) {
@@ -325,7 +362,7 @@ public class EditEventDialog {
   }
 
   /**
-   * Sets a date spinner to a specific date
+   * Sets a date spinner to a specific date.
    */
   private void setDateSpinner(JSpinner spinner, LocalDate date) {
     Calendar calendar = Calendar.getInstance();
@@ -362,7 +399,8 @@ public class EditEventDialog {
     if (isValid) {
       errorLabel.setVisible(false);
     } else {
-      errorLabel.setText("<html>" + errors.toString().replace("\n", "<br>") + "</html>");
+      errorLabel.setText("<html>" + errors.toString().replace("\n", "<br>")
+              + "</html>");
       errorLabel.setVisible(true);
     }
 
@@ -532,7 +570,8 @@ public class EditEventDialog {
     endOnDateSpinner = createDateSpinner(defaultEndDate);
 
     // End after count spinner
-    SpinnerNumberModel countModel = new SpinnerNumberModel(1, 1, 100, 1);
+    SpinnerNumberModel countModel = new SpinnerNumberModel(1, 1, 100,
+            1);
     endAfterCountSpinner = new JSpinner(countModel);
     JLabel occurrencesLabel = new JLabel("occurrences");
 
@@ -717,6 +756,9 @@ public class EditEventDialog {
           case "Su":
             repeatDays.add(DayOfWeek.SUNDAY);
             break;
+          default:
+            // do nothing
+            break;
         }
       }
     }
@@ -736,21 +778,23 @@ public class EditEventDialog {
   }
 
   /**
-   * Creates a date spinner initialized with the given date
+   * Creates a date spinner initialized with the given date.
    */
   private JSpinner createDateSpinner(LocalDate date) {
     Calendar calendar = Calendar.getInstance();
-    calendar.set(date.getYear(), date.getMonthValue() - 1, date.getDayOfMonth(), 0, 0, 0);
+    calendar.set(date.getYear(), date.getMonthValue() - 1, date.getDayOfMonth(),
+            0, 0, 0);
     Date initialDate = calendar.getTime();
 
-    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null, Calendar.DAY_OF_MONTH);
+    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null,
+            Calendar.DAY_OF_MONTH);
     JSpinner spinner = new JSpinner(model);
     spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd"));
     return spinner;
   }
 
   /**
-   * Creates a date and time spinner initialized with the given date/time
+   * Creates a date and time spinner initialized with the given date/time.
    */
   private JSpinner createDateTimeSpinner(LocalDateTime dateTime) {
     Calendar calendar = Calendar.getInstance();
@@ -762,7 +806,8 @@ public class EditEventDialog {
             0);
     Date initialDate = calendar.getTime();
 
-    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null, Calendar.MINUTE);
+    SpinnerDateModel model = new SpinnerDateModel(initialDate, null, null,
+            Calendar.MINUTE);
     JSpinner spinner = new JSpinner(model);
     spinner.setEditor(new JSpinner.DateEditor(spinner, "yyyy-MM-dd HH:mm"));
     return spinner;

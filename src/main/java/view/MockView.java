@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -91,7 +90,7 @@ public class MockView implements IView {
   // Helper methods to simulate user actions in tests
 
   /**
-   * Simulates selecting a calendar from the dropdown
+   * Simulates selecting a calendar from the dropdown.
    */
   public void simulateCalendarSelection(String calendarName) {
     for (CalendarViewListener listener : listeners) {
@@ -100,7 +99,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates adding a new calendar
+   * Simulates adding a new calendar.
    */
   public void simulateAddCalendar(String calendarName, String timezone) {
     for (CalendarViewListener listener : listeners) {
@@ -109,7 +108,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates adding a new event
+   * Simulates adding a new event.
    */
   public void simulateAddEvent(LocalDate date, Map<String, Object> eventDetails) {
     for (CalendarViewListener listener : listeners) {
@@ -118,7 +117,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates editing an event
+   * Simulates editing an event.
    */
   public void simulateEditEvent(String eventName, LocalDateTime start, LocalDateTime end,
                                 Map<String, Object> updatedDetails) {
@@ -128,7 +127,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates changing the month
+   * Simulates changing the month.
    */
   public void simulateMonthChange(YearMonth newMonth) {
     for (CalendarViewListener listener : listeners) {
@@ -137,7 +136,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates importing a calendar
+   * Simulates importing a calendar.
    */
   public void simulateImportCalendar(java.io.File file) {
     for (CalendarViewListener listener : listeners) {
@@ -146,7 +145,7 @@ public class MockView implements IView {
   }
 
   /**
-   * Simulates exporting a calendar
+   * Simulates exporting a calendar.
    */
   public void simulateExportCalendar(String filename) {
     for (CalendarViewListener listener : listeners) {
@@ -154,7 +153,7 @@ public class MockView implements IView {
     }
   }
 
-  // Getter methods for verifying method calls and parameters in tests
+  // Getter methods for verifying method calls and parameters in tests.
 
   public boolean wasMakeVisibleCalled() {
     return makeVisibleCalled;
@@ -209,6 +208,10 @@ public class MockView implements IView {
   }
 
   // Method to reset all tracking variables for fresh tests
+
+  /**
+   * This method resets the flags of mock view.
+   */
   public void reset() {
     makeVisibleCalled = false;
     updateCalendarViewCalled = false;

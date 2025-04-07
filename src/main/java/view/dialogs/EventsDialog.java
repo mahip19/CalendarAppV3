@@ -1,6 +1,11 @@
 package view.dialogs;
 
-import java.awt.*;
+import java.awt.Component;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Window;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
@@ -9,7 +14,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.*;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.JLabel;
+import javax.swing.JDialog;
+import javax.swing.JScrollPane;
+import javax.swing.JList;
+import javax.swing.SwingConstants;
 
 import model.calendar.Event;
 
@@ -30,12 +42,23 @@ public class EventsDialog {
 
   private Map<String, Object> eventDetails = new HashMap<>();
 
+  /**
+   * Initializes this dialog along with its parent component, the date on which this dialog appears
+   * and the list of events on that day.
+   * @param parent the parent component.
+   * @param date the date.
+   * @param events events happening on that date.
+   */
   public EventsDialog(Component parent, LocalDate date, List<Event> events) {
     this.parent = parent;
     this.date = date;
     this.events = events;
   }
 
+  /**
+   * This is a public facing method which returns the choice made by user back to controller.
+   * @return choice - 1 if add event was clicked.
+   */
   public int showDialog() {
     // Create the content panel
     JPanel contentPanel = createContentPanel();
@@ -143,14 +166,6 @@ public class EventsDialog {
     });
 
     return contentPanel;
-  }
-
-  /**
-   * Returns the selected event for editing
-   * @return The Event object that was selected for editing
-   */
-  public Event getSelectedEvent() {
-    return selectedEvent;
   }
 
   public Map<String, Object> getEventDetails() {

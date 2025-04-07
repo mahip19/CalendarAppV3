@@ -1,13 +1,17 @@
 package view.dialogs;
 
-import java.awt.*;
+import java.awt.Component;
+import java.awt.GridLayout;
+
 import java.util.TimeZone;
 
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.JLabel;
+import javax.swing.JComboBox;
+
+
 
 /**
  * Dialog for adding a new calendar.
@@ -15,10 +19,19 @@ import javax.swing.JTextField;
 public class AddCalendarDialog {
   private final Component parent;
 
+  /**
+   * This initializes the parent component.
+   * @param parent the parent component.
+   */
   public AddCalendarDialog(Component parent) {
     this.parent = parent;
   }
 
+  /**
+   * This method will be called by controller to fetch the two input data given by user.
+   * calendar name and calendar timezone.
+   * @return an array containing calendar name and timezone.
+   */
   public String[] showDialog() {
     JPanel panel = new JPanel(new GridLayout(0, 1));
 

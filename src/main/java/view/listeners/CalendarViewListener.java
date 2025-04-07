@@ -31,12 +31,6 @@ public interface CalendarViewListener {
   void onMonthChanged(YearMonth newMonth);
 
   /**
-   * Called when a day is selected.
-   * @param date The selected date
-   */
-  void onDaySelected(LocalDate date);
-
-  /**
    * Called when an event is to be added.
    * @param date The date for the new event
    * @param eventDetails The details of the event

@@ -1,6 +1,11 @@
 package view;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.Font;
+
 import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -10,8 +15,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-import javax.swing.*;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.SwingConstants;
+import javax.swing.JFileChooser;
+import javax.swing.BorderFactory;
 
 import model.calendar.AdapterCalendar;
 import model.calendar.Calendar;
@@ -44,7 +56,6 @@ public class CalendarView extends JFrame implements IView {
   private YearMonth currentMonth;
   private Map<LocalDate, List<Event>> eventsMap;
   private final List<CalendarViewListener> listeners;
-  private final EventDialogDelegate eventDialogDelegate;
 
   /**
    * Constructs the Calendar GUI.
@@ -57,7 +68,7 @@ public class CalendarView extends JFrame implements IView {
 
     listeners = new ArrayList<>();
     currentMonth = YearMonth.now();
-    eventDialogDelegate = new EventDialogDelegate(this);
+    EventDialogDelegate eventDialogDelegate = new EventDialogDelegate(this);
 
     // Create top control panel
     JPanel topPanel = new JPanel(new FlowLayout());
@@ -108,7 +119,8 @@ public class CalendarView extends JFrame implements IView {
       AddCalendarDialog dialog = new AddCalendarDialog(this);
       String[] result = dialog.showDialog();
       if (result != null) {
-        notifyListeners(listener -> listener.onAddCalendar(result[0], result[1]));
+        notifyListeners(
+            listener -> listener.onAddCalendar(result[0], result[1]));
       }
     });
 

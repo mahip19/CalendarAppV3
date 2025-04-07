@@ -1051,4 +1051,21 @@ public class TestForModel {
     assertTrue(calendar.addEvent(recur1, true));
     assertTrue(calendar.isUserBusy(startDateTime.plusMonths(2)));
   }
+
+  @Test
+  public void testEventsSameTime() {
+    Event simpleEvent1 = new EventBuilder("simpl1", startDateTime)
+            .withEndDateTime(endDateTime)
+            .build();
+    Event simpleEvent2 = new EventBuilder("simpl2", startDateTime)
+            .withEndDateTime(endDateTime)
+            .build();
+    Event simpleEvent3 = new EventBuilder("simpl3", startDateTime.plusHours(10))
+            .withEndDateTime(endDateTime.plusHours(10))
+            .build();
+    calendar = new CalendarImpl();
+    assertTrue(calendar.addEvent(simpleEvent1, true));
+    assertFalse(calendar.addEvent(simpleEvent2, true));
+    assertTrue(calendar.addEvent(simpleEvent3, true));
+  }
 }

@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.TimeZone;
 
-import javax.swing.*;
-
 import controller.commands.CommandHandler;
 import controller.commands.CreateCalendarHandler;
 import controller.commands.UseCalendarHandler;
@@ -175,9 +173,10 @@ public class CalendarController implements IController {
 
   /**
    * This method takes in command and starts processing with the help of a handler.
+   *
    * @param command the command
    */
-  public String processCommand(String command) {
+  public void processCommand(String command) {
     // delegate processing of comamnd to command handler
     CommandHandler handler = CommandFactory.getHandler(command);
     if (handler == null) {
@@ -187,7 +186,7 @@ public class CalendarController implements IController {
       if (!(handler instanceof CreateCalendarHandler || handler instanceof UseCalendarHandler)) {
         if (!userService.isUsingACalendar()) {
           System.out.println("Create or Use a calendar before proceeding further.");
-          return "";
+          return;
         }
       }
       if (handler instanceof UseCalendarHandler) {
@@ -200,6 +199,5 @@ public class CalendarController implements IController {
 
       handler.execute(calendarService, userService);
     }
-    return "";
   }
 }

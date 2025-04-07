@@ -1,16 +1,21 @@
 package controller;
 
+/**
+ * This is a controller interface which will be used by different controllers.
+ * This interface provides methods for processing a command request and the public
+ * facing method to start to program.
+ */
 public interface IController {
   /**
-   * Process a given string command and return status or error as a string
+   * Process a given string command and return status or error as a string.
    *
-   * @param command the command given, including any parameters (e.g. "move 3")
-   * @return status or error message
+   * @param command the command given.
    */
-  String processCommand(String command);
+  void processCommand(String command);
 
   /**
-   * Start the program, i.e. give control to the controller
+   * Start the program, i.e. give control to the controller.
+   * @param args the command line arguments.
    */
   void abracadabra(String[] args);
 }
