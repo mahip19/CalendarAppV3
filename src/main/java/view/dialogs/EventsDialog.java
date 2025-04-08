@@ -93,6 +93,13 @@ public class EventsDialog {
     return result;
   }
 
+  /**
+   * Creates the main content panel for the dialog.
+   * This panel includes an events list with a double-click listener for showing event details
+   * and an instructions label.
+   *
+   * @return A configured panel containing the event list and instructions
+   */
   private JPanel createContentPanel() {
     // Create event list
     String[] eventNames = new String[events.size()];
@@ -164,10 +171,16 @@ public class EventsDialog {
         }
       }
     });
-
     return contentPanel;
   }
 
+  /**
+   * Gets the details of the event selected for editing.
+   * This method is called when EDIT_EVENT is returned from showDialog.
+   *
+   * @return A map containing details of the selected event, or an empty map if no event
+   * was selected
+   */
   public Map<String, Object> getEventDetails() {
     return eventDetails;
   }

@@ -101,6 +101,10 @@ public class CalendarView extends JFrame implements IView {
     add(calendarPanel, BorderLayout.CENTER);
   }
 
+  /**
+   * Sets up action listeners for the UI components in the calendar view.
+   * This includes navigation buttons, calendar dropdown, and import/export buttons.
+   */
   private void setupActionListeners() {
     // Navigation buttons
     prevMonthButton.addActionListener(e -> changeMonth(-1));
@@ -148,6 +152,11 @@ public class CalendarView extends JFrame implements IView {
     });
   }
 
+  /**
+   * Changes the displayed month by a specified offset and notifies listeners.
+   *
+   * @param offset The number of months to move forward (positive) or backward (negative)
+   */
   private void changeMonth(int offset) {
     currentMonth = currentMonth.plusMonths(offset);
     updateCalendarView();
@@ -204,6 +213,14 @@ public class CalendarView extends JFrame implements IView {
     calendarPanel.repaint();
   }
 
+  /**
+   * Creates a day button with appropriate styling and event handlers.
+   *
+   * @param day The day number (1-31)
+   * @param date The full date corresponding to the day
+   * @param today Today's date for highlighting the current day
+   * @return A configured JButton for the specified day
+   */
   private JButton getJButton(int day, LocalDate date, LocalDate today) {
     JButton dayButton = getDayButton(day, date, today);
     dayButton.addActionListener(e -> {
@@ -214,6 +231,14 @@ public class CalendarView extends JFrame implements IView {
     return dayButton;
   }
 
+  /**
+   * Creates a styled button for a calendar day with appropriate visual formatting.
+   *
+   * @param day The day number (1-31)
+   * @param date The full date corresponding to the day
+   * @param today Today's date for highlighting the current day
+   * @return A formatted JButton for the specified day
+   */
   private static JButton getDayButton(int day, LocalDate date, LocalDate today) {
     JButton dayButton = new JButton(String.valueOf(day));
 
@@ -232,6 +257,11 @@ public class CalendarView extends JFrame implements IView {
     return dayButton;
   }
 
+  /**
+   * Shows events for a selected day and handles user actions on the events dialog.
+   *
+   * @param date The selected date to show events for
+   */
   private void showEventsForDay(LocalDate date) {
     List<Event> events = eventsMap != null ? eventsMap.getOrDefault(date, new ArrayList<>()) :
             new ArrayList<>();
@@ -256,6 +286,12 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
+  /**
+   * Shows the edit event dialog and notifies listeners if changes are made.
+   *
+   * @param eventDetails Details of the event to be edited
+   * @param date The date of the event
+   */
   private void showEditEventDialog(Map<String, Object> eventDetails, LocalDate date) {
     String name = eventDetails.get("name").toString();
     LocalDateTime start = (LocalDateTime) eventDetails.get("start");
@@ -270,6 +306,11 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
+  /**
+   * Shows the add event dialog and notifies listeners if a new event is created.
+   *
+   * @param date The date for which to add an event
+   */
   private void showAddEventDialog(LocalDate date) {
     AddEventDialog dialog = new AddEventDialog(this, date);
     Map<String, Object> eventDetails = dialog.showDialog();
@@ -320,6 +361,11 @@ public class CalendarView extends JFrame implements IView {
     }
   }
 
+  /**
+   * Notifies all registered listeners with a specified action.
+   *
+   * @param action The consumer function to execute on each listener
+   */
   private void notifyListeners(Consumer<CalendarViewListener> action) {
     for (CalendarViewListener listener : listeners) {
       action.accept(listener);

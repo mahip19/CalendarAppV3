@@ -204,9 +204,9 @@ public class EditEventDialog {
    */
   private int showRecurringEditOptionsDialog() {
     String[] options = {
-        "Edit all events with this name",
-        "Edit this and following events",
-        "Edit only this event"
+        "All events",
+        "This and following events",
+        "This event"
     };
 
     String message = "This is a recurring event. How would you like to apply your changes?";
@@ -370,6 +370,11 @@ public class EditEventDialog {
     spinner.setValue(calendar.getTime());
   }
 
+  /**
+   * Validates the input f`ields and displays error messages if required fields are missing.
+   *
+   * @return true if all inputs are valid, false otherwise
+   */
   private boolean validateInput() {
     StringBuilder errors = new StringBuilder();
 
@@ -407,6 +412,11 @@ public class EditEventDialog {
     return isValid;
   }
 
+  /**
+   * Creates the main panel for the dialog with all input fields.
+   *
+   * @return A configured panel containing all dialog components
+   */
   private JPanel createMainPanel() {
     JPanel panel = new JPanel(new GridBagLayout());
     GridBagConstraints gbc = new GridBagConstraints();
@@ -420,6 +430,13 @@ public class EditEventDialog {
     return panel;
   }
 
+  /**
+   * Adds basic event information fields to the panel.
+   * Includes title, description, location, and visibility settings.
+   *
+   * @param panel The panel to add components to
+   * @param gbc The grid bag constraints for layout
+   */
   private void addBasicInfoFields(JPanel panel, GridBagConstraints gbc) {
     // Title field (required)
     titleField = new JTextField(20);
@@ -462,6 +479,13 @@ public class EditEventDialog {
     addLabelAndComponent(panel, gbc, 3, "Visibility:", visibilityPanel);
   }
 
+  /**
+   * Adds date and time fields to the panel.
+   * Includes start/end datetime fields and options for all-day and repeating events.
+   *
+   * @param panel The panel to add components to
+   * @param gbc The grid bag constraints for layout
+   */
   private void addDateTimeFields(JPanel panel, GridBagConstraints gbc) {
     // Start datetime (required)
     startDateSpinner = createDateTimeSpinner(startDateTime);
@@ -502,6 +526,12 @@ public class EditEventDialog {
     panel.add(repeatsCheckBox, gbc);
   }
 
+  /**
+   * Adds recurring event options to the panel.
+   *
+   * @param panel The panel to add components to
+   * @param gbc The grid bag constraints for layout
+   */
   private void addRepeatOptions(JPanel panel, GridBagConstraints gbc) {
     repeatPanel = createRepeatOptionsPanel();
 
@@ -513,6 +543,11 @@ public class EditEventDialog {
     panel.add(repeatPanel, gbc);
   }
 
+  /**
+   * Creates a panel with options for recurring events.
+   *
+   * @return A panel containing repeating event options
+   */
   private JPanel createRepeatOptionsPanel() {
     JPanel repeatPanel = new JPanel(new GridBagLayout());
     GridBagConstraints repeatGbc = new GridBagConstraints();
@@ -528,6 +563,12 @@ public class EditEventDialog {
     return repeatPanel;
   }
 
+  /**
+   * Adds weekday checkboxes to the repeat options panel.
+   *
+   * @param repeatPanel The panel to add components to
+   * @param repeatGbc The grid bag constraints for layout
+   */
   private void addWeekdayCheckboxes(JPanel repeatPanel, GridBagConstraints repeatGbc) {
     JLabel daysLabel = new JLabel("Days:*");
     daysLabel.setForeground(Color.BLACK);
@@ -549,6 +590,12 @@ public class EditEventDialog {
     repeatPanel.add(weekdaysPanel, repeatGbc);
   }
 
+  /**
+   * Adds end condition options to the repeat options panel.
+   *
+   * @param repeatPanel The panel to add components to
+   * @param repeatGbc The grid bag constraints for layout
+   */
   private void addEndOptions(JPanel repeatPanel, GridBagConstraints repeatGbc) {
     JLabel endsLabel = new JLabel("Ends:");
     repeatGbc.gridx = 0;
@@ -597,6 +644,15 @@ public class EditEventDialog {
     repeatPanel.add(endAfterCountPanel, repeatGbc);
   }
 
+  /**
+   * Helper method to add a label and component to a panel.
+   *
+   * @param panel The panel to add components to
+   * @param gbc The grid bag constraints for layout
+   * @param row The row in the grid to place the components
+   * @param labelText The text for the label
+   * @param component The component to add next to the label
+   */
   private void addLabelAndComponent(JPanel panel, GridBagConstraints gbc, int row,
                                     String labelText, Component component) {
     JLabel label = new JLabel(labelText);
@@ -610,6 +666,9 @@ public class EditEventDialog {
     panel.add(component, gbc);
   }
 
+  /**
+   * Sets up action listeners for form components to handle user interactions.
+   */
   private void setupActionListeners() {
     // Add document listener to title field for validation
     titleField.getDocument().addDocumentListener(new DocumentListener() {
@@ -678,6 +737,11 @@ public class EditEventDialog {
     }
   }
 
+  /**
+   * Collects all event details from the dialog fields into a map.
+   *
+   * @return A map containing all event details from the form
+   */
   private Map<String, Object> collectEventDetails() {
     // Basic event details
     String title = titleField.getText().trim();
@@ -721,6 +785,11 @@ public class EditEventDialog {
     return eventDetails;
   }
 
+  /**
+   * Adds recurring event details to the event details map.
+   *
+   * @param eventDetails The map to add repeat details to
+   */
   private void addRepeatDetails(Map<String, Object> eventDetails) {
     // Get selected weekdays
     Set<DayOfWeek> repeatDays = new HashSet<>();

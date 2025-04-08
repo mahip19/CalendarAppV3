@@ -6,34 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="653a1ead-32ff-4e57-b655-0c1dbdc4b569" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/CalendarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/IController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/IController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/ButtonListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/EventActionListener.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/MockView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/MockView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/components/CalendarDayPanel.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/components/CalendarHeaderPanel.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/delegates/EventDialogDelegate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/delegates/EventDialogDelegate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/AddCalendarDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/AddCalendarDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/AddEventDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/AddEventDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventDetailsDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EventDetailsDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/ExportCalendarDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/ExportCalendarDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/MessageDialogs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/MessageDialogs.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/listeners/CalendarViewListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/listeners/CalendarViewListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/TestForModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestForModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/service/UserService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/service/UserServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/service/UserServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/AbstractEvent.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/AbstractEvent.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/view/CalendarView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/CalendarView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/view/IView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/IView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,9 +40,12 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.CalendarApp.executor": "Run",
+    "JUnit.TestForControllerViewMock.executor": "Run",
     "JUnit.TestForControllerViewMock.testAddCalendar.executor": "Run",
     "JUnit.TestForControllerViewMock.testAddEvent.executor": "Run",
     "JUnit.TestForControllerViewMock.testEditEvent.executor": "Run",
+    "JUnit.TestForControllerViewMock.testExportCalendar.executor": "Run",
+    "JUnit.TestForControllerViewMock.testImportCalendar.executor": "Run",
     "JUnit.TestForModel.testEventsSameTime.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -80,20 +61,12 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.TestForModel.testEventsSameTime">
-    <configuration name="CalendarApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="CalendarApp" />
-      <module name="Assignment4" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="TestForControllerViewMock.testAddCalendar" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.TestForControllerViewMock">
+    <configuration name="TestForControllerViewMock" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
-      <option name="METHOD_NAME" value="testAddCalendar" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -118,11 +91,21 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TestForModel.testEventsSameTime" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="TestForControllerViewMock.testExportCalendar" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="TestForModel" />
-      <option name="METHOD_NAME" value="testEventsSameTime" />
+      <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
+      <option name="METHOD_NAME" value="testExportCalendar" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TestForControllerViewMock.testImportCalendar" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Assignment4" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
+      <option name="METHOD_NAME" value="testImportCalendar" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -130,11 +113,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.TestForModel.testEventsSameTime" />
+        <item itemvalue="JUnit.TestForControllerViewMock" />
+        <item itemvalue="JUnit.TestForControllerViewMock.testImportCalendar" />
+        <item itemvalue="JUnit.TestForControllerViewMock.testExportCalendar" />
         <item itemvalue="JUnit.TestForControllerViewMock.testEditEvent" />
         <item itemvalue="JUnit.TestForControllerViewMock.testAddEvent" />
-        <item itemvalue="JUnit.TestForControllerViewMock.testAddCalendar" />
-        <item itemvalue="Application.CalendarApp" />
       </list>
     </recent_temporary>
   </component>
@@ -163,7 +146,8 @@
       <workItem from="1743873878104" duration="15406000" />
       <workItem from="1743975575649" duration="1847000" />
       <workItem from="1743977623115" duration="2320000" />
-      <workItem from="1743980232423" duration="3657000" />
+      <workItem from="1743980232423" duration="4123000" />
+      <workItem from="1744048190944" duration="6037000" />
     </task>
     <servers />
   </component>

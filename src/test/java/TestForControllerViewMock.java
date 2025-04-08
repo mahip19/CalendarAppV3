@@ -5,6 +5,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertNotNull;
 
 
+import java.io.File;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.time.LocalDate;
@@ -84,7 +85,7 @@ public class TestForControllerViewMock {
 
   @Test
   public void testEditEvent() {
-    // Arrange - create a calendar and an event
+    // create a calendar and an event
     //mockView.simulateAddCalendar("Test Calendar", "America/New_York");
     mockView.setActiveCalendar(new CalendarImpl());
     LocalDate today = LocalDate.now();
@@ -97,9 +98,9 @@ public class TestForControllerViewMock {
     eventDetails.put("end", end);
 
     mockView.simulateAddEvent(today, eventDetails);
-    //mockView.reset(); // Reset tracking for the edit action
+    //mockView.reset(); // Reset
 
-    // Act - simulate editing the event
+    // simulate editing the event
     Map<String, Object> updatedDetails = new HashMap<>();
     updatedDetails.put("name", "Updated Event");
     updatedDetails.put("start", start);
@@ -107,12 +108,77 @@ public class TestForControllerViewMock {
 
     mockView.simulateEditEvent("Original Event", start, end, updatedDetails);
 
-    // Assert
     assertTrue("View should be updated after editing event",
             mockView.wasUpdateCalendarViewCalled());
     assertNotNull("Events map should be set", mockView.getEventsMap());
     assertTrue("Success message should be shown",
             mockView.getInfoMessageCount() > 0);
+  }
+
+  @Test
+  public void testExportCalendar() {
+    // create a calendar to export
+    mockView.setActiveCalendar(new CalendarImpl());
+    // simulate adding an event
+    LocalDate today = LocalDate.now();
+    LocalDateTime start = today.atStartOfDay();
+    LocalDateTime end = start.plusHours(1);
+    Map<String, Object> eventDetails = new HashMap<>();
+    eventDetails.put("title", "Test Event");
+    eventDetails.put("start", start);
+    eventDetails.put("end", end);
+    eventDetails.put("description", "Test Description");
+    eventDetails.put("allday", false);
+    eventDetails.put("public", false);
+    eventDetails.put("repeats", false);
+    eventDetails.put("location", "");
+
+    mockView.simulateAddEvent(today, eventDetails);
+
+    // simulate exporting the calendar
+    String filename = "test_export.csv";
+    mockView.simulateExportCalendar(filename);
+
+    assertTrue("Success message should be shown",
+            mockView.getInfoMessageCount() > 0);
+    assertTrue("Success message should mention export or path",
+            mockView.getLastInfoMessage().contains("exported") ||
+                    mockView.getLastInfoMessage().contains("Calendar"));
+  }
+
+  @Test
+  public void testImportCalendar() {
+    // set up a calendar to import into
+    mockView.setActiveCalendar(new CalendarImpl());
+    //mockView.reset(); // Reset tracking counters
+
+    // Create a test file
+    File testFile = new File(
+        "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\dekh.csv");
+
+    // simulate importing a calendar
+    mockView.simulateImportCalendar(testFile);
+
+    assertTrue("View should be updated after importing calendar",
+            mockView.wasUpdateCalendarViewCalled());
+    assertNotNull("Events map should be set after import",
+            mockView.getEventsMap());
+    assertTrue("Success message should be shown",
+            mockView.getInfoMessageCount() > 0);
+    assertTrue("Success message should mention import",
+            mockView.getLastInfoMessage().contains("imported"));
+  }
+
+  @Test
+  public void testControllerListeners() {
+    mockView.setActiveCalendar(new CalendarImpl());
+    // onCalendarSelected
+    // onCalendarAdded
+    // onMonthChanged
+    // onAddEvent
+    // onEditEvent
+    // onImportCalendar
+    // onExportCalendar
   }
 
 }

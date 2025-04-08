@@ -1,13 +1,16 @@
 # Instructions on Running the Program
 
+### Running GUI 
+-jar CalendarAppV3.jar
+
 ### Running in Interactive Mode
 ```
--jar CalendarAppV2 --mode interactive
+-jar CalendarAppV3.jar --mode interactive
 ```
 
 ### Running in Headless Mode
 ```
--jar CalendarAppV2 --mode headless <filename.csv>
+-jar CalendarAppV3.jar --mode headless <filepath>
 ```
 
 ### Editing Event Properties
