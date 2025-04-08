@@ -75,10 +75,9 @@ public interface Calendar {
   boolean isUserBusy(LocalDateTime dateTime);
 
   /**
-   * Exports the calendar in CSV format.
+   * Returns a list of events for the current calendar.
    *
-   * @param filename to be saved as filename.
    * @return list of events to controller to add to file
    */
-  List<Event> exportToCSV(String filename);
+  List<Event> getEvents();
 }

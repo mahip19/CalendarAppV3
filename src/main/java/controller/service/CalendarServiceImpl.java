@@ -74,7 +74,7 @@ public class CalendarServiceImpl implements CalendarService {
 
   @Override
   public String exportCalendar(String filename) {
-    List<Event> events = calendarModel.exportToCSV(filename);
+    List<Event> events = calendarModel.getEvents();
 
     if (!filename.endsWith(".csv")) {
       filename += ".csv";

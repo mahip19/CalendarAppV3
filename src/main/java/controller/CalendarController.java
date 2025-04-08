@@ -39,17 +39,9 @@ public class CalendarController implements IController {
       this.readable = readable;
       this.appendable = appendable;
       this.userService = userService;
-      initializeDefaultCalendar();
     } catch (IllegalStateException e) {
       ExceptionHandler.handleInvalidCommandException(e);
     }
-  }
-
-  private void initializeDefaultCalendar() {
-    TimeZone defaultTimeZone = TimeZone.getDefault();
-    String defaultCalName = "Default Calendar";
-    userService.createCalendar("Default Calendar", defaultTimeZone);
-    this.calendar = userService.useCalendar(defaultCalName);
   }
 
   /**

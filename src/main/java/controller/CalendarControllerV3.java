@@ -36,7 +36,7 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
 
   private final IView view;
   private final UserService userService;
-
+  protected Calendar calendar = null;
   /**
    * Initializes the service part of application.
    *
@@ -49,7 +49,15 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     super(userService, readable, appendable);
     this.view = view;
     this.userService = userService;
+    initializeDefaultCalendar();
     view.addCalendarViewListener(this);
+  }
+
+  private void initializeDefaultCalendar() {
+    TimeZone defaultTimeZone = TimeZone.getDefault();
+    String defaultCalName = "Default Calendar";
+    userService.createCalendar("Default Calendar", defaultTimeZone);
+    this.calendar = userService.useCalendar(defaultCalName);
   }
 
   /**

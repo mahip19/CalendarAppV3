@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TimeZone;
@@ -247,31 +248,44 @@ public class UserImpl implements User {
                                               LocalDate targetStartDate) {
     List<Event> convertedEvents = new ArrayList<>();
     ZoneId currentZoneId = ((AdapterCalendar) calendar).getTimeZone().toZoneId();
-    Event copy = null;
-    for (Event event : events) {
-      LocalDateTime startDateTime = event.getStartDateTime();
-      LocalDateTime endDateTime = event.getEndDateTime();
-      Duration duration = Duration.between(startDateTime, endDateTime);
-      copy = EventFactory.createSingleEvent(event.getName(), startDateTime, endDateTime,
-              event.getDescription(), event.getLocation(), event.isPublicEvent());
 
-      if (startDateTime.toLocalDate().equals(targetStartDate)) {
-        // start falls on same date
-        LocalDateTime targetStartDateTime = LocalDateTime.of(targetStartDate,
-                LocalTime.from(startDateTime));
-        ZonedDateTime oldStartDateTime = targetStartDateTime.atZone(currentZoneId);
-        ZonedDateTime newStartDateTime = oldStartDateTime.withZoneSameInstant(timeZone.toZoneId());
-        copy.setStartDateTime(newStartDateTime.toLocalDateTime());
-        copy.setEndDateTime(newStartDateTime.toLocalDateTime().plus(duration));
-      } else {
-        // end falls on same date
-        LocalDateTime targetEndDateTime = LocalDateTime.of(targetStartDate,
-                LocalTime.from(endDateTime));
-        ZonedDateTime oldEndDateTime = targetEndDateTime.atZone(currentZoneId);
-        ZonedDateTime newEndDateTime = oldEndDateTime.withZoneSameInstant(timeZone.toZoneId());
-        copy.setEndDateTime(newEndDateTime.toLocalDateTime());
-        copy.setStartDateTime(newEndDateTime.toLocalDateTime().minus(duration));
-      }
+    LocalDate earliestEventDate = events.stream()
+            .map(event -> event.getStartDateTime().toLocalDate())
+            .min(LocalDate::compareTo)
+            .orElse(LocalDate.now());
+
+    for (Event event : events) {
+      LocalDateTime originalStart = event.getStartDateTime();
+      LocalDateTime originalEnd = event.getEndDateTime();
+      Duration duration = Duration.between(originalStart, originalEnd);
+
+      long daysSinceEarliest = ChronoUnit.DAYS.between(earliestEventDate,
+              originalStart.toLocalDate());
+
+      // Calculate new date which starts from target date while preserving relative date gap.
+      LocalDate newDate = targetStartDate.plusDays(daysSinceEarliest);
+
+      // Create a new datetime with the new date but original time
+      LocalDateTime shiftedStart = LocalDateTime.of(
+              newDate,
+              originalStart.toLocalTime()
+      );
+
+      // Convert to target timezone
+      ZonedDateTime originalStartZoned = shiftedStart.atZone(currentZoneId);
+      ZonedDateTime newStartZoned = originalStartZoned.withZoneSameInstant(timeZone.toZoneId());
+
+      LocalDateTime newStart = newStartZoned.toLocalDateTime();
+      LocalDateTime newEnd = newStart.plus(duration);
+
+      Event copy = EventFactory.createSingleEvent(
+              event.getName(),
+              newStart,
+              newEnd,
+              event.getDescription(),
+              event.getLocation(),
+              event.isPublicEvent()
+      );
       convertedEvents.add(copy);
     }
     return convertedEvents;
@@ -310,6 +324,8 @@ public class UserImpl implements User {
     // convert these events to a list of events with target cal time zone
     List<Event> convertedEvents = convertEventsToTimeZone(targetEvents,
             ((AdapterCalendar) targetCalendar).getTimeZone(), targetDate);
+    // convert events to a list of events with target timezone and targetdate as interval start.
+
     //System.out.println("convertedEvents size " + convertedEvents.size());
     // now iterate list and keep adding events
     int copiedEvents = 0;
