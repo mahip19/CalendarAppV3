@@ -1,17 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="Assignment4:jar" />
+    </artifacts-to-build>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="653a1ead-32ff-4e57-b655-0c1dbdc4b569" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/artifacts/Assignment4_jar.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/AddEventDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/AddEventDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/CalendarAppV2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/CalendarAppV2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/service/CalendarServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/service/CalendarServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/Calendar.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/Calendar.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/CalendarView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/CalendarView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/AddEventDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/AddEventDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EditEventDialog$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EditEventDialog$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EditEventDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EditEventDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/TestForControllerViewMock.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/TestForControllerViewMock.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,6 +44,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
@@ -58,25 +80,25 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.TestForControllerViewMock">
+  <component name="RunManager" selected="Application.CalendarApp">
+    <configuration name="CalendarApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="CalendarApp" />
+      <module name="Assignment4" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TestForControllerViewMock" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="TestForControllerViewMock.testAddEvent" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Assignment4" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
-      <option name="METHOD_NAME" value="testAddEvent" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -113,11 +135,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.CalendarApp" />
         <item itemvalue="JUnit.TestForControllerViewMock" />
         <item itemvalue="JUnit.TestForControllerViewMock.testImportCalendar" />
         <item itemvalue="JUnit.TestForControllerViewMock.testExportCalendar" />
         <item itemvalue="JUnit.TestForControllerViewMock.testEditEvent" />
-        <item itemvalue="JUnit.TestForControllerViewMock.testAddEvent" />
       </list>
     </recent_temporary>
   </component>
@@ -148,6 +170,7 @@
       <workItem from="1743977623115" duration="2320000" />
       <workItem from="1743980232423" duration="4123000" />
       <workItem from="1744048190944" duration="6037000" />
+      <workItem from="1744140814888" duration="3996000" />
     </task>
     <servers />
   </component>
