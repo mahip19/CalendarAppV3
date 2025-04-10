@@ -25,6 +25,11 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * This test file contains comprehensive tests for the interactions happening between
+ * ControllerV3 and MockView. It uses simulation methods present in mockView to replicate
+ * actions in controller.
+ */
 public class CalendarControllerV3Test {
   private final PrintStream originalOut;
   private final ByteArrayOutputStream outContent;
@@ -33,6 +38,9 @@ public class CalendarControllerV3Test {
   private UserService userService;
   private StringWriter appendable;
 
+  /**
+   * Initializes output stream for checking correct flow of execution.
+   */
   public CalendarControllerV3Test() {
     originalOut = System.out;
     outContent = new ByteArrayOutputStream();
@@ -207,7 +215,8 @@ public class CalendarControllerV3Test {
                     "Set eventsMap class java.util.HashMap\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Event 'Test Event' created successfully.", mockView.getLastInfoMessage());
+    assertEquals("Event 'Test Event' created successfully.",
+            mockView.getLastInfoMessage());
   }
 
   @Test
@@ -284,7 +293,8 @@ public class CalendarControllerV3Test {
                     "Set eventsMap class java.util.HashMap\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Event 'Test Event' created successfully.", mockView.getLastInfoMessage());
+    assertEquals("Event 'Test Event' created successfully.",
+            mockView.getLastInfoMessage());
   }
 
   @Test
@@ -379,7 +389,8 @@ public class CalendarControllerV3Test {
                     "Set eventsMap class java.util.HashMap\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Event 'recur1 Event' created successfully.", mockView.getLastInfoMessage());
+    assertEquals("Event 'recur1 Event' created successfully.",
+            mockView.getLastInfoMessage());
   }
 
   @Test
@@ -921,7 +932,8 @@ public class CalendarControllerV3Test {
                     "error\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Event 'Original Event' created successfully.", mockView.getLastInfoMessage());
+    assertEquals("Event 'Original Event' created successfully.",
+            mockView.getLastInfoMessage());
   }
 
   @Test
@@ -943,7 +955,9 @@ public class CalendarControllerV3Test {
                     "fetching active calendar\n" +
                     "msg count 1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Calendar exported to D:\\MSCS - work\\Sem1\\CalendarAppV3\\deletthislater.csv", mockView.getLastInfoMessage());
+    assertEquals(
+            "Calendar exported to D:\\MSCS - work\\Sem1\\CalendarAppV3\\deletthislater.csv",
+            mockView.getLastInfoMessage());
   }
 
   @Test
@@ -979,7 +993,8 @@ public class CalendarControllerV3Test {
             "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\lol.csv");
     mockView.simulateImportCalendar(calexport);
 
-    assertEquals("Successfully imported 17 out of 17 events.", mockView.getLastInfoMessage());
+    assertEquals("Successfully imported 17 out of 17 events.",
+            mockView.getLastInfoMessage());
 
     assertEquals("default calendar created\n" +
                     "Add CalendarViewListener called with controller.CalendarControllerV3\n" +
@@ -1305,6 +1320,5 @@ public class CalendarControllerV3Test {
                     "edit calendar cal cal2 America/New_York\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-
   }
 }

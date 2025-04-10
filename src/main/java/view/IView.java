@@ -64,5 +64,4 @@ public interface IView {
    * @param listener The listener to add
    */
   void addCalendarViewListener(CalendarViewListener listener);
-
 }

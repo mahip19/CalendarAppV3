@@ -25,8 +25,6 @@ public class CalendarApp {
    * @param args the arguments.
    */
   public static void main(String[] args) {
-
-
     // Initialize the CalendarService, CalendarController, and CalendarView
     User user = new UserImpl();
     AdapterCalendar adapterCalendar = new AdapterCalendar();
@@ -39,7 +37,4 @@ public class CalendarApp {
     IController controller = new CalendarControllerV3(userService, rd, ap, view);
     controller.abracadabra(args);
   }
-
-
-
 }

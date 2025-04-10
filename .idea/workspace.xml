@@ -11,105 +11,10 @@
   <component name="ChangeListManager">
     <list default="true" id="653a1ead-32ff-4e57-b655-0c1dbdc4b569" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deletthislater.csv" beforeDir="false" afterPath="$PROJECT_DIR$/deletthislater.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/simple6.csv" beforeDir="false" afterPath="$PROJECT_DIR$/simple6.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/simple9.csv" beforeDir="false" afterPath="$PROJECT_DIR$/simple9.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/CalendarApp.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/AbstractCalendarController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/AbstractCalendarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/AbstractCalendarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CommandFactory.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/IController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/CommandHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/CopyEventsCalendarHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/CreateCalendarHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/CreateEventHandler$CommandParams.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/CreateEventHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/EditCalendarHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/EditEventHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/ExportCalendarHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/PrintEventsHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/UseCalendarHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/commands/UserStatusHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/service/CalendarService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/service/CalendarServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/service/UserService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/service/UserServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AdapterCalendar.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AdapterCalendar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/AdapterCalendar.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AdvanceCalendar.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/Calendar.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/Calendar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/Calendar.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/Event.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/EventBuilder.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/EventFactory.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/RecurringEvent.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/SingleEvent.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/user/User.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/user/UserImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/user/UserImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/user/UserImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/util/ExceptionHandler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/util/FileUtil.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/CalendarUtils.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/CalendarView.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/IView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/CalendarApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/CalendarApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/IView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/IView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/MockView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/MockView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/delegates/EventDialogDelegate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/AddCalendarDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/AddEventDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditCalendarDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog$2.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog$3.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditEventDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventDetailsDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/ExportCalendarDialog$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/ExportCalendarDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/MessageDialogs.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/listeners/CalendarViewListener.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/AbstractCalendarController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/AbstractCalendarController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/AbstractEvent.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/AbstractEvent.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/AdapterCalendar.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/AdapterCalendar.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/calendar/CalendarImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/testfile.csv" beforeDir="false" afterPath="$PROJECT_DIR$/testfile.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -326,7 +231,8 @@
       <workItem from="1744241640009" duration="559000" />
       <workItem from="1744242224371" duration="4384000" />
       <workItem from="1744246798584" duration="987000" />
-      <workItem from="1744248088061" duration="2382000" />
+      <workItem from="1744248088061" duration="2409000" />
+      <workItem from="1744256851672" duration="750000" />
     </task>
     <servers />
   </component>
