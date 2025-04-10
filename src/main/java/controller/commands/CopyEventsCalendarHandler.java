@@ -9,7 +9,13 @@ import controller.service.UserService;
 import util.ExceptionHandler;
 
 /**
- * Handler to handle commands for copying events from one calendar to other.
+ * Command handler for copying events between calendars.
+ * Supports three types of copy operations:
+ * <ul>
+ *   <li>Copying a single event to another calendar</li>
+ *   <li>Copying all events on a specific date to another calendar</li>
+ *   <li>Copying all events within a date range to another calendar</li>
+ * </ul>
  */
 public class CopyEventsCalendarHandler implements CommandHandler {
 

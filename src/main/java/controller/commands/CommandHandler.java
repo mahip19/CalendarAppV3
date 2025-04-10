@@ -5,7 +5,9 @@ import controller.service.CalendarService;
 import controller.service.UserService;
 
 /**
- * CommandHandler interface will represent what each handler is supposed to do.
+ * Defines the contract for command handlers in the application's command pattern implementation.
+ * Each concrete CommandHandler implementation processes a specific type of user command
+ * by interacting with the appropriate services.
  */
 public interface CommandHandler {
   void execute(CalendarService calendarService, UserService userService);

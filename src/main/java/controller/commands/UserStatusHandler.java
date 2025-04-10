@@ -8,7 +8,11 @@ import controller.service.UserService;
 import util.ExceptionHandler;
 
 /**
- * This class will handle commands related to user status.
+ * Command handler for checking a user's availability status at a specific time.
+ * Processes commands in the format: status user at [datetime].
+ *
+ * <p>This handler determines whether the user is busy or available at the specified
+ * time by consulting the currently active calendar's events.</p>
  */
 public class UserStatusHandler implements CommandHandler {
   private LocalDateTime dateTime;

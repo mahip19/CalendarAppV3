@@ -7,7 +7,9 @@ import java.util.TimeZone;
 import model.calendar.AdapterCalendar;
 
 /**
- * Represents a user who will be using calendar/s.
+ * Represents a user entity that can manage multiple calendars within the system.
+ * This interface defines operations for creating, selecting, modifying calendars
+ * and copying events between calendars.
  */
 public interface User {
   // a user can

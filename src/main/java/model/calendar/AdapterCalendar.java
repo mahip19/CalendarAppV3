@@ -6,8 +6,24 @@ import java.time.ZonedDateTime;
 import java.util.TimeZone;
 
 /**
- * This calendar class extends the old calendar implementation while implementing
- * the newer AdvanceCalendar.
+ * An adapter implementation that extends the legacy calendar system while
+ * implementing the advanced calendar interface.
+ *
+ * <p>The AdapterCalendar class serves as a bridge between the older CalendarImpl
+ * and the newer AdvanceCalendar interface, following the Adapter design pattern.
+ * This allows for backward compatibility while providing enhanced functionality
+ * through the AdvanceCalendar interface.</p>
+ *
+ * <p>Key features of this adapter include:</p>
+ * <ul>
+ *   <li>Storage and management of calendar name and timezone settings</li>
+ *   <li>Automatic adjustment of event times when the calendar's timezone is changed</li>
+ *   <li>Inheritance of all event management capabilities from CalendarImpl</li>
+ * </ul>
+ *
+ * <p>When the timezone is changed, all events in this calendar are automatically
+ * adjusted to maintain the same instant in time, ensuring that meetings occur at
+ * the correct absolute time regardless of timezone changes.</p>
  */
 public class AdapterCalendar extends CalendarImpl implements AdvanceCalendar {
   private String name;

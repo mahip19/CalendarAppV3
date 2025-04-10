@@ -16,7 +16,10 @@ import model.calendar.Event;
 import model.calendar.EventFactory;
 
 /**
- * This class represents a single user and implements methods of User interface.
+ * Implementation of the User interface that manages calendars and their events.
+ * This class maintains a list of calendars and tracks the currently active calendar,
+ * providing methods to create, select, and edit calendars, as well as copy events
+ * between calendars with timezone adjustments.
  */
 public class UserImpl implements User {
   private final List<AdapterCalendar> calendarList;

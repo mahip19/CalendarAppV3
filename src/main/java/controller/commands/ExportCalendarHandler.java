@@ -5,7 +5,11 @@ import controller.service.UserService;
 import util.ExceptionHandler;
 
 /**
- * This class will handle the calendar export.
+ * Command handler for exporting the current calendar to a file.
+ * Processes commands in the format: export calendar [filename].
+ *
+ * <p>This handler extracts the filename from the command arguments
+ * and delegates to the CalendarService to perform the actual export operation.
  */
 public class ExportCalendarHandler implements CommandHandler {
   private String fileName;

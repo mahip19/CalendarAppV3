@@ -5,7 +5,22 @@ import java.time.LocalDateTime;
 import java.util.Set;
 
 /**
- * Represents a calendar event with fundamental properties for an event.
+ * Represents a calendar event with comprehensive properties for scheduling and organization.
+ *
+ * <p>The Event interface defines the core functionality for calendar events, supporting both
+ * one-time and recurring events with various properties such as time information, description,
+ * location, visibility settings, and recurrence patterns. Events serve as the fundamental
+ * units within a calendar system, allowing users to schedule and manage their activities.</p>
+ *
+ * <p>Events can be configured as:</p>
+ * <ul>
+ *   <li>One-time events: Occur once at a specific date and time</li>
+ *   <li>All-day events: Span entire days without specific start/end times</li>
+ *   <li>Recurring events: Repeat according to defined patterns (daily, weekly, etc.)</li>
+ * </ul>
+ *
+ * <p>Implementing classes should ensure thread safety and proper validation of all
+ * parameters, especially date/time values to maintain the integrity of the calendar system.</p>
  */
 public interface Event {
   /**

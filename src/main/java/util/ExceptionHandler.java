@@ -3,7 +3,9 @@ package util;
 import java.time.format.DateTimeParseException;
 
 /**
- * A class made to handler exceptions.
+ * Utility class for centralizing exception handling across the application.
+ * Provides standardized methods to handle different types of exceptions
+ * and display appropriate error messages to the user.
  */
 public class ExceptionHandler {
   /**

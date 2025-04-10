@@ -7,7 +7,13 @@ import controller.service.UserService;
 import model.calendar.AdapterCalendar;
 
 /**
- * Handler to handle commands for using a calendar.
+ * Command handler for selecting a calendar as the active calendar.
+ * Processes commands in the format: use calendar --name [calendar-name].
+ *
+ * <p>Unlike other command handlers, this class has a specialized implementation
+ * that provides direct access to the selected calendar through the getCalendar method.
+ * The execute method is essentially a no-op as the actual calendar selection occurs
+ * through the getCalendar method.</p>
  */
 public class UseCalendarHandler implements CommandHandler {
 

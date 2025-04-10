@@ -7,7 +7,15 @@ import controller.service.UserService;
 import util.ExceptionHandler;
 
 /**
- * Handler to handle commands for editing name or timezone of a calendar.
+ * Command handler for editing calendar properties such as name or timezone.
+ * Processes commands in the format: edit calendar --name [calendar-name] --property
+ * [property-name] [new-value].
+ *
+ * <p>Supported properties for editing:
+ * <ul>
+ *   <li>name - to change the calendar's name</li>
+ *   <li>timezone - to change the calendar's timezone</li>
+ * </ul>
  */
 public class EditCalendarHandler implements CommandHandler {
 

@@ -12,7 +12,12 @@ import model.calendar.Event;
 import util.ExceptionHandler;
 
 /**
- * This class will handle the printing of events.
+ * Command handler for retrieving and displaying events from the calendar.
+ * Processes two formats:
+ * <ul>
+ *   <li>shows events on a specific date</li>
+ *   <li>shows events in a date/time range</li>
+ * </ul>
  */
 public class PrintEventsHandler implements CommandHandler {
   boolean isDateRangeQuery;

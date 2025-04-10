@@ -17,7 +17,8 @@ import controller.commands.UseCalendarHandler;
 import controller.commands.UserStatusHandler;
 
 /**
- * Delegates appropriate command handler for each type of query.
+ * Factory class that creates appropriate command handlers based on user input.
+ * Implements the Factory Method pattern to delegate user commands to specialized handler classes.
  */
 public class CommandFactory {
   /**

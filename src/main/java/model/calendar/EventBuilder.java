@@ -7,7 +7,13 @@ import java.time.LocalTime;
 import java.util.Set;
 
 /**
- * Builder class for creating event objects with optional parameters.
+ * A builder class that facilitates the creation of calendar events with various properties.
+ *
+ * <p>The EventBuilder implements the Builder design pattern to simplify the creation of
+ * Event objects with optional parameters. It supports the creation of both single-occurrence
+ * and recurring events, with configuration options for each. This approach allows
+ * clients to construct complex Event objects step-by-step without needing constructors with
+ *  parameters.</p>
  */
 public class EventBuilder {
   // compulsory fields

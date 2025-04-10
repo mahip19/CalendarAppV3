@@ -5,12 +5,14 @@ import java.time.LocalDateTime;
 import java.util.Set;
 
 /**
- * Factory class for creating different types of events.
+ * Factory class that provides static methods for creating different types of calendar events.
+ * Simplifies event creation by encapsulating the use of the EventBuilder pattern.
  */
 public class EventFactory {
 
   /**
-   * Empty public constructor.
+   * Default constructor with no implementation.
+   * Factory methods are static so instantiation is not required.
    */
   public EventFactory() {
     // this represents an empty constructor for testing.

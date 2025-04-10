@@ -8,7 +8,8 @@ import controller.service.UserService;
 import util.ExceptionHandler;
 
 /**
- * Handler to handle commands for creating a calendar.
+ * Command handler for creating new calendars in the application.
+ * Processes commands in the format: create calendar --name [name] --timezone [area/location].
  */
 public class CreateCalendarHandler implements CommandHandler {
 

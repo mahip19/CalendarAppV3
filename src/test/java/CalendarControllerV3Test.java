@@ -630,7 +630,8 @@ public class CalendarControllerV3Test {
                     "eventname s1 property: startdatetime value: 2025-04-10T04:00\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
-    assertEquals("Failed to edit event. startdatetime: 2025-04-10T04:00 is invalid", mockView.getLastErrorMessage());
+    assertEquals("Failed to edit event. startdatetime: 2025-04-10T04:00 is invalid",
+            mockView.getLastErrorMessage());
     assertEquals("Event 's1' created successfully.", mockView.getLastInfoMessage());
   }
 

@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * A utility class for reading file.
+ * Utility class for file operations, providing methods to read content from files.
  */
 public class FileUtil {
   /**
