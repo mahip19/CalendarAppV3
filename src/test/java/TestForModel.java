@@ -920,7 +920,7 @@ public class TestForModel {
     calendar = new CalendarImpl();
     CalendarService service = new CalendarServiceImpl(calendar);
     calendar.addEvent(simpleEvent5, true);
-    assertEquals("D:\\MSCS - work\\Sem1\\CalendarAppV2\\simple6.csv",
+    assertEquals("D:\\MSCS - work\\Sem1\\CalendarAppV3\\simple6.csv",
             service.exportCalendar("simple6.csv"));
   }
 

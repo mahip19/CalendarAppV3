@@ -109,7 +109,7 @@ public class TestForCommandHandler {
     CommandHandler handler = new ExportCalendarHandler(command);
     handler.execute(calendarService, userService);
     assertEquals(
-            "Calendar exported to: D:\\MSCS - work\\Sem1\\CalendarAppV2\\filename.csv",
+            "Calendar exported to: D:\\MSCS - work\\Sem1\\CalendarAppV3\\filename.csv",
             outContent.toString().trim());
   }
 

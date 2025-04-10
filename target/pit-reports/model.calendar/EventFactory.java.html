@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>EventFactory.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package model.calendar;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.DayOfWeek;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.LocalDateTime;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Set;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Factory class for creating different types of events.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class EventFactory {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * Empty public constructor.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>  public EventFactory() {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    // this represents an empty constructor for testing.</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>  }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * Uses the builder to make a simple event.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param name          name</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param startDateTime event start time</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param endDateTime   end time</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param description   event description</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param location      event location</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param isPublic      public / private</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @return created event</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  public static Event createSingleEvent(String name, LocalDateTime startDateTime,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                        LocalDateTime endDateTime, String description,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                        String location, boolean isPublic) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_33'>1</a>
+<span>
+
+1. createSingleEvent : replaced return value with null for model/calendar/EventFactory::createSingleEvent &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    return new EventBuilder(name, startDateTime)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withEndDateTime(endDateTime)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withDescription(description)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withLocation(location)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withPublicStatus(isPublic)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .build();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * Uses builder to build a recurring event.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   *</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param name          name</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param startDateTime event start time</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param endDateTime   end time</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param description   event description</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param location      event location</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param isPublic      public / private</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param repeatDays    repeating week days</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param repeatCount   repeatign count</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @param repeatUntil   until date time</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   * @return created recurring event</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>   */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  public static Event createRecurringEvent(String name, LocalDateTime startDateTime,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                           LocalDateTime endDateTime, String description,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                           String location, boolean isPublic,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                           Set&#60;DayOfWeek&#62; repeatDays, int repeatCount,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                           LocalDateTime repeatUntil) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    //System.out.println(&#34;in factory &#34; + name);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_61'/>
+61
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_61'>1</a>
+<span>
+
+1. createRecurringEvent : replaced return value with null for model/calendar/EventFactory::createRecurringEvent &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    return new EventBuilder(name, startDateTime)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withEndDateTime(endDateTime)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withDescription(description)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withLocation(location)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withPublicStatus(isPublic)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withRepeatDays(repeatDays)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withRepeatUntil(repeatUntil)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .withRepeatCount(repeatCount)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            .build();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>  }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>createSingleEvent<br/><b>Killed by : </b>EventBuilderTest.testFactory(EventBuilderTest)</span></span> replaced return value with null for model/calendar/EventFactory::createSingleEvent &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@a6e0e5f_61'>61</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@a6e0e5f_61'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>createRecurringEvent<br/><b>Killed by : </b>TestForModel.editNonConflictingPropForRecurNoMatch(TestForModel)</span></span> replaced return value with null for model/calendar/EventFactory::createRecurringEvent &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>TestForModel.testCalModel2(TestForModel) (0 ms)</li><li>TestForModel.editNonConflictingPropForRecurNoMatch(TestForModel) (0 ms)</li><li>TestForService.testEditFromSameName(TestForService) (0 ms)</li><li>EventBuilderTest.testRecurringEventRepeatCountBusy(EventBuilderTest) (0 ms)</li><li>TestForModel.testRepeatuntilEdit7(TestForModel) (0 ms)</li><li>TestForModel.recurEventRepeatsUntil(TestForModel) (1 ms)</li><li>EventBuilderTest.testRecurringEventUntil(EventBuilderTest) (1 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithSingleEventFalse(TestForConflicts) (0 ms)</li><li>TestForEditingEvents.editSingleInstanceOfRecurringEvent(TestForEditingEvents) (0 ms)</li><li>TestForEditingEvents.editRecurringEventsFromDate(TestForEditingEvents) (0 ms)</li><li>TestForModel.testRepeatuntilEdit8(TestForModel) (0 ms)</li><li>TestForConflicts.addSingleEventNotConflictingWithRecurringEvent(TestForConflicts) (0 ms)</li><li>TestForConflicts.addAllDayEventNotConflictingWithRecurringEvent(TestForConflicts) (0 ms)</li><li>TestForModel.testRepeatcountEdit2(TestForModel) (0 ms)</li><li>TestForModel.testRecurEventConflict_MustFailIfNegated(TestForModel) (0 ms)</li><li>TestForModel.testRepeatDaysEditInvalidDay(TestForModel) (0 ms)</li><li>TestForConflicts.addRecurringEventsNotConflictingWithEachOther(TestForConflicts) (0 ms)</li><li>TestForModel.testRecurAgainstRecurClash(TestForModel) (0 ms)</li><li>TestForModel.testSimpleAgainstRecur(TestForModel) (0 ms)</li><li>TestForModel.testRepeatcountEdit3(TestForModel) (0 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithAnotherRecurringEvent(TestForConflicts) (0 ms)</li><li>TestForModel.testRecurAgainstNonRecurNoConflict(TestForModel) (0 ms)</li><li>TestForModel.testRepeatcountEdit5(TestForModel) (0 ms)</li><li>TestForModel.testRecurAgainstRecur(TestForModel) (0 ms)</li><li>TestForModel.testNonRecurAgainstRecurNoConflict(TestForModel) (0 ms)</li><li>TestForModel.testRecurVsSingleEventConflict_MustFailIfNegated(TestForModel) (0 ms)</li><li>TestForModel.testRecurAgainstNonRecurConflict(TestForModel) (0 ms)</li><li>TestForModel.testRecurAgainstSimpleEvent(TestForModel) (0 ms)</li><li>TestForModel.testSimpleAgainstRecurClash(TestForModel) (0 ms)</li><li>TestForModel.testEditStartDateRecurNextDay(TestForModel) (0 ms)</li><li>TestForAbstractEvent.testEqualsMethod(TestForAbstractEvent) (0 ms)</li><li>TestForModel.testNonRecurAgainstRecurConflict(TestForModel) (0 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithSingleEvent(TestForConflicts) (0 ms)</li><li>TestForModel.testEditEndDateRecurNextDay1(TestForModel) (0 ms)</li><li>TestForModel.testEditWithStartTime2(TestForModel) (1 ms)</li><li>TestForModel.testRepeatcountEdit1(TestForModel) (1 ms)</li><li>TestForModel.testEditEndDateRecurNextDay3(TestForModel) (0 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithAnotherRecurringEventFalse(TestForConflicts) (0 ms)</li><li>TestForModel.testRepeatUntilEdit5(TestForModel) (0 ms)</li><li>TestForModel.testRepeatUntilEdit6(TestForModel) (0 ms)</li><li>TestForModel.testRepeatUntilEdit4(TestForModel) (1 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithAllDayEventAutoDeclineFalse(TestForConflicts) (0 ms)</li><li>TestForUserModel.testCreateRecurringEventWithRepeatCount(TestForUserModel) (0 ms)</li><li>TestForModel.testCalModel3(TestForModel) (1 ms)</li><li>TestForModel.testRecurAgainstRecurClash2(TestForModel) (1 ms)</li><li>TestForConflicts.addRecurringEventConflictsWithAllDayEvent(TestForConflicts) (0 ms)</li><li>TestForUserModel.testCreateRecurringEvent(TestForUserModel) (0 ms)</li><li>TestForUserModel.testCreateRecurringEventWithBothRepeatCountAndRepeatUntil(TestForUserModel) (0 ms)</li><li>TestForModel.testCalModel4(TestForModel) (0 ms)</li><li>TestForModel.testRecurAgainstRecur2(TestForModel) (1 ms)</li><li>TestForModel.testRecurUntilConflict(TestForModel) (0 ms)</li><li>TestForEditingEvents.editRecurringEventsWithSameName(TestForEditingEvents) (0 ms)</li><li>TestForModel.editConflictingPropForRecur(TestForModel) (0 ms)</li><li>TestForEditingEvents.testRecurringEventConflictsAnotherRecurringEvent(TestForEditingEvents) (0 ms)</li><li>TestForConflicts.conflictWithRecur(TestForConflicts) (1 ms)</li><li>TestForModel.editConflictingPropForRecur2(TestForModel) (0 ms)</li><li>TestForEditingEvents.editRecurringEventsWithSameStartDate(TestForEditingEvents) (0 ms)</li><li>TestForService.testBuildEvent(TestForService) (0 ms)</li><li>TestForCommandHandler.testForCreateEventHandler7(TestForCommandHandler) (0 ms)</li><li>TestForCommandHandler.testForCreateEventHandler18(TestForCommandHandler) (0 ms)</li><li>TestForModel.testEditEndDateRecurNextDay4(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCreateEventHandler19(TestForCommandHandler) (0 ms)</li><li>TestForUserModel.testCreateRecurringEventWithRepeatUntil(TestForUserModel) (5 ms)</li><li>TestForCommandHandler.testForCreateEventHandler8(TestForCommandHandler) (0 ms)</li><li>TestForEditingEvents.editRecurringEventsDoesNotAffectOtherEvents(TestForEditingEvents) (0 ms)</li><li>TestForEditingEvents.editRecurringEventsWithSameName2(TestForEditingEvents) (0 ms)</li><li>TestForModel.testRepeatDaysEdit2(TestForModel) (0 ms)</li><li>TestForModel.editConflictingPropWithNoClash(TestForModel) (0 ms)</li><li>TestForModel.testRepeatDaysEdit1(TestForModel) (1 ms)</li><li>CalendarControllerV3Test.testForAddEvent5(CalendarControllerV3Test) (2 ms)</li><li>CalendarControllerV3Test.testForAddEvent3(CalendarControllerV3Test) (3 ms)</li><li>CalendarControllerV3Test.testForAddEvent4Conflict(CalendarControllerV3Test) (2 ms)</li><li>CalendarControllerV3Test.testForEditEventRecur(CalendarControllerV3Test) (1 ms)</li><li>CalendarControllerV3Test.testForEditEventRecur5Fail(CalendarControllerV3Test) (1 ms)</li><li>CalendarControllerV3Test.testForEditEventRecur4(CalendarControllerV3Test) (2 ms)</li><li>CalendarControllerV3Test.testForEditEventRecur3(CalendarControllerV3Test) (2 ms)</li><li>CalendarControllerV3Test.testForEditEventRecur2(CalendarControllerV3Test) (7 ms)</li><li>TestForCalController.testCalController17(TestForCalController) (40 ms)</li><li>EventBuilderTest.testFactory(EventBuilderTest) (0 ms)</li><li>EventTest.testEditRecurringPropOfSimpleEvent(EventTest) (0 ms)</li><li>TestForModel.testCalModel(TestForModel) (0 ms)</li><li>TestForService.testforServices(TestForService) (0 ms)</li><li>TestForModel.testUserBusyallday(TestForModel) (0 ms)</li><li>TestForService.testGetEventsOnDate(TestForService) (0 ms)</li><li>TestForService.testUserBusyallday(TestForService) (0 ms)</li><li>TestForModel.testUserBusyallday2(TestForModel) (0 ms)</li><li>TestForUserModel.testCreateEventAtBoundaryTime(TestForUserModel) (0 ms)</li><li>TestForUserModel.testCreateEventWithLongDetails(TestForUserModel) (0 ms)</li><li>TestForUserModel.testCreateSingleEvent(TestForUserModel) (0 ms)</li><li>TestForService.testUserBusyallday2(TestForService) (0 ms)</li><li>TestForUserModel.testCreateEventWithInvalidTimeRange(TestForUserModel) (0 ms)</li><li>TestForService.testEditsingle(TestForService) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler18(TestForCommandHandler) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler20(TestForCommandHandler) (0 ms)</li><li>TestForModel.editRecurringPropOfSingleEven3(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler19(TestForCommandHandler) (0 ms)</li><li>TestForModel.editRecurringPropOfSingleEvent1(TestForModel) (0 ms)</li><li>TestForModel.editRecurringPropOfSingleEvent2(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler13(TestForCommandHandler) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler17(TestForCommandHandler) (0 ms)</li><li>TestForService.testEditFromDate(TestForService) (0 ms)</li><li>TestForModel.testRepeatuntilEdit6(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler12(TestForCommandHandler) (0 ms)</li><li>TestForModel.editSingleEventPropInvalidFormat2(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler14(TestForCommandHandler) (0 ms)</li><li>TestForModel.editSingleEventPropInvalidFormat1(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler21(TestForCommandHandler) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler15(TestForCommandHandler) (0 ms)</li><li>TestForModel.editEndDateBeforeStartDate(TestForModel) (0 ms)</li><li>TestForModel.testEditStartDateAfterEndDate(TestForModel) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler11(TestForCommandHandler) (1 ms)</li><li>TestForCommandHandler.testForCopyEventHandler10(TestForCommandHandler) (2 ms)</li><li>TestForCommandHandler.testForCopyEventHandler16(TestForCommandHandler) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler9(TestForCommandHandler) (0 ms)</li><li>TestForUserModel.testEditEventTime(TestForUserModel) (0 ms)</li><li>TestForService.testGetEventsOnDateRange(TestForService) (0 ms)</li><li>TestForUserModel.getTimeZoneCal(TestForUserModel) (0 ms)</li><li>TestForService.testEditFail(TestForService) (0 ms)</li><li>TestForCommandHandler.testForCopyEventHandler22(TestForCommandHandler) (0 ms)</li><li>TestForModel.testExport(TestForModel) (1 ms)</li><li>TestForService.testExport(TestForService) (1 ms)</li><li>TestForService.testExport3(TestForService) (2 ms)</li><li>TestForModel.editSingleEventProp(TestForModel) (0 ms)</li><li>TestForModel.editSingleEventEndDateAfterDay(TestForModel) (0 ms)</li><li>TestForUserModel.testEditEventTimeToClash(TestForUserModel) (0 ms)</li><li>TestForUserModel.testUserCopySingleEvent(TestForUserModel) (0 ms)</li><li>TestForUserModel.copySingleEvent(TestForUserModel) (0 ms)</li><li>TestForUserService.testUserBusy(TestForUserService) (0 ms)</li><li>TestForUserModel.testTimeZoneChangeWithDST(TestForUserModel) (1 ms)</li><li>TestForModel.testUserEditCalendarTimeZone(TestForModel) (0 ms)</li><li>TestForUserModel.testUserEditCalendarTimeZone(TestForUserModel) (0 ms)</li><li>TestForUserService.testUserServiceUseCal3(TestForUserService) (0 ms)</li><li>TestForUserModel.testUserEditCalendarTimeZone2(TestForUserModel) (0 ms)</li><li>TestForUserService.testUserServiceCopyOnDate(TestForUserService) (0 ms)</li><li>TestForUserService.testUserServiceCopyRange(TestForUserService) (0 ms)</li><li>TestForUserModel.testForCopyEventsOnDate(TestForUserModel) (1 ms)</li><li>TestForUserModel.testForCopyEventsInDateRange(TestForUserModel) (2 ms)</li><li>CalendarControllerV3Test.testEditEvent2(CalendarControllerV3Test) (2 ms)</li><li>CalendarControllerV3Test.testCalendarImport(CalendarControllerV3Test) (71 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.17.2
+
+</body>
+</html>

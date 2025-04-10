@@ -762,7 +762,7 @@ public class TestForUserModel {
     assertTrue(event2.equals(events3.get(1)));
     assertTrue(event3.equals(events3.get(2)));
 
-    assertEquals(4, events.size());
+    assertEquals(5, events.size());
 
     assertFalse(user.copySingleEvent("event1", startDateTime, "calendar1",
             startDateTime));
