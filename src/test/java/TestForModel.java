@@ -23,7 +23,6 @@ import model.user.UserImpl;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -520,10 +519,10 @@ public class TestForModel {
     Calendar calendar = new CalendarImpl();
     assertTrue(calendar.addEvent(simpleEvent1, false));
     assertTrue(calendar.addEvent(recur1, false));
-    assertFalse(calendar.editEventProperty("recur1", startDateTime.plusDays(2),
+    assertTrue(calendar.editEventProperty("recur1", startDateTime.plusDays(2),
             endDateTime.plusDays(2), "startdatetime", startDateTime.plusDays(2)
                     .minusHours(1).toString()));
-    assertFalse(calendar.editEventProperty("recur1", startDateTime.plusDays(2)
+    assertTrue(calendar.editEventProperty("recur1", startDateTime.plusDays(2)
             .minusHours(1), endDateTime.plusDays(2), "enddatetime", endDateTime
             .plusDays(2).plusHours(1).toString()));
   }
@@ -544,7 +543,7 @@ public class TestForModel {
             .withEndDateTime(endDateTime)
             .build();
     assertTrue(calendar.addEvent(simpleEvent1, true));
-    assertFalse(calendar.editEventProperty("simpl1", startDateTime, endDateTime,
+    assertTrue(calendar.editEventProperty("simpl1", startDateTime, endDateTime,
             "startdatetime", startDateTime.plusMinutes(1).toString()));
   }
 
@@ -601,7 +600,7 @@ public class TestForModel {
     Event simpleEvent5 = EventFactory.createSingleEvent("simple5", startDateTime,
             endDateTime, "", "", false);
     assertTrue(calendar.addEvent(simpleEvent5, true));
-    assertFalse(calendar.editEventProperty("simple5", startDateTime, endDateTime,
+    assertTrue(calendar.editEventProperty("simple5", startDateTime, endDateTime,
             "enddatetime", endDateTime.plusSeconds(3).toString()));
   }
 
@@ -667,11 +666,11 @@ public class TestForModel {
             .build();
     calendar = new CalendarImpl();
     assertTrue(calendar.addEvent(recur1, true));
-    assertFalse(calendar.editEventProperty("recur1", startDateTime.plusDays(2),
+    assertTrue(calendar.editEventProperty("recur1", startDateTime.plusDays(2),
             endDateTime.plusDays(2), "enddatetime", endDateTime.plusDays(2)
                     .plusSeconds(1).toString()));
     //assertEquals(recur1.getEndDateTime(), endDateTime.plusDays(2).plusSeconds(1));
-    assertNotEquals(calendar.getEventsOnDate(startDateTime.plusDays(2)
+    assertEquals(calendar.getEventsOnDate(startDateTime.plusDays(2)
             .toLocalDate()).get(0).getEndDateTime(), endDateTime.plusDays(2).plusSeconds(1));
   }
 

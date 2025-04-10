@@ -276,7 +276,7 @@ public class CalendarControllerV3 extends AbstractCalendarController
     boolean isRecurring = updatedEventDetails.containsKey("repeats")
             && (Boolean) updatedEventDetails.get("repeats");
     String[] properties = new String[]{"name", "description", "location", "public",
-        "startdatetime", "enddatetime"};
+        "enddatetime", "startdatetime"};
     if (!isRecurring) {
       for (String property : properties) {
         if (updatedEventDetails.containsKey(property)) {
@@ -295,6 +295,10 @@ public class CalendarControllerV3 extends AbstractCalendarController
 
             if (property.equals("name")) {
               eventName = value;
+            } else if (property.equals("startdatetime")) {
+              start = LocalDateTime.parse(value);
+            } else if (property.equals("enddatetime")) {
+              end = LocalDateTime.parse(value);
             }
 
             System.out.println("editstatus: " + editstatus);

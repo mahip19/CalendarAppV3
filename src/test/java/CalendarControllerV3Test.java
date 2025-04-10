@@ -627,6 +627,8 @@ public class CalendarControllerV3Test {
                     "editing event: s1 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "enddatetime: 2025-04-10T03:00\n" +
                     "startdatetime: 2025-04-10T04:00\n" +
+                    "eventname s1 property: enddatetime value: 2025-04-10T03:00\n" +
+                    "editstatus: true\n" +
                     "eventname s1 property: startdatetime value: 2025-04-10T04:00\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
@@ -998,8 +1000,8 @@ public class CalendarControllerV3Test {
                     "enddatetime: 2025-04-10T02:00\n" +
                     "startdatetime: 2025-04-10T04:00\n" +
                     "editAllInstances: false\n" +
+                    "three true recur1 Event enddatetime  2025-04-10T02:00\n" +
                     "three false recur1 Event startdatetime  2025-04-10T04:00\n" +
-                    "three false recur1 Event enddatetime  2025-04-10T02:00\n" +
                     "error\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
@@ -1057,6 +1059,8 @@ public class CalendarControllerV3Test {
                     "editing event: Original Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "enddatetime: 2025-04-10T00:00\n" +
                     "startdatetime: 2025-04-10T02:00\n" +
+                    "eventname Original Event property: enddatetime value: 2025-04-10T00:00\n" +
+                    "editstatus: true\n" +
                     "eventname Original Event property: startdatetime value: 2025-04-10T02:00\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));

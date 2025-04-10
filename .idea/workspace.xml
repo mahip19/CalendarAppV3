@@ -15,6 +15,39 @@
     <list default="true" id="653a1ead-32ff-4e57-b655-0c1dbdc4b569" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/USEME.md" beforeDir="false" afterPath="$PROJECT_DIR$/USEME.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/TestForModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestForModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,81 +79,85 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.CalendarApp.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.All in Assignment4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testCalendarImport.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testCalendarImportEmpty.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testConstructor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testConstructorWithValidParameters.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testEditEvent.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testEditEvent2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testEditEvent3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testEditEvent4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testEditEvent6Fail.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testExportCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testExportCalendar2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForActiveCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent4Conflict.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent5.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForAddEvent6.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForEditEventRecur.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForEditEventRecur2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForEditEventRecur3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForEditEventRecur4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForEditEventRecur5Fail.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testForMonthChange.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testInitializeView.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testOnAddDuplicateCal.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testOnEditCal.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CalendarControllerV3Test.testOnEditCal2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerV3Test.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalController.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalController.testCalController2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalController.testCalController3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalController.testCalController4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalController.testCalControllerInvalid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalControllerV3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForCalControllerV3.testCalController6.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerV3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.testAddCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.testAddEvent.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.testEditEvent.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.testExportCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForControllerViewMock.testImportCalendar.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestForModel.testEventsSameTime.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.java in Assignment4.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Assignment4 [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Assignment4 [org.apache.maven.plugins:maven-install-plugin:3.1.2:install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Assignment4 [org.pitest:pitest-maven:1.17.2:mutationCoverage].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Assignment4 [pitest:mutationCoverage].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/MSCS - work/Sem1/CalendarAppV3&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.uml&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.CalendarApp.executor": "Run",
+    "JUnit.All in Assignment4 (1).executor": "Run",
+    "JUnit.All in Assignment4.executor": "Run",
+    "JUnit.CalendarControllerV3Test.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testCalendarImport.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testCalendarImportEmpty.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testConstructor.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testConstructorWithValidParameters.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testEditEvent.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testEditEvent2.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testEditEvent3.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testEditEvent4.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testEditEvent6Fail.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testExportCalendar.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testExportCalendar2.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForActiveCalendar.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddCalendar.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent2.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent3.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent4Conflict.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent5.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForAddEvent6.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur2.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur3.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur4.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur5Fail.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForEditEventRecur6Fail.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testForMonthChange.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testInitializeView.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testOnAddDuplicateCal.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testOnEditCal.executor": "Run",
+    "JUnit.CalendarControllerV3Test.testOnEditCal2.executor": "Run",
+    "JUnit.ControllerV3Test.executor": "Run",
+    "JUnit.TestForCalController.executor": "Run",
+    "JUnit.TestForCalController.testCalController2.executor": "Run",
+    "JUnit.TestForCalController.testCalController3.executor": "Run",
+    "JUnit.TestForCalController.testCalController4.executor": "Run",
+    "JUnit.TestForCalController.testCalControllerInvalid.executor": "Run",
+    "JUnit.TestForCalControllerV3.executor": "Run",
+    "JUnit.TestForCalControllerV3.testCalController6.executor": "Run",
+    "JUnit.TestForControllerV3.executor": "Run",
+    "JUnit.TestForControllerViewMock.executor": "Run",
+    "JUnit.TestForControllerViewMock.testAddCalendar.executor": "Run",
+    "JUnit.TestForControllerViewMock.testAddEvent.executor": "Run",
+    "JUnit.TestForControllerViewMock.testEditEvent.executor": "Run",
+    "JUnit.TestForControllerViewMock.testExportCalendar.executor": "Run",
+    "JUnit.TestForControllerViewMock.testImportCalendar.executor": "Run",
+    "JUnit.TestForModel.editSingleEventProp.executor": "Run",
+    "JUnit.TestForModel.executor": "Run",
+    "JUnit.TestForModel.testEventsSameTime.executor": "Run",
+    "JUnit.java in Assignment4.executor": "Run",
+    "Maven.Assignment4 [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
+    "Maven.Assignment4 [org.apache.maven.plugins:maven-install-plugin:3.1.2:install].executor": "Run",
+    "Maven.Assignment4 [org.pitest:pitest-maven:1.17.2:mutationCoverage].executor": "Run",
+    "Maven.Assignment4 [pitest:mutationCoverage].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit4",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4": "",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/MSCS - work/Sem1/CalendarAppV3",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -134,20 +171,19 @@
     </key>
   </component>
   <component name="RunManager" selected="JUnit.java in Assignment4">
-    <configuration name="CalendarControllerV3Test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="All in Assignment4" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="CalendarControllerV3Test" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="TEST_OBJECT" value="package" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CalendarControllerV3Test.testForAddEvent5" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CalendarControllerV3Test.testEditEvent2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="CalendarControllerV3Test" />
-      <option name="METHOD_NAME" value="testForAddEvent5" />
+      <option name="METHOD_NAME" value="testEditEvent2" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -163,12 +199,11 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TestForControllerViewMock.testImportCalendar" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="TestForModel" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
-      <option name="METHOD_NAME" value="testImportCalendar" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="MAIN_CLASS_NAME" value="TestForModel" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -184,10 +219,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.java in Assignment4" />
+        <item itemvalue="JUnit.All in Assignment4" />
+        <item itemvalue="JUnit.TestForModel" />
+        <item itemvalue="JUnit.CalendarControllerV3Test.testEditEvent2" />
         <item itemvalue="JUnit.CalendarControllerV3Test.testForEditEventRecur6Fail" />
-        <item itemvalue="JUnit.TestForControllerViewMock.testImportCalendar" />
-        <item itemvalue="JUnit.CalendarControllerV3Test" />
-        <item itemvalue="JUnit.CalendarControllerV3Test.testForAddEvent5" />
       </list>
     </recent_temporary>
   </component>
@@ -239,7 +274,7 @@
       <workItem from="1744269828875" duration="5567000" />
       <workItem from="1744275908481" duration="495000" />
       <workItem from="1744276705802" duration="4232000" />
-      <workItem from="1744300897527" duration="148000" />
+      <workItem from="1744300897527" duration="5384000" />
     </task>
     <servers />
   </component>

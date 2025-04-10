@@ -147,6 +147,9 @@ public class CalendarImpl implements Calendar {
 
     // check for conflicts with other events
     for (Event currentEvent : events) {
+      if (currentEvent.equals(targetEvent)) {
+        continue;
+      }
       if (currentEvent.equals(tmpEvent)
               || ((AbstractEvent) tmpEvent).isConflicting(currentEvent)) {
         return false;
