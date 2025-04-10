@@ -30,14 +30,12 @@ public class CalendarApp {
     // Initialize the CalendarService, CalendarController, and CalendarView
     User user = new UserImpl();
     AdapterCalendar adapterCalendar = new AdapterCalendar();
-    CalendarService calendarService = new CalendarServiceImpl(adapterCalendar);
+    new CalendarServiceImpl(adapterCalendar);
     UserService userService = new UserServiceImpl(user);
-
     Readable rd = new InputStreamReader(System.in);
     Appendable ap = System.out;
-    CalendarController calendarController = new CalendarController(userService, rd, ap);
+    new CalendarController(userService, rd, ap);
     IView view = new CalendarView();
-
     IController controller = new CalendarControllerV3(userService, rd, ap, view);
     controller.abracadabra(args);
   }

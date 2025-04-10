@@ -13,6 +13,7 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.function.Consumer;
 
 import javax.swing.JPanel;
@@ -31,6 +32,7 @@ import model.calendar.Event;
 import view.delegates.EventDialogDelegate;
 import view.dialogs.AddCalendarDialog;
 import view.dialogs.AddEventDialog;
+import view.dialogs.EditCalendarDialog;
 import view.dialogs.EditEventDialog;
 import view.dialogs.EventsDialog;
 import view.dialogs.ExportCalendarDialog;
@@ -47,6 +49,7 @@ public class CalendarView extends JFrame implements IView {
   private final JLabel monthLabel;
   private final JPanel calendarPanel;
   private final JButton addCalendarButton;
+  private final JButton editCalendarButton;
   private final JButton prevMonthButton;
   private final JButton nextMonthButton;
   private final JButton importButton;
@@ -75,6 +78,7 @@ public class CalendarView extends JFrame implements IView {
 
     // Initialize components
     addCalendarButton = new JButton("Add Calendar");
+    editCalendarButton = new JButton("Edit Calendar");
     prevMonthButton = new JButton("<");
     nextMonthButton = new JButton(">");
     monthLabel = new JLabel("", SwingConstants.CENTER);
@@ -87,6 +91,7 @@ public class CalendarView extends JFrame implements IView {
 
     // Add components to the top panel
     topPanel.add(addCalendarButton);
+    topPanel.add(editCalendarButton);
     topPanel.add(prevMonthButton);
     topPanel.add(monthLabel);
     topPanel.add(nextMonthButton);
@@ -125,6 +130,26 @@ public class CalendarView extends JFrame implements IView {
       if (result != null) {
         notifyListeners(
             listener -> listener.onAddCalendar(result[0], result[1]));
+      }
+    });
+
+    editCalendarButton.addActionListener(e -> {
+      if (activeCalendar != null) {
+        String currentName = CalendarUtils.getCalendarName(activeCalendar);
+        // For simplicity, we'll use the default timezone string here
+        // In a real app, you'd get the actual timezone from the calendar
+        String currentTimezone = ((AdapterCalendar)activeCalendar).getTimeZone().getID();
+
+        EditCalendarDialog dialog = new EditCalendarDialog(this, currentName,
+                currentTimezone);
+        String[] result = dialog.showDialog();
+        if (result != null) {
+          notifyListeners(
+                  listener -> listener.onEditCalendar(currentName, result[0],
+                          result[1]));
+        }
+      } else {
+        showErrorMessage("Please select a calendar to edit.");
       }
     });
 

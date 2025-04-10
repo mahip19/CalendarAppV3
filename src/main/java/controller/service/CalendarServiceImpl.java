@@ -74,6 +74,10 @@ public class CalendarServiceImpl implements CalendarService {
 
   @Override
   public String exportCalendar(String filename) {
+    if (filename.isEmpty()) {
+      System.out.println("Error: filename is empty");
+      return null;
+    }
     List<Event> events = calendarModel.getEvents();
 
     if (!filename.endsWith(".csv")) {

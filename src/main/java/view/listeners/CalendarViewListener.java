@@ -47,6 +47,14 @@ public interface CalendarViewListener {
                    Map<String, Object> updatedEventDetails);
 
   /**
+   * Called when the edit calendar button is clicked and changes are saved.
+   * @param originalName The original name of the calendar
+   * @param newName The new name of the calendar
+   * @param newTimezone The new timezone for the calendar
+   */
+  void onEditCalendar(String originalName, String newName, String newTimezone);
+
+  /**
    * Called when a calendar is to be imported.
    * @param file The file to import
    */
