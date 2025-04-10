@@ -135,7 +135,7 @@ public class UserImpl implements User {
     }
     // find an event from event list
     List<Event> targetEvents = new ArrayList<>();
-    for (Event event : ((AdapterCalendar) calendar).events) {
+    for (Event event : ((AdapterCalendar) calendar).getEvents()) {
       if (event.getName().equals(eventName) && event.getStartDateTime().equals(eventTime)) {
         targetEvents.add(event);
         break;
@@ -181,7 +181,7 @@ public class UserImpl implements User {
     // get events on date in a list
     // which events ? events whose startdate or enddate is the same as given
     List<Event> targetEvents = new ArrayList<>();
-    for (Event event : ((AdapterCalendar) calendar).events) {
+    for (Event event : ((AdapterCalendar) calendar).getEvents()) {
       if ((event.getStartDateTime().toLocalDate().equals(startDate))
               || event.getEndDateTime().toLocalDate().equals(startDate)) {
         targetEvents.add(event);
@@ -208,7 +208,7 @@ public class UserImpl implements User {
     // get events on date in a list
     // which events ? events whose startdate or enddate is the same as given
     List<Event> targetEvents = new ArrayList<>();
-    for (Event event : ((AdapterCalendar) calendar).events) {
+    for (Event event : ((AdapterCalendar) calendar).getEvents()) {
       // events whose startdate is on of after sd
       // events whose enddate is on or before ed
       LocalDateTime startDateTime = event.getStartDateTime();
@@ -298,7 +298,7 @@ public class UserImpl implements User {
    */
   private boolean noCalendarOrEvents() {
     //System.out.println("cal or events is empty");
-    return calendarList.isEmpty() || ((AdapterCalendar) calendar).events.isEmpty();
+    return calendarList.isEmpty() || ((AdapterCalendar) calendar).getEvents().isEmpty();
   }
 
   /**

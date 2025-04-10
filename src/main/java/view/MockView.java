@@ -1,7 +1,3 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
 
 package view;
 
@@ -16,6 +12,23 @@ import model.calendar.Calendar;
 import model.calendar.Event;
 import view.listeners.CalendarViewListener;
 
+/**
+ * A mock implementation of the IView interface for testing purposes.
+ * <p>
+ * This class provides a non-GUI implementation of the view interface that tracks method calls,
+ * stores parameters, and simulates user interactions. It enables unit testing of controllers
+ * and other components that interact with the view without requiring an actual graphical interface.
+ * <p>
+ * Key features:
+ * - Tracks method invocations with counters and flags
+ * - Stores parameters passed to view methods for later verification
+ * - Provides simulation methods for triggering listener callbacks
+ * - Maintains a collection of registered listeners
+ * - Offers reset functionality for test isolation
+ * <p>
+ * This mock is particularly useful for verifying controller behavior in response to
+ * user interface events and ensuring proper communication between system components.
+ */
 public class MockView implements IView {
   private boolean makeVisibleCalled = false;
   private boolean updateCalendarViewCalled = false;
@@ -24,13 +37,14 @@ public class MockView implements IView {
   private Calendar activeCalendar = null;
   private Map<LocalDate, List<Event>> eventsMap = null;
   private List<Calendar> calendarsForDropdown = null;
-  private final List<CalendarViewListener> listeners = new ArrayList();
+  private final List<CalendarViewListener> listeners = new ArrayList<>();
   private int errorMessageCount = 0;
   private int infoMessageCount = 0;
   private int setActiveCalendarCount = 0;
   private int updateCalendarViewCount = 0;
   private int updateDropdownCount = 0;
 
+// todo: add comments to methods
 
   public void makeVisible() {
     System.out.println("Make visible called");
@@ -117,7 +131,8 @@ public class MockView implements IView {
 
   }
 
-  public void simulateEditEvent(String eventName, LocalDateTime start, LocalDateTime end, Map<String, Object> updatedDetails) {
+  public void simulateEditEvent(String eventName, LocalDateTime start, LocalDateTime end,
+                                Map<String, Object> updatedDetails) {
     System.out.println("editing event: " + eventName + " " + start + " " + end);
 
     for(CalendarViewListener listener : this.listeners) {

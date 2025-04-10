@@ -31,7 +31,8 @@ public abstract class AbstractCalendarController implements IController {
    * @param readable the readable object.
    * @param appendable the appendable object.
    */
-  public AbstractCalendarController(UserService userService, Readable readable, Appendable appendable) {
+  public AbstractCalendarController(UserService userService, Readable readable,
+                                    Appendable appendable) {
     try {
       if ((userService == null) || (readable == null) || (appendable == null)) {
         throw new IllegalStateException("Service, readable or appendable is null.");
@@ -53,7 +54,7 @@ public abstract class AbstractCalendarController implements IController {
   @Override
   public void abracadabra(String[] args) {
     // Check if arguments are empty or insufficient
-    if (args.length == 0 || args.length < 2) {
+    if (args.length < 2) {
       handleInsufficientArgs(args);
       return;
     }

@@ -10,11 +10,24 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * This class implements the calendar interface with approritate methods.
+ * A concrete implementation of the Calendar interface that provides complete event management
+ * functionality.
+ * <p>
+ * This implementation manages a collection of events (both single and recurring) and enforces
+ * calendar rules such as conflict detection, event property validation, and date-based retrieval.
+ * Key features include:
+ * - Adding events with conflict detection
+ * - Editing properties of single events or series of recurring events
+ * - Finding events by date or date range
+ * - Managing recurring event occurrences
+ * - Checking user availability at specific times
+ * <p>
+ * The class handles complex calendar operations such as resolving conflicts between
+ * events, managing recurring event patterns, and enforcing business rules for event modifications.
  */
 public class CalendarImpl implements Calendar {
 
-  public List<Event> events;
+  private List<Event> events;
 
   /**
    * Constructor initializes list of events.

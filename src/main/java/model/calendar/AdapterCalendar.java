@@ -46,12 +46,12 @@ public class AdapterCalendar extends CalendarImpl implements AdvanceCalendar {
     this.timezone = timezone;
 
     // if this calendar has events, we update their time, else do nothing
-    if (!events.isEmpty()) {
+    if (!this.getEvents().isEmpty()) {
       ZoneId oldZoneId = oldTimezone.toZoneId();
       ZoneId newZoneId = timezone.toZoneId();
 
       // iterate through all the events
-      for (Event event : events) {
+      for (Event event : this.getEvents()) {
         LocalDateTime start = event.getStartDateTime();
         LocalDateTime end = event.getEndDateTime();
 

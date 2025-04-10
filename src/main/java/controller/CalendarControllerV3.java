@@ -28,12 +28,24 @@ import util.ExceptionHandler;
 import view.IView;
 import view.listeners.CalendarViewListener;
 
+/**
+ * This version of controller extends the previous one and implements listeners interface
+ * to add listeners to communicate with View and do what its supposed to do efficiently.
+ */
 public class CalendarControllerV3 extends CalendarController implements CalendarViewListener {
   private final IView view;
   private final UserService userService;
   protected Calendar calendar = null;
 
-  public CalendarControllerV3(UserService userService, Readable readable, Appendable appendable, IView view) {
+  /**
+   * Initializes service part of application while taking in the view object as well.
+   * @param userService the user service which connects to the model.
+   * @param readable for reading input.
+   * @param appendable for writing output.
+   * @param view the view part of application.
+   */
+  public CalendarControllerV3(UserService userService, Readable readable, Appendable appendable,
+                              IView view) {
     super(userService, readable, appendable);
     this.view = view;
     this.userService = userService;
@@ -57,6 +69,10 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     this.view.updateCalendarDropdown(userService.getActiveCalendars());
   }
 
+  /**
+   * This method initializes the view of application by first setting a default calendar.
+   * Then it initializes the services required to communicate with model.
+   */
   private void initializeDefaultCalendar() {
     TimeZone defaultTimeZone = TimeZone.getDefault();
     String defaultCalName = "Default Calendar";
@@ -65,6 +81,10 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     System.out.println("default calendar created");
   }
 
+  /**
+   * This method helps to initialize the view by getting a list of calendars and updating
+   * the calendar GUI. At last, this calls another method which opens up the GUI for user.
+   */
   private void initializeView() {
     List<Calendar> calendars = this.userService.getActiveCalendars();
     this.view.updateCalendarDropdown(calendars);
@@ -76,6 +96,12 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     this.view.makeVisible();
   }
 
+  /**
+   * Sets the specified calendar as active in the view.
+   * Updates the view with events from the calendar and refreshes the display.
+   *
+   * @param calendar The calendar to set as active
+   */
   private void setActiveCalendar(Calendar calendar) {
     this.view.setActiveCalendar(calendar);
     Map<LocalDate, List<Event>> eventsMap = this.getListOfEventsOnDay(calendar);
@@ -83,10 +109,25 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     this.view.updateCalendarView();
   }
 
+  /**
+   * Finds and returns a calendar by its name.
+   * Uses the UserService to locate and set the specified calendar as active.
+   *
+   * @param calendarName The name of the calendar to find
+   * @return The found calendar or null if not found
+   */
   private Calendar findCalendarByName(String calendarName) {
     return this.userService.useCalendar(calendarName);
   }
 
+  /**
+   * Creates a mapping of dates to events for all events in the calendar.
+   * Groups all events by their start date for efficient lookup and display.
+   * Inspired by Indexing in Database management system.
+   *
+   * @param theCalendar The calendar to extract events from
+   * @return A map where keys are dates and values are lists of events on those dates
+   */
   private Map<LocalDate, List<Event>> getListOfEventsOnDay(Calendar theCalendar) {
     Map<LocalDate, List<Event>> listOfEventsOnDay = new HashMap<>();
     List<Event> events = theCalendar.getEvents();
@@ -194,6 +235,13 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
 
   }
 
+  /**
+   * Parses a comma-separated string of weekday abbreviations into a set of DayOfWeek objects.
+   * Supports standard abbreviations: M, T, W, Th, F, Sa, Su.
+   *
+   * @param weekdaysString Comma-separated string of weekday abbreviations (e.g., "M,W,F")
+   * @return Set of DayOfWeek objects corresponding to the specified days
+   */
   private Set<DayOfWeek> parseWeekdays(String weekdaysString) {
     assert weekdaysString != null;
     Map<String, DayOfWeek> dayMap = Map.of("M", DayOfWeek.MONDAY, "T", DayOfWeek.TUESDAY,
@@ -380,123 +428,169 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     List<Event> events = new ArrayList<>();
 
     try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-      String header = br.readLine();
-      if (header == null) {
-        throw new Exception("empty file");
-      }
+      // Validate CSV header
+      validateCsvHeader(br);
 
-      String[] headers = header.split(",");
-
-      String[] expectedheaders = new String[]{
-              "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
-              "Description", "Location", "Private"};
-      for (int i = 0; i < headers.length; i++) {
-        if (!headers[i].equals(expectedheaders[i])) {
-          throw new Exception("invalid header: " + headers[i]);
-        }
-      }
-
-      Map<String, Object> eventData = new HashMap<>();
-
+      // Process each line in the CSV file
       String line;
       while ((line = br.readLine()) != null) {
-        // , seperated values
-        String[] colData = splitCSVCol(line);
-
-        // now, an event must have a title, start date, time, end date time
-        if (colData.length != expectedheaders.length) {
-          continue;
-        }
-        System.out.println("----");
-        for (String col : colData) {
-          System.out.println(col);
-        }
         try {
-          // title, start d, s t, e d, e t, allday, desc, loca, pvt
-          String title = colData[0];
-          String startDate = colData[1];
-          String startTime = colData[2];
-          String endDate = colData[3];
-          String endTime = colData[4];
-          boolean allDay = colData[5].equals("TRUE");
-          String description = colData[6];
-          String location = colData[7];
-          boolean isPublic = colData[8].equals("public");
-
-          // Define your formatters for the specific formats
-          DateTimeFormatter dateFormatter1 = DateTimeFormatter.ofPattern("MM-dd-yyyy");
-          DateTimeFormatter dateFormatter2 = DateTimeFormatter.ofPattern("MM/dd/yyyy");
-          DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
-
-          // Parse start date
-          LocalDate parsedStartDate = null;
-          try {
-            parsedStartDate = LocalDate.parse(startDate, dateFormatter1);
-          } catch (DateTimeParseException e1) {
-            try {
-              parsedStartDate = LocalDate.parse(startDate, dateFormatter2);
-            } catch (DateTimeParseException e2) {
-              throw new Exception("Invalid start date format: " + startDate);
-            }
+          Event event = createEventFromCsvLine(line);
+          if (event != null) {
+            events.add(event);
           }
-
-          // Parse end date
-          LocalDate parsedEndDate = null;
-          try {
-            parsedEndDate = LocalDate.parse(endDate, dateFormatter1);
-          } catch (DateTimeParseException e1) {
-            try {
-              parsedEndDate = LocalDate.parse(endDate, dateFormatter2);
-            } catch (DateTimeParseException e2) {
-              throw new Exception("Invalid end date format: " + endDate);
-            }
-          }
-
-          // Parse times with defaults if empty
-          LocalTime parsedStartTime = LocalTime.of(0, 0); // Default to midnight
-          LocalTime parsedEndTime = LocalTime.of(23, 59); // Default to end of day
-
-          if (startTime != null && !startTime.isEmpty()) {
-            try {
-              parsedStartTime = LocalTime.parse(startTime, timeFormatter);
-            } catch (DateTimeParseException e) {
-              System.out.println("Warning: Could not parse start time, using default");
-            }
-          }
-
-          if (endTime != null && !endTime.isEmpty()) {
-            try {
-              parsedEndTime = LocalTime.parse(endTime, timeFormatter);
-            } catch (DateTimeParseException e) {
-              System.out.println("Warning: Could not parse end time, using default");
-            }
-          }
-
-          // Create LocalDateTime objects by combining date and time
-          LocalDateTime start = LocalDateTime.of(parsedStartDate, parsedStartTime);
-          LocalDateTime end = LocalDateTime.of(parsedEndDate, parsedEndTime);
-
-          // Handle all-day events
-          if (allDay) {
-            // For all-day events, set time to start of day for start and end of day for end
-            start = LocalDateTime.of(parsedStartDate, LocalTime.of(0, 0));
-            end = LocalDateTime.of(parsedEndDate, LocalTime.of(23, 59, 59));
-          }
-
-          Event e = EventFactory
-                  .createSingleEvent(title, start, end, description, location, isPublic);
-
-          events.add(e);
         } catch (Exception e) {
-          System.out.println(e);
+          System.out.println("Error processing line: " + e);
         }
       }
-
     } catch (Exception e) {
-      System.out.println(e);
+      System.out.println("Error reading file: " + e);
     }
 
     return events;
+  }
+
+  /**
+   * Validates the CSV file header to ensure it matches the expected format.
+   *
+   * @param br BufferedReader for the CSV file
+   * @throws Exception if the file is empty or has invalid headers
+   */
+  private void validateCsvHeader(BufferedReader br) throws Exception {
+    String header = br.readLine();
+    if (header == null) {
+      throw new Exception("empty file");
+    }
+
+    String[] headers = header.split(",");
+    String[] expectedHeaders = new String[]{
+            "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
+            "Description", "Location", "Private"};
+
+    for (int i = 0; i < headers.length; i++) {
+      if (!headers[i].equals(expectedHeaders[i])) {
+        throw new Exception("invalid header: " + headers[i]);
+      }
+    }
+  }
+
+  /**
+   * Creates an Event object from a single CSV line.
+   *
+   * @param line A comma-separated line from the CSV file
+   * @return An Event object, or null if the line couldn't be processed
+   * @throws Exception if there are issues parsing the event data
+   */
+  private Event createEventFromCsvLine(String line) throws Exception {
+    // Split the CSV line
+    String[] colData = splitCSVCol(line);
+
+    String[] expectedHeaders = new String[]{
+            "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
+            "Description", "Location", "Private"};
+
+    // Verify we have the expected number of columns
+    if (colData.length != expectedHeaders.length) {
+      return null;
+    }
+
+    for (String col : colData) {
+      System.out.println(col);
+    }
+
+    // Extract basic event details
+    String title = colData[0];
+    String startDate = colData[1];
+    String startTime = colData[2];
+    String endDate = colData[3];
+    String endTime = colData[4];
+    boolean allDay = colData[5].equals("TRUE");
+    String description = colData[6];
+    String location = colData[7];
+    boolean isPublic = colData[8].equals("public");
+
+    // Parse dates and times
+    LocalDateTime start = parseDateTime(startDate, startTime, allDay, true);
+    LocalDateTime end = parseDateTime(endDate, endTime, allDay, false);
+
+    // Create and return the event
+    return EventFactory.createSingleEvent(title, start, end, description, location, isPublic);
+  }
+
+  /**
+   * Parses date and time strings into a LocalDateTime object.
+   *
+   * @param dateStr The date string (in MM-dd-yyyy or MM/dd/yyyy format)
+   * @param timeStr The time string (in h:mm a format)
+   * @param isAllDay Whether this is an all-day event
+   * @param isStart Whether this is a start time (true) or end time (false)
+   * @return A LocalDateTime object representing the parsed date and time
+   * @throws Exception if the date format is invalid
+   */
+  private LocalDateTime parseDateTime(String dateStr, String timeStr, boolean isAllDay,
+                                      boolean isStart) throws Exception {
+    // Parse the date
+    LocalDate parsedDate = parseDateString(dateStr);
+
+    // For all-day events, use specific start/end times
+    if (isAllDay) {
+      return isStart ?
+              LocalDateTime.of(parsedDate, LocalTime.of(0, 0)) :
+              LocalDateTime.of(parsedDate, LocalTime.of(23, 59, 59));
+    }
+
+    // Parse the time
+    LocalTime parsedTime = parseTimeString(timeStr, isStart);
+
+    // Combine date and time
+    return LocalDateTime.of(parsedDate, parsedTime);
+  }
+
+  /**
+   * Parses a date string using multiple potential formats.
+   *
+   * @param dateStr The date string to parse
+   * @return A LocalDate object
+   * @throws Exception if the date format is invalid
+   */
+  private LocalDate parseDateString(String dateStr) throws Exception {
+    DateTimeFormatter dateFormatter1 = DateTimeFormatter.ofPattern("MM-dd-yyyy");
+    DateTimeFormatter dateFormatter2 = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+
+    try {
+      return LocalDate.parse(dateStr, dateFormatter1);
+    } catch (DateTimeParseException e1) {
+      try {
+        return LocalDate.parse(dateStr, dateFormatter2);
+      } catch (DateTimeParseException e2) {
+        throw new Exception("Invalid date format: " + dateStr);
+      }
+    }
+  }
+
+  /**
+   * Parses a time string, providing default values if needed.
+   *
+   * @param timeStr The time string to parse
+   * @param isStart Whether this is a start time (for default value selection)
+   * @return A LocalTime object
+   */
+  private LocalTime parseTimeString(String timeStr, boolean isStart) {
+    // Default times: midnight for start, end of day for end
+    LocalTime defaultTime = isStart ? LocalTime.of(0, 0) : LocalTime.of(23,
+            59);
+
+    if (timeStr == null || timeStr.isEmpty()) {
+      return defaultTime;
+    }
+
+    DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+    try {
+      return LocalTime.parse(timeStr, timeFormatter);
+    } catch (DateTimeParseException e) {
+      System.out.println("Warning: Could not parse time '" + timeStr + "', using default");
+      return defaultTime;
+    }
   }
 
   /**

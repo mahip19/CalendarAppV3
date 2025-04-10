@@ -991,7 +991,6 @@ public class CalendarControllerV3Test {
                     "updateDropdownCount 2\n" +
                     "in controller onImportCalendar lol.csv\n" +
                     "fetching active calendar\n" +
-                    "----\n" +
                     "single1\n" +
                     "04/05/2025\n" +
                     "05:08 PM\n" +
@@ -1001,7 +1000,6 @@ public class CalendarControllerV3Test {
                     "\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "single2\n" +
                     "04/05/2025\n" +
                     "07:08 PM\n" +
@@ -1011,7 +1009,6 @@ public class CalendarControllerV3Test {
                     "\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "single3\n" +
                     "04/05/2025\n" +
                     "09:08 PM\n" +
@@ -1021,7 +1018,6 @@ public class CalendarControllerV3Test {
                     "\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "single4\n" +
                     "04/05/2025\n" +
                     "01:08 PM\n" +
@@ -1031,7 +1027,6 @@ public class CalendarControllerV3Test {
                     "\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "s1\n" +
                     "04/01/2025\n" +
                     "12:00 AM\n" +
@@ -1041,7 +1036,6 @@ public class CalendarControllerV3Test {
                     "this is a single event\n" +
                     "\n" +
                     "False\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/01/2025\n" +
                     "02:00 AM\n" +
@@ -1051,7 +1045,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/02/2025\n" +
                     "02:00 AM\n" +
@@ -1061,7 +1054,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/08/2025\n" +
                     "02:00 AM\n" +
@@ -1071,7 +1063,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/09/2025\n" +
                     "02:00 AM\n" +
@@ -1081,7 +1072,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/15/2025\n" +
                     "02:00 AM\n" +
@@ -1091,7 +1081,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/16/2025\n" +
                     "02:00 AM\n" +
@@ -1101,7 +1090,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/22/2025\n" +
                     "02:00 AM\n" +
@@ -1111,7 +1099,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/23/2025\n" +
                     "02:00 AM\n" +
@@ -1121,7 +1108,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/29/2025\n" +
                     "02:00 AM\n" +
@@ -1131,7 +1117,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r1\n" +
                     "04/30/2025\n" +
                     "02:00 AM\n" +
@@ -1141,7 +1126,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event\n" +
                     "\n" +
                     "True\n" +
-                    "----\n" +
                     "r2\n" +
                     "04/10/2025\n" +
                     "12:00 AM\n" +
@@ -1151,7 +1135,6 @@ public class CalendarControllerV3Test {
                     "this is a recurring event with repeat count = 2\n" +
                     "\n" +
                     "False\n" +
-                    "----\n" +
                     "r2\n" +
                     "04/11/2025\n" +
                     "12:00 AM\n" +
@@ -1189,8 +1172,9 @@ public class CalendarControllerV3Test {
                     "updateDropdownCount 2\n" +
                     "in controller onImportCalendar empty.csv\n" +
                     "fetching active calendar\n" +
-                    "java.io.FileNotFoundException: D:\\MSCS - work\\Sem1\\CalendarAppV3\\src" +
-                    "\\main\\java\\empty.csv (The system cannot find the file specified)\n" +
+                    "Error reading file: java.io.FileNotFoundException: D:\\MSCS - work\\Sem1\\" +
+                    "CalendarAppV3\\src\\main\\java\\empty.csv (The system cannot find the file " +
+                    "specified)\n" +
                     "empty file\n" +
                     "msg count 1",
             outContent.toString().trim().replace("\r\n", "\n"));
