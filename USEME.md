@@ -7,6 +7,9 @@ java -jar CalendarAppV3.jar
 - This will open the Calendar Application.
 - The application opens up with a default calendar.
 
+[Main app](/images/main%20app.png)
+
+
 #### Adding and changing a calendar
 - To add a **new calendar**, click on **"Add Calendar"**.
 - Enter the name and select timezone from the dropdown to create a calendar.
