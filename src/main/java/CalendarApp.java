@@ -3,11 +3,8 @@ import java.io.InputStreamReader;
 import controller.CalendarController;
 import controller.CalendarControllerV3;
 import controller.IController;
-import controller.service.CalendarService;
-import controller.service.CalendarServiceImpl;
 import controller.service.UserService;
 import controller.service.UserServiceImpl;
-import model.calendar.AdapterCalendar;
 import model.user.User;
 import model.user.UserImpl;
 import view.CalendarView;
@@ -25,10 +22,7 @@ public class CalendarApp {
    * @param args the arguments.
    */
   public static void main(String[] args) {
-    // Initialize the CalendarService, CalendarController, and CalendarView
     User user = new UserImpl();
-    AdapterCalendar adapterCalendar = new AdapterCalendar();
-    new CalendarServiceImpl(adapterCalendar);
     UserService userService = new UserServiceImpl(user);
     Readable rd = new InputStreamReader(System.in);
     Appendable ap = System.out;

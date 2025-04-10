@@ -32,7 +32,8 @@ import view.listeners.CalendarViewListener;
  * This version of controller extends the previous one and implements listeners interface
  * to add listeners to communicate with View and do what its supposed to do efficiently.
  */
-public class CalendarControllerV3 extends CalendarController implements CalendarViewListener {
+public class CalendarControllerV3 extends AbstractCalendarController
+        implements CalendarViewListener {
   private final IView view;
   private final UserService userService;
   protected Calendar calendar = null;
@@ -275,7 +276,7 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     boolean isRecurring = updatedEventDetails.containsKey("repeats")
             && (Boolean) updatedEventDetails.get("repeats");
     String[] properties = new String[]{"name", "description", "location", "public",
-            "startdatetime", "enddatetime"};
+        "startdatetime", "enddatetime"};
     if (!isRecurring) {
       for (String property : properties) {
         if (updatedEventDetails.containsKey(property)) {
@@ -285,12 +286,18 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
                     + value);
             boolean editstatus = calendarService.editSingleInstanceOfEvent(eventName, start,
                     end, property, value);
-            if (editstatus && property.equals("name")) {
+
+            if (!editstatus) {
+              view.showErrorMessage("Failed to edit event. " + property + ": " + value + " is "
+                    + "invalid");
+              return;
+            }
+
+            if (property.equals("name")) {
               eventName = value;
             }
 
             System.out.println("editstatus: " + editstatus);
-            editSuccess &= editstatus;
           }
         }
       }
@@ -366,8 +373,8 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
       if (!originalName.equals(newName)) {
         successful = userService.editCalendar(originalName, "name", newName);
         if (!successful) {
-          view.showErrorMessage("Could not update calendar name. A calendar with the name '" +
-                  newName + "' may already exist.");
+          view.showErrorMessage("Could not update calendar name. A calendar with the name '"
+                  + newName + "' may already exist.");
           return;
         }
       }
@@ -464,8 +471,8 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
 
     String[] headers = header.split(",");
     String[] expectedHeaders = new String[]{
-            "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
-            "Description", "Location", "Private"};
+        "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
+        "Description", "Location", "Private"};
 
     for (int i = 0; i < headers.length; i++) {
       if (!headers[i].equals(expectedHeaders[i])) {
@@ -486,8 +493,8 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
     String[] colData = splitCSVCol(line);
 
     String[] expectedHeaders = new String[]{
-            "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
-            "Description", "Location", "Private"};
+        "Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event",
+        "Description", "Location", "Private"};
 
     // Verify we have the expected number of columns
     if (colData.length != expectedHeaders.length) {
@@ -534,8 +541,8 @@ public class CalendarControllerV3 extends CalendarController implements Calendar
 
     // For all-day events, use specific start/end times
     if (isAllDay) {
-      return isStart ?
-              LocalDateTime.of(parsedDate, LocalTime.of(0, 0)) :
+      return isStart
+              ? LocalDateTime.of(parsedDate, LocalTime.of(0, 0)) :
               LocalDateTime.of(parsedDate, LocalTime.of(23, 59, 59));
     }
 

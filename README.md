@@ -14,59 +14,11 @@ java -jar CalendarAppV3.jar --mode interactive
 java -jar CalendarAppV3.jar --mode headless <commands.txt>
 ```
 
-### Basic Walkthrough of the GUI
-Run this command to open the GUI
-```angular2html
-java -jar CalendarAppV3.jar
-```
-- This will open the Calendar Application.
-- The application opens up with a default calendar.
-#### Adding and changing a calendar
-- To add a new calendar, click on "Add Calendar".
-- Enter the name and select timezone from the dropdown to create a calendar.
-- Once a calendar is created, it becomes the active calendar.
-- The present active calendar can be seen in the dropdown.
-- To change a calendar, click on the dropdown and select a calendar.
-
-#### Visual Representation of the calendar
-- The panel shows the present month, with the current day highlighted.
-- Month can be changed using the arrow-keys located around the MONTH.
-- To view events happening on a specific day, user need to click on a day to view events.
-
-#### Events
-- To view more info about the events, user can double-click on an event to see its details.
-- To add an event, user need to click a day when the event is supposed to happen. Then, click
-    "Add Event" button.
-- To edit an event, user need to double-click an event and then click the "Edit" button present in 
-the event details dialog box.
-
-#### Editing Events
-- When a user chooses to edit an event, it opens up a dialog box with pre-filled
-event details.
-- To edit the properties, simply change them as required and click "Save".
-
-#### Export a calendar
-- To export a calendar, click on "Export" button located in header panel.
-- Enter the name of csv file to be exported in the prompted dialog box to export.
-
-#### Import a calendar
-- User can import calendar events from a CSV file given that the CSV file needs
-to be structured and formatted as supported by Google Calendar.
-- To import events, click on "Import" button located in upper panel.
-- Choose the csv file to be imported and Voilà! events will be imported.
-
-### Editing Event Properties
-To add properties to an event, use the edit command:
-```
--edit event name eventname from d/t to d/t with <new value>
-```
-- No need to use double inverted commas; the program will fetch the property value without them.
-
 ---
 
 # Not Working Features
-- Editing conflicting properties of recurring events such as start date/time, end date/time,
-  repeat days, repeat until, and repeat count.
+- Editing conflicting properties of recurring events (except editing single instance) such as 
+start date/time, end date/time, repeat days, repeat until, and repeat count.
 ---
 
 # Expected flow of application
@@ -78,18 +30,51 @@ To add properties to an event, use the edit command:
 
 - Model
   - *Corrections made:*
-  1. *model performs file i/o* - this made us loose points in assignment 4. We corrected it by keeping
-  the method name and parameters as it is but made the controller to i/o. Still we lost points in 
-  assignment 5. 
-     - Hence, we removed exportToCSV(String filename) method from model and replaced it with getEvents().
+  1. *model performs file i/o* 
+     - this made us loose points in assignment 4. 
+     - We corrected it by keeping the method name and parameters as it is but made the controller 
+     to i/o. Though the method did not perform any type of I/o, we lost points in assignment 5. 
+     - Hence, we removed *exportToCSV(String filename)* method from model and replaced it with 
+     *getEvents()*.
      - Now, model has nothing to do with file i/o and we hope not to lose points this time :)
 
 - Controller:
   1. This assignment required View implementation, so we created a new controller - ControllerV3
-  which extends 
+  which extends old controller.
+  2. While planning our implementation, we realized that there would be considerable amount of 
+  logic duplication and lines of code.
+  3. So, we abstracted similar functionality and made an AbstractCalendarController.
+  4. Now, the old controller extends the AbstractCalendarController.
+  5. The newer version of controller - ControllerV3 now extends the AbstractCalendarController along
+  with implementing *listeners* from *view*.
+  6. The GUI is executed by overriding a protected method of Abstract class in ControllerV3.
+  7. This way, previous modes of execution are preserved and the original implementation did not
+  have had to be modified but just shifted to a higher order abstract class.
+
+- View:
+  1. IView interface is implemented by CalendarView class.
+  2. View class uses various dialog classes to show dialog box for different 
+  actions.
+  3. Every action performed in View class is calling an appropriate listener from *controller*.
+  4. Flow of execution:
+     - User does some action and *view calls a relevant dialog* to show.
+     - User *puts data* in the dialog and *submits* it.
+     - View *collects data from the dialog* and *calls a relevant listener* from controller while
+     passing the collected data to it.
+     - Listener in the controller uses services to interact with model.
+     - As soon as the listeners receives info from model, controller prompts view 
+     to show status in form of a message/error and then updates the view.
+     - To sum up:
+       - View makes a request to controller.
+       - Controller communicate with model on the request.
+       - Model sends back a response to controller.
+       - Controller reports the status back to view.
+
 ---
 # Work Distribution
-- **Designing:** Equally contributed
+- **Designing:** 
+  - Mahip Parekh: 50%
+  - Parthiv Modi: 50%
 - **Implementation:**
   - Mahip Parekh: 70%
   - Parthiv Modi: 30%
@@ -98,9 +83,6 @@ To add properties to an event, use the edit command:
   - Parthiv Modi: 50%
 
 ---
-
-# Other Details
-- Our primary focus was to design a flexible and scalable application. However, we missed our mark on implementation.
 
 # Sometimes, recompiling main file fails to recompile other updated files. Use this before compiling
 ```

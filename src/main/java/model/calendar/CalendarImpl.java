@@ -12,8 +12,8 @@ import java.util.Set;
 /**
  * A concrete implementation of the Calendar interface that provides complete event management
  * functionality.
- * <p>
- * This implementation manages a collection of events (both single and recurring) and enforces
+ *
+ * <p>This implementation manages a collection of events (both single and recurring) and enforces
  * calendar rules such as conflict detection, event property validation, and date-based retrieval.
  * Key features include:
  * - Adding events with conflict detection
@@ -21,8 +21,8 @@ import java.util.Set;
  * - Finding events by date or date range
  * - Managing recurring event occurrences
  * - Checking user availability at specific times
- * <p>
- * The class handles complex calendar operations such as resolving conflicts between
+ *
+ * <p>The class handles complex calendar operations such as resolving conflicts between
  * events, managing recurring event patterns, and enforcing business rules for event modifications.
  */
 public class CalendarImpl implements Calendar {

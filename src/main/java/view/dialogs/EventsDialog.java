@@ -178,8 +178,7 @@ public class EventsDialog {
    * Gets the details of the event selected for editing.
    * This method is called when EDIT_EVENT is returned from showDialog.
    *
-   * @return A map containing details of the selected event, or an empty map if no event
-   * was selected
+   * @return A map containing details of the selected event, or an empty map if no event selected
    */
   public Map<String, Object> getEventDetails() {
     return eventDetails;

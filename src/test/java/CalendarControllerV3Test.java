@@ -15,7 +15,6 @@ import java.util.Map;
 import model.user.User;
 import model.user.UserImpl;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import view.MockView;
@@ -304,6 +303,9 @@ public class CalendarControllerV3Test {
     controller.abracadabra(new String[0]);
     assertNotNull(controller);
     assertTrue(mockView.wasMakeVisibleCalled());
+
+    //simulating adding two events with conflicting time.
+
     LocalDate today = LocalDate.now();
     LocalDateTime start = today.atStartOfDay();
     LocalDateTime end = start.plusHours(1L);
@@ -338,7 +340,7 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T01:00\n" +
+                    "2025-05-10T01:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
@@ -383,7 +385,7 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
@@ -424,7 +426,7 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
@@ -474,24 +476,24 @@ public class CalendarControllerV3Test {
                     "fetching active calendar\n" +
                     "Invalid command. null\n" +
                     "1\n" +
-                    "editing event: Original Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: Original Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: Original Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: Original Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "name: Updated Event\n" +
-                    "start: 2025-04-09T00:00\n" +
-                    "end: 2025-04-09T02:00\n" +
+                    "start: 2025-04-10T00:00\n" +
+                    "end: 2025-04-10T02:00\n" +
                     "eventname Original Event property: name value: Updated Event\n" +
                     "editstatus: true\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: Updated Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: Updated Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: Updated Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: Updated Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "name: Updated Event\n" +
-                    "start: 2025-04-09T00:00\n" +
+                    "start: 2025-04-10T00:00\n" +
                     "description: Test Description\n" +
-                    "end: 2025-04-09T02:00\n" +
+                    "end: 2025-04-10T02:00\n" +
                     "eventname Updated Event property: name value: Updated Event\n" +
                     "editstatus: true\n" +
                     "eventname Updated Event property: description value: Test Description\n" +
@@ -543,24 +545,24 @@ public class CalendarControllerV3Test {
                     "fetching active calendar\n" +
                     "Invalid command. null\n" +
                     "1\n" +
-                    "editing event: s1 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: s1 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: s1 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: s1 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "name: s12\n" +
-                    "start: 2025-04-09T00:00\n" +
-                    "end: 2025-04-09T02:00\n" +
+                    "start: 2025-04-10T00:00\n" +
+                    "end: 2025-04-10T02:00\n" +
                     "eventname s1 property: name value: s12\n" +
                     "editstatus: true\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: s12 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: s12 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: s12 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: s12 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "name: s12\n" +
-                    "start: 2025-04-09T00:00\n" +
+                    "start: 2025-04-10T00:00\n" +
                     "description: Test Description\n" +
-                    "end: 2025-04-09T02:00\n" +
+                    "end: 2025-04-10T02:00\n" +
                     "eventname s12 property: name value: s12\n" +
                     "editstatus: true\n" +
                     "eventname s12 property: description value: Test Description\n" +
@@ -570,6 +572,66 @@ public class CalendarControllerV3Test {
                     "2",
             outContent.toString().trim().replace("\r\n", "\n"));
     assertEquals("Event updated successfully!", mockView.getLastInfoMessage());
+  }
+
+  @Test
+  public void testEditEvent4() {
+    controller = new CalendarControllerV3(userService, new StringReader("mode"), appendable,
+            mockView);
+    controller.abracadabra(new String[0]);
+    assertNotNull(controller);
+    assertTrue(mockView.wasMakeVisibleCalled());
+
+    // simulating to edit an event start time after end time.
+
+    LocalDate today = LocalDate.now();
+    LocalDateTime start = today.atStartOfDay();
+    LocalDateTime end = start.plusHours(1);
+    Map<String, Object> eventDetails = new HashMap<>();
+    eventDetails.put("title", "s1");
+    eventDetails.put("start", start); //00
+    eventDetails.put("end", end); // 01
+    eventDetails.put("description", "Test Description");
+    eventDetails.put("location", "");
+    eventDetails.put("allday", false);
+    eventDetails.put("public", true);
+    eventDetails.put("repeats", false);
+    mockView.simulateAddEvent(today, eventDetails);
+
+    Map<String, Object> updatedDetails = new HashMap<>();
+    updatedDetails.put("startdatetime", end.plusHours(3)); // 4
+    updatedDetails.put("enddatetime", end.plusHours(2)); // 3
+
+    mockView.simulateEditEvent("s1", start, end, updatedDetails);
+
+    assertTrue("View should be updated after editing event",
+            mockView.wasUpdateCalendarViewCalled());
+    assertNotNull("Events map should be set", mockView.getEventsMap());
+    assertTrue("Success message should be shown",
+            mockView.getInfoMessageCount() > 0);
+    assertEquals("default calendar created\n" +
+                    "Add CalendarViewListener called with controller.CalendarControllerV3\n" +
+                    "Make visible called\n" +
+                    "1\n" +
+                    "updateDropdownCount 1\n" +
+                    "2\n" +
+                    "Make visible called\n" +
+                    "updateDropdownCount 2\n" +
+                    "fetching active calendar\n" +
+                    "Event created successfully.\n" +
+                    "msg count 1\n" +
+                    "Set eventsMap class java.util.HashMap\n" +
+                    "1\n" +
+                    "editing event: s1 2025-04-10T00:00 2025-04-10T01:00\n" +
+                    "fetching active calendar\n" +
+                    "editing event: s1 2025-04-10T00:00 2025-04-10T01:00\n" +
+                    "enddatetime: 2025-04-10T03:00\n" +
+                    "startdatetime: 2025-04-10T04:00\n" +
+                    "eventname s1 property: startdatetime value: 2025-04-10T04:00\n" +
+                    "1",
+            outContent.toString().trim().replace("\r\n", "\n"));
+    assertEquals("Failed to edit event. startdatetime: 2025-04-10T04:00 is invalid", mockView.getLastErrorMessage());
+    assertEquals("Event 's1' created successfully.", mockView.getLastInfoMessage());
   }
 
   @Test
@@ -608,17 +670,17 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "name: Updated recur Event\n" +
-                    "start: 2025-04-09T00:00\n" +
-                    "end: 2025-04-09T02:00\n" +
+                    "start: 2025-04-10T00:00\n" +
+                    "end: 2025-04-10T02:00\n" +
                     "eventname recur1 Event property: name value: Updated recur Event\n" +
                     "editstatus: true\n" +
                     "msg count 2\n" +
@@ -666,14 +728,14 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "editThisAndFollowing: false\n" +
                     "editOnlyThis: false\n" +
                     "repeats: true\n" +
@@ -725,14 +787,14 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "editThisAndFollowing: true\n" +
                     "editOnlyThis: false\n" +
                     "repeats: true\n" +
@@ -790,14 +852,14 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "editThisAndFollowing: false\n" +
                     "editOnlyThis: true\n" +
                     "repeats: true\n" +
@@ -856,14 +918,14 @@ public class CalendarControllerV3Test {
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
                     "fetching active calendar\n" +
-                    "2025-05-09T00:00\n" +
+                    "2025-05-10T00:00\n" +
                     "Event created successfully.\n" +
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: recur1 Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "editThisAndFollowing: false\n" +
                     "editOnlyThis: true\n" +
                     "repeats: true\n" +
@@ -875,6 +937,75 @@ public class CalendarControllerV3Test {
                     "2",
             outContent.toString().trim().replace("\r\n", "\n"));
     assertEquals("Event updated successfully!", mockView.getLastInfoMessage());
+  }
+
+  @Test
+  public void testForEditEventRecur6Fail() {
+    controller = new CalendarControllerV3(userService, new StringReader("mode"), appendable,
+            mockView);
+    controller.abracadabra(new String[0]);
+    assertNotNull(controller);
+    assertTrue(mockView.wasMakeVisibleCalled());
+    LocalDate today = LocalDate.now();
+    LocalDateTime start = today.atStartOfDay();
+    LocalDateTime end = start.plusHours(1L);
+    Map<String, Object> recur = new HashMap<>();
+    recur.put("title", "recur1 Event");
+    recur.put("repeatuntil", start.plusMonths(1L));
+    recur.put("start", start);
+    recur.put("end", end);
+    recur.put("description", "Test Description");
+    recur.put("allday", false);
+    recur.put("public", true);
+    recur.put("repeats", true);
+    recur.put("repeatdays", "M,T,W,Th");
+    recur.put("location", "");
+    mockView.simulateAddEvent(today, recur);
+    Map<String, Object> updatedDetails = new HashMap<>();
+    updatedDetails.put("startdatetime", end.plusHours(3));
+    updatedDetails.put("enddatetime", end.plusHours(1));
+    updatedDetails.put("repeats", true);
+    updatedDetails.put("editAllInstances", false);
+    updatedDetails.put("editThisAndFollowing", false);
+    updatedDetails.put("editOnlyThis", true);
+    mockView.simulateEditEvent("recur1 Event", start, end, updatedDetails);
+    assertTrue("View should be updated after editing event",
+            mockView.wasUpdateCalendarViewCalled());
+    assertNotNull("Events map should be set", mockView.getEventsMap());
+    assertTrue("Success message should be shown",
+            mockView.getInfoMessageCount() > 0);
+    assertEquals("default calendar created\n" +
+                    "Add CalendarViewListener called with controller.CalendarControllerV3\n" +
+                    "Make visible called\n" +
+                    "1\n" +
+                    "updateDropdownCount 1\n" +
+                    "2\n" +
+                    "Make visible called\n" +
+                    "updateDropdownCount 2\n" +
+                    "fetching active calendar\n" +
+                    "2025-05-10T00:00\n" +
+                    "Event created successfully.\n" +
+                    "msg count 1\n" +
+                    "Set eventsMap class java.util.HashMap\n" +
+                    "1\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
+                    "fetching active calendar\n" +
+                    "editing event: recur1 Event 2025-04-10T00:00 2025-04-10T01:00\n" +
+                    "editThisAndFollowing: false\n" +
+                    "editOnlyThis: true\n" +
+                    "repeats: true\n" +
+                    "enddatetime: 2025-04-10T02:00\n" +
+                    "startdatetime: 2025-04-10T04:00\n" +
+                    "editAllInstances: false\n" +
+                    "three false recur1 Event startdatetime  2025-04-10T04:00\n" +
+                    "three false recur1 Event enddatetime  2025-04-10T02:00\n" +
+                    "error\n" +
+                    "1",
+            outContent.toString().trim().replace("\r\n", "\n"));
+    assertEquals("Event 'recur1 Event' created successfully.",
+            mockView.getLastInfoMessage());
+    assertEquals("Failed to update one or more event properties.",
+            mockView.getLastErrorMessage());
   }
 
   @Test
@@ -920,16 +1051,12 @@ public class CalendarControllerV3Test {
                     "msg count 1\n" +
                     "Set eventsMap class java.util.HashMap\n" +
                     "1\n" +
-                    "editing event: Original Event 2025-04-09T00:00 2025-04-09T01:00\n" +
+                    "editing event: Original Event 2025-04-10T00:00 2025-04-10T01:00\n" +
                     "fetching active calendar\n" +
-                    "editing event: Original Event 2025-04-09T00:00 2025-04-09T01:00\n" +
-                    "enddatetime: 2025-04-09T00:00\n" +
-                    "startdatetime: 2025-04-09T02:00\n" +
-                    "eventname Original Event property: startdatetime value: 2025-04-09T02:00\n" +
-                    "editstatus: false\n" +
-                    "eventname Original Event property: enddatetime value: 2025-04-09T00:00\n" +
-                    "editstatus: true\n" +
-                    "error\n" +
+                    "editing event: Original Event 2025-04-10T00:00 2025-04-10T01:00\n" +
+                    "enddatetime: 2025-04-10T00:00\n" +
+                    "startdatetime: 2025-04-10T02:00\n" +
+                    "eventname Original Event property: startdatetime value: 2025-04-10T02:00\n" +
                     "1",
             outContent.toString().trim().replace("\r\n", "\n"));
     assertEquals("Event 'Original Event' created successfully.",
@@ -990,7 +1117,7 @@ public class CalendarControllerV3Test {
             mockView);
     controller.abracadabra(new String[0]);
     File calexport = new File(
-            "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\lol.csv");
+            "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\eventsToImport.csv");
     mockView.simulateImportCalendar(calexport);
 
     assertEquals("Successfully imported 17 out of 17 events.",
@@ -1004,7 +1131,7 @@ public class CalendarControllerV3Test {
                     "2\n" +
                     "Make visible called\n" +
                     "updateDropdownCount 2\n" +
-                    "in controller onImportCalendar lol.csv\n" +
+                    "in controller onImportCalendar eventsToImport.csv\n" +
                     "fetching active calendar\n" +
                     "single1\n" +
                     "04/05/2025\n" +
@@ -1284,6 +1411,9 @@ public class CalendarControllerV3Test {
     controller.abracadabra(new String[0]);
     assertNotNull(controller);
     assertTrue(mockView.wasMakeVisibleCalled());
+
+    // simulating to edit a calendar with a name already taken.
+
     mockView.simulateCalendarSelection("Default Calendar");
     mockView.simulateAddCalendar("cal", "America/New_York");
     mockView.simulateAddCalendar("cal2", "America/New_York");

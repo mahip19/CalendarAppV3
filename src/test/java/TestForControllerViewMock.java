@@ -154,7 +154,7 @@ public class TestForControllerViewMock {
 
     // Create a test file
     File testFile = new File(
-        "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\dekh.csv");
+        "D:\\MSCS - work\\Sem1\\CalendarAppV3\\src\\main\\java\\eventsToImport.csv");
 
     // simulate importing a calendar
     mockView.simulateImportCalendar(testFile);
@@ -168,17 +168,4 @@ public class TestForControllerViewMock {
     assertTrue("Success message should mention import",
             mockView.getLastInfoMessage().contains("imported"));
   }
-
-  @Test
-  public void testControllerListeners() {
-    mockView.setActiveCalendar(new CalendarImpl());
-    // onCalendarSelected
-    // onCalendarAdded
-    // onMonthChanged
-    // onAddEvent
-    // onEditEvent
-    // onImportCalendar
-    // onExportCalendar
-  }
-
 }

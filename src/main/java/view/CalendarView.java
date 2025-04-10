@@ -13,7 +13,6 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.TimeZone;
 import java.util.function.Consumer;
 
 import javax.swing.JPanel;
@@ -145,8 +144,8 @@ public class CalendarView extends JFrame implements IView {
         String[] result = dialog.showDialog();
         if (result != null) {
           notifyListeners(
-                  listener -> listener.onEditCalendar(currentName, result[0],
-                          result[1]));
+              listener -> listener.onEditCalendar(currentName, result[0],
+              result[1]));
         }
       } else {
         showErrorMessage("Please select a calendar to edit.");

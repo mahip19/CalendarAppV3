@@ -9,12 +9,12 @@ import java.util.Objects;
 /**
  * Abstract base implementation of the Event interface that provides common functionality
  * for different types of events in the calendar system.
- * <p>
- * This class encapsulates the core attributes of calendar events such as name, description,
+ *
+ * <p>This class encapsulates the core attributes of calendar events such as name, description,
  * start/end times, location, and visibility status. It implements common behaviors like
  * conflict detection and all-day event checking that are shared across all event types.
- * <p>
- * Concrete event types (e.g., SingleEvent, RecurringEvent) extend this class to inherit
+ *
+ * <p>Concrete event types (e.g., SingleEvent, RecurringEvent) extend this class to inherit
  * the common implementation while adding type-specific functionality.
  */
 public abstract class AbstractEvent implements Event {

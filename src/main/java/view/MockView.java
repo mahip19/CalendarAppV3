@@ -15,19 +15,19 @@ import view.listeners.CalendarViewListener;
 
 /**
  * A mock implementation of the IView interface for testing purposes.
- * <p>
- * This class provides a non-GUI implementation of the view interface that tracks method calls,
+ *
+ * <p>This class provides a non-GUI implementation of the view interface that tracks method calls,
  * stores parameters, and simulates user interactions. It enables unit testing of controllers
  * and other components that interact with the view without requiring an actual graphical interface.
- * <p>
- * Key features:
+ *
+ * <p>Key features:
  * - Tracks method invocations with counters and flags
  * - Stores parameters passed to view methods for later verification
  * - Provides simulation methods for triggering listener callbacks
  * - Maintains a collection of registered listeners
  * - Offers reset functionality for test isolation
- * <p>
- * This mock is particularly useful for verifying controller behavior in response to
+ *
+ * <p>This mock is particularly useful for verifying controller behavior in response to
  * user interface events and ensuring proper communication between system components.
  */
 public class MockView implements IView {

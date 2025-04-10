@@ -6,13 +6,13 @@ import java.util.List;
 
 /**
  * The Calendar interface defines the core operations for managing events in a calendar system.
- * <p>
- * This interface provides methods for adding, editing, and retrieving events, as well as checking
- * availability at specific times. It serves as the primary contract that all calendar
+ *
+ * <p>This interface provides methods for adding, editing, and retrieving events, as well as
+ * checking availability at specific times. It serves as the primary contract that all calendar
  * implementations  must fulfill, enabling the system to work with different calendar
  * implementations consistently.
- * <p>
- * Calendar implementations are responsible for:
+ *
+ * <p>Calendar implementations are responsible for:
  * - Maintaining collections of events
  * - Enforcing event conflict rules
  * - Supporting both single and recurring events

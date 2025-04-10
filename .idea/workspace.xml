@@ -10,11 +10,74 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="653a1ead-32ff-4e57-b655-0c1dbdc4b569" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/deletthislater.csv" beforeDir="false" afterPath="$PROJECT_DIR$/deletthislater.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Assignment4_jar/Assignment4.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/CalendarAppV3.jar" beforeDir="false" afterPath="$PROJECT_DIR$/res/CalendarAppV3.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/commandWithAtleastOneInvalidV2.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/validCommandsForV2.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/simple6.csv" beforeDir="false" afterPath="$PROJECT_DIR$/simple6.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/simple9.csv" beforeDir="false" afterPath="$PROJECT_DIR$/simple9.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/12dasx qasd asdf.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/CalendarApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/CalendarApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/IView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/IView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/allday.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/allday2.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/CalendarControllerV3.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dekh.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/empty.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/la.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/lalal2.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/lalala.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/lol.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/AbstractEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/Calendar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/Calendar.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/calendar/CalendarImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/user/UserImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/user/UserImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/CalendarView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/MockView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/MockView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EditCalendarDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EditCalendarDialog.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/dialogs/EventsDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/CalendarControllerV3Test.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestForControllerViewMock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/CalendarApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/CalendarApp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/CalendarControllerV3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/user/UserImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/CalendarView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/CalendarView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/MockView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/MockView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EditCalendarDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EditCalendarDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/dialogs/EventsDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CopyEventsCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/CreateEventHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/EditEventHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/ExportCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UseCalendarHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.commands/UserStatusHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/CalendarServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller.service/UserServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/AbstractCalendarController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CalendarControllerV3.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/CommandFactory.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/controller/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/controller/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AbstractEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/AdapterCalendar.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/CalendarImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventBuilder.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/EventFactory.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/RecurringEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/SingleEvent.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.calendar/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.calendar/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/model.user/UserImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/ExceptionHandler.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/pit-reports/util/FileUtil.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/CalendarControllerV3Test.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/TestForControllerViewMock.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/TestForControllerViewMock.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test_export.csv" beforeDir="false" afterPath="$PROJECT_DIR$/test_export.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testfile.csv" beforeDir="false" afterPath="$PROJECT_DIR$/testfile.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,6 +121,7 @@
     &quot;JUnit.CalendarControllerV3Test.testEditEvent.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.CalendarControllerV3Test.testEditEvent2.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.CalendarControllerV3Test.testEditEvent3.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CalendarControllerV3Test.testEditEvent4.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.CalendarControllerV3Test.testEditEvent6Fail.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.CalendarControllerV3Test.testExportCalendar.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.CalendarControllerV3Test.testExportCalendar2.executor&quot;: &quot;Run&quot;,
@@ -116,6 +180,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.uml&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -141,31 +206,31 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CalendarControllerV3Test.testForEditEventRecur2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CalendarControllerV3Test.testForAddEvent5" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="CalendarControllerV3Test" />
-      <option name="METHOD_NAME" value="testForEditEventRecur2" />
+      <option name="METHOD_NAME" value="testForAddEvent5" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CalendarControllerV3Test.testForEditEventRecur3" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CalendarControllerV3Test.testForEditEventRecur6Fail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="CalendarControllerV3Test" />
-      <option name="METHOD_NAME" value="testForEditEventRecur3" />
+      <option name="METHOD_NAME" value="testForEditEventRecur6Fail" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CalendarControllerV3Test.testOnEditCal2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="TestForControllerViewMock.testImportCalendar" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Assignment4" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="CalendarControllerV3Test" />
-      <option name="METHOD_NAME" value="testOnEditCal2" />
+      <option name="MAIN_CLASS_NAME" value="TestForControllerViewMock" />
+      <option name="METHOD_NAME" value="testImportCalendar" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -182,10 +247,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.java in Assignment4" />
+        <item itemvalue="JUnit.CalendarControllerV3Test.testForEditEventRecur6Fail" />
+        <item itemvalue="JUnit.TestForControllerViewMock.testImportCalendar" />
         <item itemvalue="JUnit.CalendarControllerV3Test" />
-        <item itemvalue="JUnit.CalendarControllerV3Test.testOnEditCal2" />
-        <item itemvalue="JUnit.CalendarControllerV3Test.testForEditEventRecur3" />
-        <item itemvalue="JUnit.CalendarControllerV3Test.testForEditEventRecur2" />
+        <item itemvalue="JUnit.CalendarControllerV3Test.testForAddEvent5" />
       </list>
     </recent_temporary>
   </component>
@@ -232,11 +297,19 @@
       <workItem from="1744242224371" duration="4384000" />
       <workItem from="1744246798584" duration="987000" />
       <workItem from="1744248088061" duration="2409000" />
-      <workItem from="1744256851672" duration="750000" />
+      <workItem from="1744256851672" duration="802000" />
+      <workItem from="1744269602697" duration="37000" />
+      <workItem from="1744269828875" duration="5567000" />
+      <workItem from="1744275908481" duration="495000" />
+      <workItem from="1744276705802" duration="2431000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
