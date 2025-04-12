@@ -128,6 +128,7 @@ public class CalendarImpl implements Calendar {
         targetEvent = currentEvent;
         break;
       }
+
     }
     if (targetEvent == null) {
       return false;

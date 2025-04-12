@@ -286,7 +286,7 @@ public class EditEventDialog {
           endOnDateRadio.setSelected(false);
           endAfterCountRadio.setSelected(true);
           Integer repeatCount = (Integer) originalEventDetails.get("repeatcount");
-          endAfterCountSpinner.setValue(repeatCount);
+          endAfterCountSpinner.setValue(repeatCount == 0 ? 1 : repeatCount);
           endOnDateSpinner.setEnabled(false);
           endAfterCountSpinner.setEnabled(true);
         }
