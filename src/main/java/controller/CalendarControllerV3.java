@@ -340,6 +340,10 @@ public class CalendarControllerV3 extends AbstractCalendarController
                     property, value);
             if (three && property.equals("name")) {
               eventName = value;
+            } else if (three && property.equals("startdatetime")) {
+              start = LocalDateTime.parse(value);
+            } else if (three && property.equals("enddatetime")) {
+              end = LocalDateTime.parse(value);
             }
 
             System.out.println("three " + three + " " + eventName + " " + property + "  " + value);
