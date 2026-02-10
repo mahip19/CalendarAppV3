@@ -70,17 +70,6 @@ start date/time, end date/time, repeat days, repeat until, and repeat count.
        - Model sends back a response to controller.
        - Controller reports the status back to view.
 
----
-# Work Distribution
-- **Designing:** 
-  - Mahip Parekh: 50%
-  - Parthiv Modi: 50%
-- **Implementation:**
-  - Mahip Parekh: 70%
-  - Parthiv Modi: 30%
-- **Testing:**
-  - Mahip Parekh: 50%
-  - Parthiv Modi: 50%
 
 ---
 
