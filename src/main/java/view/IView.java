@@ -1,67 +1,18 @@
 package view;
 
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Map;
-
-import model.calendar.Calendar;
-import model.calendar.Event;
-import view.listeners.CalendarViewListener;
-
 /**
- * Interface defining the contract for Calendar View components.
- * Follows the Interface Segregation Principle by providing a focused interface.
+ * The IView interface defines the contract for all view components in the system.
+ * Implementing classes must provide concrete implementations for displaying information
+ * and handling user interactions within the view.
+ * This interface is typically used in the context of an MVC (Model-View-Controller) pattern,
+ * where the view is responsible for rendering the UI and receiving input from the user.
  */
+
 public interface IView {
-  /**
-   * Makes the view visible to the user.
-   */
-  void makeVisible();
 
-  /**
-   * Updates the calendar display.
-   */
-  void updateCalendarView();
+  void displayMessage(String message);
 
-  /**
-   * Displays an error message.
-   * @param message The error message to display
-   */
-  void showErrorMessage(String message);
+  void startInteractiveMode();
 
-  /**
-   * Displays an informational message.
-   * @param message The message to display
-   */
-  void showMessage(String message);
-
-  /**
-   * Sets the active calendar to be displayed.
-   * @param calendar The calendar to set as active
-   */
-  void setActiveCalendar(Calendar calendar);
-
-  /**
-   * Sets the map of events organized by date.
-   * @param eventsMap A map of dates to lists of events
-   */
-  void setEventsMap(Map<LocalDate, List<Event>> eventsMap);
-
-  /**
-   * Updates the dropdown of available calendars.
-   * @param calendars The list of available calendars
-   */
-  void updateCalendarDropdown(List<Calendar> calendars);
-
-  /**
-   * Gets the currently active calendar.
-   * @return The active calendar
-   */
-  Calendar getActiveCalendar();
-
-  /**
-   * Adds a listener for calendar view events.
-   * @param listener The listener to add
-   */
-  void addCalendarViewListener(CalendarViewListener listener);
+  void updateDisplay();
 }

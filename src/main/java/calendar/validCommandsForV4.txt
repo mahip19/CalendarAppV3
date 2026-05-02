@@ -1,0 +1,8 @@
+create calendar --name cal --timezone Asia/Kolkata
+use calendar --name cal
+create event onlineclasses from 2025-04-01T10:00 to 2025-04-01T13:00 repeats MTWRF until 2025-06-01T23:00
+edit events location onlineclasses online
+create event recitation from 2025-04-01T19:00 to 2025-04-01T21:00 repeats SU until 2025-06-01T23:00
+create event Lab from 2025-04-01T06:00 to 2025-04-01T07:00 repeats TW until 2025-06-01T23:00
+show calendar dashboard from 2025-04-01 to 2025-04-30
+exit

@@ -1,106 +1,104 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import controller.commands.CommandHandler;
-import controller.commands.CopyEventsCalendarHandler;
-import controller.commands.CreateCalendarHandler;
-import controller.commands.CreateEventHandler;
-import controller.commands.EditCalendarHandler;
-import controller.commands.EditEventHandler;
-import controller.commands.ExportCalendarHandler;
-import controller.commands.PrintEventsHandler;
-import controller.commands.UseCalendarHandler;
-import controller.commands.UserStatusHandler;
+import model.ICalendarManager;
 
 /**
- * Factory class that creates appropriate command handlers based on user input.
- * Implements the Factory Method pattern to delegate user commands to specialized handler classes.
+ * The CommandFactory class is responsible for creating instances of
+ * command objects based on specified parameters. It follows the Factory
+ * design pattern to encapsulate the logic of command instantiation.
+ * This class helps in managing command creation dynamically and ensures
+ * loose coupling between different command implementations.
  */
 public class CommandFactory {
-  /**
-   * This method will delegate approritate command to relevant handler.
-   * @param command the command.
-   * @return relevant handler.
-   */
-  public static CommandHandler getHandler(String command) {
-    if (command == null || command.isEmpty() || command.equals("\n")) {
-      return null;
+  private enum CommandType {
+    CREATE_CALENDAR("create calendar"),
+    EDIT_CALENDAR("edit calendar"),
+    USE_CALENDAR("use calendar"),
+    CREATE_EVENT("create event"),
+    EDIT_MULTIPLE("edit events"),
+    EDIT_SINGLE("edit event"),
+    COPY_EVENT("copy event"),
+    COPY_EVENTS_ON("copy events on"),
+    COPY_EVENTS_BETWEEN("copy events between"),
+    PRINT_ON("print events on"),
+    PRINT_RANGE("print events from"),
+    EXPORT("export cal"),
+    STATUS("show status on"),
+    UNKNOWN(""),
+    SHOW_DASHBOARD("show calendar dashboard from");
+    private final String prefix;
+
+    CommandType(String prefix) {
+      this.prefix = prefix;
     }
 
-    // Convert list to array
-    String[] command_params = splitCommand(command);
-    if (command_params.length < 3) {
-      return null;
-    }
-
-    String headCommand = command_params[0]; // create, edit, print, show, export
-    String secondCommandArg = command_params[1]; // event, events, cal, status
-
-    // Create a key for switch case using both command arguments
-    String commandKey = headCommand.toLowerCase() + "-" + secondCommandArg.toLowerCase();
-
-    switch (commandKey) {
-      case "create-event":
-        return new CreateEventHandler(command_params);
-
-      case "edit-event":
-      case "edit-events":
-        return new EditEventHandler(command_params);
-
-      case "print-events":
-        return new PrintEventsHandler(command_params);
-
-      case "show-status":
-        return new UserStatusHandler(command_params);
-
-      case "export-cal":
-        return new ExportCalendarHandler(command_params);
-
-      case "create-calendar":
-        return new CreateCalendarHandler(command_params);
-
-      case "use-calendar":
-        return new UseCalendarHandler(command_params);
-
-      case "edit-calendar":
-        return new EditCalendarHandler(command_params);
-
-      case "copy-event":
-      case "copy-events":
-        return new CopyEventsCalendarHandler(command_params);
-
-      default:
-        return null;
+    static CommandType fromCommand(String command) {
+      String lower = command.toLowerCase();
+      if (lower.startsWith("copy events between")) {
+        return COPY_EVENTS_BETWEEN;
+      }
+      if (lower.startsWith("copy events on")) {
+        return COPY_EVENTS_ON;
+      }
+      if (lower.startsWith("copy event")) {
+        return COPY_EVENT;
+      }
+      for (CommandType type : values()) {
+        if (lower.startsWith(type.prefix) && !type.equals(UNKNOWN)) {
+          return type;
+        }
+      }
+      return UNKNOWN;
     }
   }
 
   /**
-   * A private helper to split command in different strings.
+   * Creates and returns an instance of a command based on the specified command.
+   * This method initializes the appropriate command object and associates it with
+   * the given CalendarManager.
    *
-   * @param command the command string.
-   * @return String array of parameters.
+   * @param command The name of the command to be created.
+   * @param calendarManager The CalendarManager instance to be used by the command.
+   * @return An instance of ICommand corresponding to the given command.
+   * @throws Exception If the command type is invalid or an error occurs during instantiation.
    */
-  private static String[] splitCommand(String command) {
-    List<String> tokens = new ArrayList<>();
-
-    // Pattern to match quoted strings (preserving them) or non-quoted words
-    Pattern pattern = Pattern.compile("\"([^\"]*)\"|(\\S+)");
-    Matcher matcher = pattern.matcher(command);
-
-    while (matcher.find()) {
-      if (matcher.group(1) != null) {
-        // This is a quoted string - add it with the quotes
-        tokens.add(matcher.group(1));
-      } else {
-        // This is a regular word
-        tokens.add(matcher.group(2));
-      }
+  public static ICommand createCommand(String command, ICalendarManager calendarManager)
+          throws Exception {
+    CommandType type = CommandType.fromCommand(command);
+    switch (type) {
+      case CREATE_CALENDAR:
+        return new CreateCalendarCommand(calendarManager);
+      case EDIT_CALENDAR:
+        return new EditCalendarCommand(calendarManager);
+      case USE_CALENDAR:
+        return new UseCalendarCommand(calendarManager);
+      case CREATE_EVENT:
+        return new CreateEventCommand(calendarManager);
+      case EDIT_MULTIPLE:
+        return new EditMultipleEventsCommand(calendarManager);
+      case EDIT_SINGLE:
+        return new EditSingleEventCommand(calendarManager);
+      case COPY_EVENT:
+        return new CopyEventCommand(calendarManager);
+      case COPY_EVENTS_ON:
+        return new CopyEventsOnCommand(calendarManager);
+      case COPY_EVENTS_BETWEEN:
+        return new CopyEventsBetweenCommand(calendarManager);
+      case PRINT_ON:
+        return new PrintEventsOnCommand(calendarManager);
+      case PRINT_RANGE:
+        return new PrintEventsInRangeCommand(calendarManager);
+      case EXPORT:
+        return new ExportCalendarCommand(calendarManager);
+      case STATUS:
+        return new ShowStatusCommand(calendarManager);
+      case SHOW_DASHBOARD:
+        return new ShowDashboardCommand(calendarManager);
+      case UNKNOWN:
+        throw new Exception("Unknown command '" + command + "'");
+      default:
+        // No-op: just a default requirement
     }
-
-    return tokens.toArray(new String[0]);
+    return null;
   }
 }
