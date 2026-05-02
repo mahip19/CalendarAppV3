@@ -26,12 +26,12 @@ This branch preserves the recovered V4 implementation so the project history rem
 
 ## Screenshots
 
-| Calendar GUI | Calendar operations | Event operations |
-| --- | --- | --- |
+| Calendar GUI                                         | Calendar operations                                                                 | Event operations                                                                 |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | ![Main GUI](res/Our%20GUI%20of%20Calendar%20APP.png) | ![Calendar operations](res/Screenshots%20of%20Calendar%20Operations/GUI%20OP-1.png) | ![Event operations](res/Screenshots%20of%20Calendar%20Operations/GUI%20OP-2.png) |
 
-| Created in Google Calendar | Imported into Google Calendar | UML |
-| --- | --- | --- |
+| Created in Google Calendar                                                              | Imported into Google Calendar                                                                          | UML                         |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------- |
 | ![Created events in Google Calendar](res/Created%20Events%20in%20Google%20Calendar.png) | ![Imported Google Calendar events](res/Imported%20events%20into%20my%20calendar%20from%20Google_s.png) | ![UML diagram](res/UML.png) |
 
 ## Dashboard Feature
@@ -105,15 +105,15 @@ src/main/java
 
 This project was designed around object-oriented boundaries rather than putting all calendar logic in one controller. The goal was to make the application easier to extend as requirements changed from CLI commands, to headless mode, to GUI mode, to analytics.
 
-| Principle | How it appears in the project |
-| --- | --- |
-| Encapsulation | `CalendarManager` owns calendar selection and calendar lookup, while `EventManager` owns scheduling, conflict detection, event retrieval, and event updates. The rest of the app asks these objects to perform operations instead of directly mutating internal lists. |
-| Abstraction | Interfaces such as `ICalendarManager`, `IEventManager`, `IRecurringEventManager`, `IEvent`, `ICommand`, and `IView` define contracts between layers. Controllers depend on behavior, not concrete storage details. |
-| Inheritance | `AEvent` centralizes common event state and behavior such as start/end validation, overlap checks, and display formatting. `Event` provides the concrete event implementation. `ACommand` centralizes shared command helpers for concrete command classes. |
-| Polymorphism | Each command implements `ICommand.execute(...)`, so `CommandParser` can execute any command object through the same interface. Event operations also work against `IEvent` rather than hard-coding one concrete event type. |
-| Single Responsibility | Command classes handle one user action each, `CalendarExporter` handles CSV export, `EventAnalytics` handles dashboard calculations, and `CalendarGUIView` handles Swing presentation. |
-| Open/Closed Principle | Adding the dashboard feature required adding `ShowDashboardCommand` and registering it in `CommandFactory`; existing command classes did not need to be rewritten. The same pattern supports adding more commands later. |
-| Dependency Inversion | High-level controllers use interfaces such as `ICalendarManager` and `IView`, which keeps command execution and GUI coordination separate from the concrete model/view implementations. |
+| Principle             | How it appears in the project                                                                                                                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Encapsulation         | `CalendarManager` owns calendar selection and calendar lookup, while `EventManager` owns scheduling, conflict detection, event retrieval, and event updates. The rest of the app asks these objects to perform operations instead of directly mutating internal lists. |
+| Abstraction           | Interfaces such as `ICalendarManager`, `IEventManager`, `IRecurringEventManager`, `IEvent`, `ICommand`, and `IView` define contracts between layers. Controllers depend on behavior, not concrete storage details.                                                     |
+| Inheritance           | `AEvent` centralizes common event state and behavior such as start/end validation, overlap checks, and display formatting. `Event` provides the concrete event implementation. `ACommand` centralizes shared command helpers for concrete command classes.             |
+| Polymorphism          | Each command implements `ICommand.execute(...)`, so `CommandParser` can execute any command object through the same interface. Event operations also work against `IEvent` rather than hard-coding one concrete event type.                                            |
+| Single Responsibility | Command classes handle one user action each, `CalendarExporter` handles CSV export, `EventAnalytics` handles dashboard calculations, and `CalendarGUIView` handles Swing presentation.                                                                                 |
+| Open/Closed Principle | Adding the dashboard feature required adding `ShowDashboardCommand` and registering it in `CommandFactory`; existing command classes did not need to be rewritten. The same pattern supports adding more commands later.                                               |
+| Dependency Inversion  | High-level controllers use interfaces such as `ICalendarManager` and `IView`, which keeps command execution and GUI coordination separate from the concrete model/view implementations.                                                                                |
 
 ## Design Patterns And Concepts
 
@@ -191,14 +191,6 @@ This makes the project easier to test and reason about because collaborators dep
 ### Timezone-Aware Domain Modeling
 
 V4 uses `ZoneId` and `ZonedDateTime` for calendar/event time handling. Calendar timezone edits delegate to `EventManager.adjustTimezone(...)`, and event copying between calendars accounts for target calendar timezone.
-
-## Interview Talking Points
-
-- I refactored from a more assignment-style MVC implementation into a command-oriented architecture where new commands can be added with minimal changes to existing code.
-- I used interfaces to separate controller logic from concrete model classes, which improves testability and reduces coupling.
-- I kept domain rules such as conflict detection, recurring event expansion, timezone conversion, and analytics out of the Swing layer.
-- I added the dashboard feature using existing range-query behavior, then isolated summary calculations in `EventAnalytics` to avoid bloating the controller.
-- I preserved GUI, interactive, and headless modes by routing them through shared command/model behavior where practical.
 
 ## Tech Stack
 
